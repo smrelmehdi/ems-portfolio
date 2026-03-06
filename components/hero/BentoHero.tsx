@@ -1,0 +1,231 @@
+"use client";
+
+import { motion } from "framer-motion";
+import InteractiveCard from "./InteractiveCard";
+import AnimatedMetric from "./AnimatedMetric";
+import LiveClock from "./LiveClock";
+import SkillPill from "./SkillPill";
+import MarketingMetrics from "./MarketingMetrics";
+import ClientSatisfactionMetric from "./ClientSatisfactionMetric";
+import TerminalEasterEgg from "./TerminalEasterEgg";
+
+const skills = [
+  { name: "Frontend Systems", icon: "⚛️", level: 95 },
+  { name: "Next.js", icon: "▲", level: 90 },
+  { name: "Databases", icon: "🗄️", level: 88 },
+  { name: "API Integrations", icon: "🔗", level: 88 },
+  { name: "Lead Funnels", icon: "🎯", level: 92 },
+  { name: "Automation", icon: "⚙️", level: 91 },
+  { name: "Analytics", icon: "📊", level: 89 },
+  { name: "CRM Workflows", icon: "🧩", level: 90 },
+];
+
+
+
+const containerVariants = {
+  hidden: { opacity: 0 },
+  show: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.1,
+    },
+  },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 20 },
+  show: { opacity: 1, y: 0 },
+};
+
+export default function BentoHero() {
+  return (
+    <>
+      <section className="section min-h-screen py-20">
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          animate="show"
+          className="grid grid-cols-1 md:grid-cols-4 gap-4 md:auto-rows-[200px]"
+        >
+          {/* Main Title - Spans 2x2 */}
+          <motion.div
+            variants={itemVariants}
+            className="md:col-span-2 md:row-span-2 rounded-3xl bg-gradient-to-br from-[var(--primary)] to-purple-600 p-6 md:p-8 flex flex-col justify-between text-white overflow-hidden relative min-h-[260px] md:min-h-0"
+          >
+            <div className="absolute inset-0 bg-grid-white/10 [mask-image:linear-gradient(0deg,transparent,black)]" />
+            <div className="relative z-10">
+              <motion.p
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.3 }}
+                className="text-xs uppercase tracking-wider opacity-90 mb-4"
+              >
+                Developer × Marketer
+              </motion.p>
+              <motion.h1
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.4 }}
+                className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight"
+              >
+                Building Digital Systems That{" "}
+                <span className="text-yellow-300">Drive Real Growth</span>
+              </motion.h1>
+            </div>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.6 }}
+              className="flex flex-wrap gap-3 relative z-10"
+            >
+              <a
+                href="#contact"
+                className="rounded-xl bg-white text-[var(--primary)] px-6 py-3 text-sm font-semibold hover:bg-yellow-300 transition-all hover:scale-105 active:scale-95"
+              >
+                Let's Talk
+              </a>
+              <a
+                href="#work"
+                className="rounded-xl bg-white/20 backdrop-blur-sm px-6 py-3 text-sm font-semibold hover:bg-white/30 transition-all"
+              >
+                View Projects
+              </a>
+            </motion.div>
+          </motion.div>
+
+          {/* Live Clock */}
+          <motion.div variants={itemVariants} className="md:col-span-1 md:row-span-1">
+            <InteractiveCard className="h-full">
+              <LiveClock />
+            </InteractiveCard>
+          </motion.div>
+
+          {/* Metric - Projects */}
+          <motion.div variants={itemVariants} className="md:col-span-1 md:row-span-1">
+            <InteractiveCard className="h-full">
+              <AnimatedMetric
+                value={47}
+                label="Projects Shipped"
+                suffix="+"
+                icon="🚀"
+              />
+            </InteractiveCard>
+          </motion.div>
+
+          {/* Marketing Metrics - Increased height */}
+          <motion.div variants={itemVariants} className="md:col-span-2 md:row-span-2">
+            <InteractiveCard className="h-full">
+              <MarketingMetrics />
+            </InteractiveCard>
+          </motion.div>
+
+          {/* Skills Pills */}
+          <motion.div
+            variants={itemVariants}
+            className="md:col-span-2 md:row-span-1 rounded-3xl bg-white/60 backdrop-blur-xl border border-white/20 p-6 overflow-hidden"
+          >
+            <h3 className="text-sm font-semibold text-[var(--foreground)] mb-4">
+              Core Skills
+            </h3>
+            <div className="flex flex-wrap gap-3">
+              <div className="flex items-center gap-1 px-1 py-1 rounded-full bg-white/80 shadow-sm text-[var(--foreground)] text-base font-medium">
+                <span>🧩</span> Frontend Systems
+              </div>
+              <div className="flex items-center gap-1 px-1 py-1 rounded-full bg-white/80 shadow-sm text-[var(--foreground)] text-base font-medium">
+                <span>▲</span> Next.js
+              </div>
+              <div className="flex items-center gap-1 px-1 py-1 rounded-full bg-white/80 shadow-sm text-[var(--foreground)] text-base font-medium">
+                <span>🗄️</span> Databases
+              </div>
+              <div className="flex items-center gap-1 px-1 py-1 rounded-full bg-white/80 shadow-sm text-[var(--foreground)] text-base font-medium">
+                <span>🔗</span> API Integrations
+              </div>
+              <div className="flex items-center gap-1 px-1 py-1 rounded-full bg-white/80 shadow-sm text-[var(--foreground)] text-base font-medium">
+                <span>🎯</span> Lead Funnels
+              </div>
+              <div className="flex items-center gap-1 px-1 py-1 rounded-full bg-white/80 shadow-sm text-[var(--foreground)] text-base font-medium">
+                <span>⚙️</span> Automation
+              </div>
+              <div className="flex items-center gap-1 px-1 py-1 rounded-full bg-white/80 shadow-sm text-[var(--foreground)] text-base font-medium">
+                <span>📊</span> Analytics
+              </div>
+              <div className="flex items-center gap-1 px-1 py-1 rounded-full bg-white/80 shadow-sm text-[var(--foreground)] text-base font-medium">
+                <span>🧬</span> CRM Workflows
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Compact Metrics Bar + Social Links */}
+          <motion.div
+            variants={itemVariants}
+            className="md:col-span-2 md:row-span-1 rounded-3xl bg-white/60 backdrop-blur-xl border border-white/20 p-6 flex flex-col items-center justify-center gap-3"
+          >
+            <div className="grid grid-cols-3 gap-4 text-center">
+              <div className="flex flex-col items-center">
+                <span className="text-2xl">😊</span>
+                <span className="text-lg font-bold text-[var(--foreground)]">150+</span>
+                <span className="text-xs text-[var(--muted)]">Happy Clients</span>
+              </div>
+              <div className="flex flex-col items-center">
+                <span className="text-2xl">🚀</span>
+                <span className="text-lg font-bold text-[var(--foreground)]">47+</span>
+                <span className="text-xs text-[var(--muted)]">Projects Shipped</span>
+              </div>
+              <div className="flex flex-col items-center">
+                <span className="text-2xl">⭐</span>
+                <span className="text-lg font-bold text-yellow-600">98%</span>
+                <span className="text-xs text-[var(--muted)]">Satisfaction</span>
+              </div>
+            </div>
+            <div className="flex gap-4 mt-2">
+              <a href="#" className="text-[var(--primary)] hover:underline text-xs font-medium">
+                GitHub →
+              </a>
+              <a href="#" className="text-[var(--primary)] hover:underline text-xs font-medium">
+                LinkedIn →
+              </a>
+              <a href="#" className="text-[var(--primary)] hover:underline text-xs font-medium">
+                Twitter →
+              </a>
+            </div>
+          </motion.div>
+
+          {/* Enhanced Client Satisfaction 
+          <motion.div variants={itemVariants} className="md:col-span-1 md:row-span-1">
+            <InteractiveCard className="h-full">
+               <ClientSatisfactionMetric /> 
+            </InteractiveCard>
+          </motion.div>  */}
+
+          {/* CTA Card */}
+<motion.div
+  variants={itemVariants}
+  className="md:col-span-2 md:row-span-1 rounded-3xl bg-gradient-to-br from-[var(--primary)] to-purple-600 p-6 text-white flex items-center justify-between overflow-hidden relative group cursor-pointer"
+  whileHover={{ scale: 1.02 }}
+>
+  {/* Hover gradient overlay */}
+  <div className="absolute inset-0 bg-gradient-to-tr from-purple-600/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+
+  {/* Text */}
+  <div className="relative z-10">
+    <h3 className="text-xl font-bold mb-1">
+      Ready to Build Something Amazing?
+    </h3>
+    <p className="text-sm opacity-90">
+      Let's turn your vision into reality
+    </p>
+  </div>
+
+  {/* Icon */}
+  <div className="relative z-10 flex items-center justify-center w-12 h-12 rounded-xl bg-white/10 backdrop-blur-sm text-2xl group-hover:scale-110 transition-all duration-300 group-hover:shadow-[0_0_25px_rgba(255,220,100,0.6)]">
+    💡
+  </div>
+</motion.div>
+        </motion.div>
+      </section>
+
+      {/* Terminal Easter Egg */}
+      <TerminalEasterEgg />
+    </>
+  );
+}
