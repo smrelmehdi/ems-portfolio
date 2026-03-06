@@ -5,9 +5,10 @@ import InteractiveCard from "./InteractiveCard";
 import AnimatedMetric from "./AnimatedMetric";
 import LiveClock from "./LiveClock";
 import SkillPill from "./SkillPill";
-import MarketingMetrics from "./MarketingMetrics";
 import ClientSatisfactionMetric from "./ClientSatisfactionMetric";
-import TerminalEasterEgg from "./TerminalEasterEgg";
+import dynamic from "next/dynamic";
+const MarketingMetrics = dynamic(() => import("./MarketingMetrics"), { ssr: false });
+const TerminalEasterEgg = dynamic(() => import("./TerminalEasterEgg"), { ssr: false });
 
 const skills = [
   { name: "Frontend Systems", icon: "⚛️", level: 95 },
@@ -174,8 +175,8 @@ export default function BentoHero() {
               <div className="flex flex-col items-center">
                 <span className="text-2xl">⭐</span>
                 <span 
-                  className="text-lg font-bold text-yellow-800 drop-shadow-[0_1px_1px_rgba(0,0,0,0.6)]"
-                  style={{ textShadow: '0 1px 2px rgba(0,0,0,0.5)' }}
+                  className="text-lg font-bold text-[var(--foreground)]"
+                  
                 >
                   98%
                 </span>
@@ -213,9 +214,9 @@ export default function BentoHero() {
 
   {/* Text */}
   <div className="relative z-10">
-    <h3 className="text-xl font-bold mb-1">
+    <h2 className="text-xl font-bold mb-1">
       Ready to Build Something Amazing?
-    </h3>
+    </h2>
     <p className="text-sm opacity-90">
       Let's turn your vision into reality
     </p>
