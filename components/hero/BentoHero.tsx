@@ -124,9 +124,9 @@ export default function BentoHero() {
             variants={itemVariants}
             className="md:col-span-2 md:row-span-1 rounded-3xl bg-white/60 backdrop-blur-xl border border-white/20 p-6 overflow-hidden"
           >
-            <h3 className="text-sm font-semibold text-[var(--foreground)] mb-4">
+            <h2 className="text-sm font-semibold text-[var(--foreground)] mb-4">
               Core Skills
-            </h3>
+            </h2>
             <div className="flex flex-wrap gap-3">
               <div className="flex items-center gap-1 px-1 py-1 rounded-full bg-white/80 shadow-sm text-[var(--foreground)] text-base font-medium">
                 <span>🧩</span> Frontend Systems
@@ -173,7 +173,12 @@ export default function BentoHero() {
               </div>
               <div className="flex flex-col items-center">
                 <span className="text-2xl">⭐</span>
-                <span className="text-lg font-bold text-yellow-600">98%</span>
+                <span 
+                  className="text-lg font-bold text-yellow-800 drop-shadow-[0_1px_1px_rgba(0,0,0,0.6)]"
+                  style={{ textShadow: '0 1px 2px rgba(0,0,0,0.5)' }}
+                >
+                  98%
+                </span>
                 <span className="text-xs text-[var(--muted)]">Satisfaction</span>
               </div>
             </div>
