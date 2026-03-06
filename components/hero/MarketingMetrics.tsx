@@ -74,10 +74,10 @@ export default function MarketingMetrics() {
     >
       <div className="mb-5 flex items-start justify-between gap-4">
         <div>
-          <h3 className="text-sm font-semibold text-[var(--foreground)]">
+          <h1 className="text-sm font-semibold text-(--foreground)">
             Performance Snapshot
-          </h3>
-          <p className="mt-1 text-xs text-[var(--muted)]">
+          </h1>
+          <p className="mt-1 text-xs text-(--muted)">
             Build systems. Track growth. Improve outcomes.
           </p>
         </div>
