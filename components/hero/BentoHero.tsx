@@ -41,7 +41,7 @@ const itemVariants = {
 export default function BentoHero() {
   return (
     <>
-      <section className="section min-h-screen py-20">
+      <section id="about" className="section min-h-screen py-20">
         <motion.div
           variants={containerVariants}
           initial="hidden"

@@ -15,7 +15,7 @@ export default function Navbar() {
         </motion.div>
 
         <nav className="hidden gap-8 text-sm text-(--muted) md:flex">
-          {["Work", "Services", "About", "Contact"].map((item, idx) => (
+          {["About", "Work", "Services", "Testimonials"].map((item, idx) => (
             <motion.a
               key={item}
               href={`#${item.toLowerCase()}`}
