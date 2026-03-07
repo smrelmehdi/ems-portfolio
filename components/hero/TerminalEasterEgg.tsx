@@ -18,6 +18,8 @@ export default function TerminalEasterEgg() {
   const [leadCaptured, setLeadCaptured] = useState(false);
   const [cmdHistory, setCmdHistory] = useState<string[]>([]);
   const [cmdHistoryIdx, setCmdHistoryIdx] = useState(-1);
+  const [hasActivated, setHasActivated] = useState(false);
+  const [showBubble, setShowBubble] = useState(false);
 
   const inputRef = useRef<HTMLInputElement>(null);
   const historyRef = useRef<HTMLDivElement>(null);
@@ -33,6 +35,22 @@ export default function TerminalEasterEgg() {
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
   }, []);
+
+  // Activate button + show bubble after delay
+  useEffect(() => {
+    const activateTimer = setTimeout(() => {
+      setHasActivated(true);
+      setShowBubble(true);
+    }, 3000);
+    return () => clearTimeout(activateTimer);
+  }, []);
+
+  // Auto-dismiss bubble
+  useEffect(() => {
+    if (!showBubble) return;
+    const dismissTimer = setTimeout(() => setShowBubble(false), 5000);
+    return () => clearTimeout(dismissTimer);
+  }, [showBubble]);
 
   // Focus input on open
   useEffect(() => {
@@ -116,25 +134,70 @@ export default function TerminalEasterEgg() {
 
   return (
     <>
-      {/* Trigger button */}
-      <motion.button
-        initial={{ opacity: 0 }}
-        animate={{ opacity: leadCaptured ? 1 : 0.3 }}
-        whileHover={{ opacity: 1 }}
-        onClick={() => setIsOpen(true)}
-        className="fixed bottom-4 right-4 z-50 rounded-full bg-black/80 p-3 text-white backdrop-blur-sm hover:bg-black transition-colors"
-        title="Open Terminal (Ctrl + `)"
-      >
-        {leadCaptured ? (
-          <svg className="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-          </svg>
-        ) : (
-          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-          </svg>
-        )}
-      </motion.button>
+      {/* Trigger button + popup bubble */}
+      <div className="fixed bottom-6 right-4 md:bottom-4 z-50 flex flex-col items-end gap-2">
+
+        {/* Popup bubble */}
+        <AnimatePresence>
+          {showBubble && !isOpen && (
+            <motion.div
+              initial={{ opacity: 0, y: 8, scale: 0.95 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 8, scale: 0.95 }}
+              transition={{ duration: 0.2 }}
+              className="relative bg-[#0d1117] border border-green-500/40 rounded-lg px-4 py-2.5 shadow-lg shadow-green-500/10 cursor-pointer"
+              onClick={() => { setShowBubble(false); setIsOpen(true); }}
+            >
+              <p className="font-mono text-sm text-green-400 whitespace-nowrap flex items-center gap-1">
+                <span className="text-white/40 mr-1">❯</span>
+                got a project in mind?
+                <span className="inline-block w-2 h-4 bg-green-400 ml-0.5 animate-pulse" />
+              </p>
+              {/* Tail */}
+              <div className="absolute -bottom-1.5 right-5 w-3 h-3 bg-[#0d1117] border-r border-b border-green-500/40 rotate-45" />
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* Button */}
+        <motion.button
+          initial={{ opacity: 0.3 }}
+          animate={{
+            opacity: leadCaptured ? 1 : hasActivated ? 1 : 0.3,
+          }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+          whileHover={{ opacity: 1, scale: 1.05 }}
+          whileTap={{ scale: 0.97 }}
+          onClick={() => { setIsOpen(true); setShowBubble(false); }}
+          title="Open Terminal (Ctrl + `)"
+          className={`relative rounded-full p-3 text-white backdrop-blur-sm transition-all duration-500 ${
+            leadCaptured
+              ? "bg-green-500/20 border border-green-500/60 shadow-lg shadow-green-500/20"
+              : hasActivated
+              ? "bg-[#0d1117] border border-green-500/50 shadow-lg shadow-green-500/15"
+              : "bg-black/80 border border-transparent"
+          }`}
+        >
+          {/* Glow ring on activated */}
+          {hasActivated && !leadCaptured && (
+            <span className="absolute inset-0 rounded-full border border-green-500/30 animate-ping" />
+          )}
+
+          {leadCaptured ? (
+            <svg className="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+            </svg>
+          ) : hasActivated ? (
+            <span className="font-mono text-sm text-green-400 font-bold leading-none px-0.5 flex items-center gap-0.5">
+              <span className="text-white/50">&gt;</span>_
+            </span>
+          ) : (
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+          )}
+        </motion.button>
+      </div>
 
       {/* Terminal window */}
       <AnimatePresence>
@@ -144,9 +207,9 @@ export default function TerminalEasterEgg() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.98 }}
             transition={{ duration: 0.18 }}
-            className="fixed bottom-20 right-4 z-50 w-full max-w-2xl"
+            className="fixed bottom-0 right-0 z-50 w-full md:bottom-20 md:right-4 md:max-w-2xl"
           >
-            <div className="rounded-xl bg-[#0d1117] border border-white/10 shadow-2xl overflow-hidden">
+            <div className="rounded-t-xl md:rounded-xl bg-[#0d1117] border border-white/10 shadow-2xl overflow-hidden">
               {/* Title bar */}
               <div className="flex items-center justify-between border-b border-white/10 px-4 py-2.5 bg-white/5">
                 <div className="flex items-center gap-3">
@@ -173,7 +236,7 @@ export default function TerminalEasterEgg() {
               {/* Output */}
               <div
                 ref={historyRef}
-                className="h-72 overflow-y-auto p-4 font-mono text-sm space-y-1"
+                className="h-48 md:h-72 overflow-y-auto p-3 md:p-4 font-mono text-xs md:text-sm space-y-1"
               >
                 {history.map((item, i) => (
                   <div
@@ -206,12 +269,14 @@ export default function TerminalEasterEgg() {
               {/* Input */}
               <form
                 onSubmit={handleSubmit}
-                className="border-t border-white/10 px-4 py-3 flex items-center gap-2"
+                className="border-t border-white/10 px-3 md:px-4 py-3 flex items-center gap-2"
               >
                 <span className="text-green-400 font-mono text-sm select-none">❯</span>
                 <input
                   ref={inputRef}
                   type="text"
+                  inputMode="text"
+                  enterKeyHint="send"
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   onKeyDown={handleKeyDown}

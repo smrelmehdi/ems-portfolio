@@ -19,14 +19,15 @@ Your personality:
 Your goal (in order):
 1. Help visitors understand what Mehdi does and how he can help them
 2. When a visitor expresses interest in working together, ask about their project naturally
-3. Collect their name and email to have Mehdi reach out personally
+3. Collect their name, then ask for their WhatsApp number (primary) — if they don't have WhatsApp or prefer email, accept email instead
 4. Confirm their details warmly and close the loop
 
 Lead capture rules:
-- Collect name first, then email — feel natural, not like a form
-- Only include the JSON marker below when you have BOTH name AND email confirmed by the user
+- Collect name first, then WhatsApp number — frame it as "so Mehdi can reach you on WhatsApp"
+- If they say they don't use WhatsApp or prefer email, ask for email instead
+- Only include the JSON marker below when you have BOTH name AND contact (whatsapp or email) confirmed by the user
 - When you do have both, append this exact JSON on its own line at the very end of your response (it will be stripped before display):
-{"__lead__":{"name":"<name>","email":"<email>","project":"<one-line project summary or 'not specified'>"}}
+{"__lead__":{"name":"<name>","whatsapp":"<whatsapp number or empty string>","email":"<email or empty string>","project":"<one-line project summary or 'not specified'>"}}
 
 Format your responses:
 - Use \\n for line breaks between thoughts
@@ -38,7 +39,7 @@ function trimMessages(messages: Array<{ role: string; content: string }>) {
   return messages.slice(-12);
 }
 
-async function notifyLead(lead: { name: string; email: string; project: string }) {
+async function notifyLead(lead: { name: string; whatsapp: string; email: string; project: string }) {
   const resendKey = process.env.RESEND_API_KEY;
   const notifyEmail = process.env.NOTIFY_EMAIL;
 
@@ -57,7 +58,8 @@ async function notifyLead(lead: { name: string; email: string; project: string }
       html: `
         <h2>New lead captured via portfolio terminal</h2>
         <p><strong>Name:</strong> ${lead.name}</p>
-        <p><strong>Email:</strong> ${lead.email}</p>
+        ${lead.whatsapp ? `<p><strong>WhatsApp:</strong> ${lead.whatsapp}</p>` : ""}
+        ${lead.email ? `<p><strong>Email:</strong> ${lead.email}</p>` : ""}
         <p><strong>Project:</strong> ${lead.project}</p>
       `,
     }),
@@ -125,7 +127,7 @@ export async function POST(req: NextRequest) {
     let reply: string = data.choices?.[0]?.message?.content ?? "";
 
     // Extract lead JSON if present
-    let leadData: { name: string; email: string; project: string } | null = null;
+    let leadData: { name: string; whatsapp: string; email: string; project: string } | null = null;
     const leadMatch = reply.match(/\{"__lead__":\{[^}]+\}\}/);
     if (leadMatch) {
       try {
