@@ -51,7 +51,7 @@ After stakes, the visitor is interested but not convinced. This section needs to
 We added:
 - A 12-second video walkthrough of the show apartment
 - 3 specific testimonials (name, nationality, unit type purchased)
-- A counter of units remaining (pulled live from a Supabase table)
+- A counter of units remaining (pulled live from a [Supabase](https://supabase.com) table)
 - Developer credentials (established year, projects delivered, regulatory registration number)
 
 The live unit counter alone increased conversion rate by 1.8% in an A/B test. Scarcity works when it's real.
@@ -77,15 +77,15 @@ The page is built in Next.js with a few specific technical choices that matter f
 
 The form POSTs to an API route that:
 1. Inserts the lead into Supabase
-2. Fires a WhatsApp notification to the sales team via the Business API
-3. Sends a confirmation SMS to the lead (using Twilio)
+2. Fires a WhatsApp notification to the sales team via the [WhatsApp Business API](https://business.whatsapp.com/)
+3. Sends a confirmation SMS to the lead (using [Twilio](https://twilio.com))
 4. Redirects to a thank-you page with a calendar embed
 
-Total end-to-end time from form submit to agent notification: **under 3 seconds**.
+Total end-to-end time from form submit to agent notification: **under 3 seconds**. This is the same lead routing architecture I walk through in [Real-Time Lead Routing CRM with Next.js & Supabase](/blog/crm-nextjs-supabase).
 
 ### Page speed
 
-Core Web Vitals on mobile:
+[Core Web Vitals](https://web.dev/articles/vitals) on mobile:
 - LCP: 1.2s
 - CLS: 0
 - INP: 45ms
@@ -94,7 +94,7 @@ Speed matters in paid traffic. A 1-second delay in page load time costs roughly 
 
 ### UTM preservation
 
-Every UTM parameter from the ad click is captured in a hidden form field and attached to the lead record. This lets the client see exactly which campaign, ad group, and keyword generated each lead — not just aggregate numbers in Google Analytics.
+Every UTM parameter from the ad click is captured in a hidden form field and attached to the lead record. This lets the client see exactly which campaign, ad group, and keyword generated each lead — not just aggregate numbers in Google Analytics. For the full analytics stack that processes this data, see [Full Marketing Analytics Stack for Under $50/Month](/blog/marketing-analytics-stack-under-50).
 
 ## Results at 6 Weeks
 

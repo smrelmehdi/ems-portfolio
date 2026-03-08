@@ -18,10 +18,10 @@ There's a middle ground. Here's what it looks like, what it costs, and exactly h
 |---|---|---|
 | GA4 | Web events + audiences | Free |
 | Google Search Console | Organic search data | Free |
-| Microsoft Clarity | Heatmaps + session recordings | Free |
-| Supabase | Custom event storage | Free (up to 500MB) |
-| Looker Studio | Dashboard | Free |
-| Google Tag Manager | Tag management | Free |
+| [Microsoft Clarity](https://clarity.microsoft.com) | Heatmaps + session recordings | Free |
+| [Supabase](https://supabase.com) | Custom event storage | Free (up to 500MB) |
+| [Looker Studio](https://lookerstudio.google.com) | Dashboard | Free |
+| [Google Tag Manager](https://tagmanager.google.com) | Tag management | Free |
 
 **Total: $0/month** for most small businesses, with Supabase Pro at $25/month if you're storing a serious volume of events.
 
@@ -85,7 +85,7 @@ const clientId = await getGa4ClientId();
 formData.ga_client_id = clientId;
 ```
 
-### Step 3: Microsoft Clarity for behaviour data
+### Step 3: [Microsoft Clarity](https://clarity.microsoft.com) for behaviour data
 
 Install Clarity's script (one line of code, or via GTM) and you immediately get:
 - Session recordings for every visitor
@@ -112,6 +112,8 @@ create table custom_events (
 ```
 
 This becomes a queryable event log you fully own. No sampling, no 90-day retention limits, no $300/month bill.
+
+You can see this exact events table used in a live lead routing system in [Real-Time Lead Routing CRM with Next.js & Supabase](/blog/crm-nextjs-supabase).
 
 ### Step 5: Looker Studio dashboard
 
@@ -147,5 +149,7 @@ To be honest: if you're running a complex SaaS product with multiple pricing tie
 But for a service business, agency, or property developer doing under $5M/year in revenue? This stack answers every question you'll actually ask.
 
 ---
+
+If you're using this stack to measure paid ad performance, the full landing page and UTM setup that feeds it is in [The Landing Page That Fixed Our Google Ads ROI](/blog/google-ads-landing-page-that-converts).
 
 Need a proper analytics setup built for your business? [Let's talk.](/#contact)

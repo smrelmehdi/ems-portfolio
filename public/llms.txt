@@ -1,0 +1,38 @@
+# llms.txt — smehdi.dev
+# This file helps AI systems understand the structure and content of this site.
+
+> Mehdi is a full-stack developer and digital marketer based in Dubai, building
+> high-performance web apps, CRM systems, and lead generation funnels.
+> Contact: hello@smehdi.dev
+
+## About
+
+Mehdi works with founders, real estate agencies, and marketing teams to build
+digital systems that drive measurable results — from custom CRMs and landing pages
+to analytics stacks and marketing automation. 47+ projects shipped across the UAE
+and internationally.
+
+Services:
+- Web development (Next.js, React, Supabase)
+- CRM & lead routing systems
+- Marketing & lead generation (Google Ads, Meta Ads, landing pages)
+- Analytics & reporting (GA4, Looker Studio, server-side tracking)
+
+## Pages
+
+- [Home](https://smehdi.dev): Portfolio homepage — services, case studies, testimonials, and contact
+- [Blog](https://smehdi.dev/blog): Practical articles on web development, CRM systems, and digital marketing
+
+## Blog Posts
+
+- [Real-Time Lead Routing CRM with Next.js & Supabase](https://smehdi.dev/blog/crm-nextjs-supabase): How to build a CRM that automatically qualifies, routes, and follows up with real estate leads — cutting manual data entry by 45% in 60 days.
+- [Why Your Real Estate Website Is Losing Leads](https://smehdi.dev/blog/real-estate-website-losing-leads): The UX and technical patterns that turn visitors into qualified leads — from auditing 10+ property sites.
+- [The Landing Page That Fixed Our Google Ads ROI](https://smehdi.dev/blog/google-ads-landing-page-that-converts): The exact structure and copy framework that took a campaign from -20% ROI to 4.2x ROAS in 6 weeks.
+- [Full Marketing Analytics Stack for Under $50/Month](https://smehdi.dev/blog/marketing-analytics-stack-under-50): GA4, server-side events, Microsoft Clarity, and a custom Looker Studio dashboard for less.
+- [Marketing Automation on a Budget: Where to Start](https://smehdi.dev/blog/marketing-automation-budget-what-to-build-first): The practical order of automations to build — from instant lead follow-up to re-engagement.
+
+## Contact
+
+Email: hello@smehdi.dev
+WhatsApp: +971585157295
+Location: Dubai, UAE (available for remote projects worldwide)

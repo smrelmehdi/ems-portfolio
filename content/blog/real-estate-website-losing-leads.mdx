@@ -29,10 +29,12 @@ Most agencies respond in 47 minutes on average. Some don't respond the same day.
 The fix is not "hire more people." The fix is automation:
 
 1. Immediate auto-reply (email + SMS/WhatsApp) confirming you received the enquiry and will call within 15 minutes
-2. Agent notification via WhatsApp (not email — nobody checks email fast enough)
+2. Agent notification via [WhatsApp Business API](https://business.whatsapp.com/) (not email — nobody checks email fast enough)
 3. An assigned owner for every lead the moment it comes in
 
 The auto-reply alone will reduce drop-off significantly because it reassures the lead they haven't shouted into a void.
+
+The full technical implementation — routing logic, WhatsApp notifications, and SLA monitoring — is in [Real-Time Lead Routing CRM with Next.js & Supabase](/blog/crm-nextjs-supabase).
 
 ## Problem 3: No SEO Beyond the Homepage
 
@@ -65,7 +67,9 @@ What you actually need to track:
 
 Without this chain, you can't tell which Meta Ad is actually making you money (vs. which one is generating curious tyre-kickers), and you can't tell which agent has the best close rate.
 
-**Fix:** UTM parameters captured at lead intake, stored in your CRM alongside the lead record. A simple reporting view (even a Supabase view surfaced in a dashboard) will show you the full chain from ad spend to deal closed.
+**Fix:** UTM parameters captured at lead intake, stored in your CRM alongside the lead record. A simple reporting view (even a [Supabase](https://supabase.com) view surfaced in a dashboard) will show you the full chain from ad spend to deal closed.
+
+For the complete analytics setup — server-side conversion events, heatmaps, and a Looker Studio dashboard — see [Full Marketing Analytics Stack for Under $50/Month](/blog/marketing-analytics-stack-under-50).
 
 ---
 

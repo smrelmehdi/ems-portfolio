@@ -208,18 +208,22 @@ export default function Testimonials() {
       </motion.div>
 
       {/* Dot indicators */}
-      <div className="mt-5 flex items-center justify-center gap-2">
+      <div className="mt-5 flex items-center justify-center gap-0">
         {testimonials.map((_, i) => (
           <button
             key={i}
             onClick={() => setCurrent(i)}
             aria-label={`Go to testimonial ${i + 1}`}
-            className={`transition-all duration-300 rounded-full ${
-              i === current
-                ? "w-6 h-2.5 bg-(--primary)"
-                : "w-2.5 h-2.5 bg-(--border) hover:bg-(--muted)"
-            }`}
-          />
+            className="p-3 flex items-center justify-center"
+          >
+            <span
+              className={`transition-all duration-300 rounded-full block ${
+                i === current
+                  ? "w-6 h-2.5 bg-(--primary)"
+                  : "w-2.5 h-2.5 bg-(--border) hover:bg-(--muted)"
+              }`}
+            />
+          </button>
         ))}
       </div>
 

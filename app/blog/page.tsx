@@ -21,7 +21,7 @@ export default function BlogPage() {
   return (
     <main className="min-h-screen bg-white">
       {/* Terminal header */}
-      <div className="section pt-28 md:pt-36 pb-12 md:pb-16">
+      <header className="section pt-28 md:pt-36 pb-12 md:pb-16">
         <div className="rounded-2xl overflow-hidden border border-(--border) shadow-sm mb-10">
           {/* Window chrome */}
           <div className="bg-[#1a1a2e] px-4 py-3 flex items-center gap-2">
@@ -55,10 +55,10 @@ export default function BlogPage() {
         <p className="text-(--muted) text-base md:text-lg max-w-xl">
           Practical articles on building web apps, CRM systems, and lead generation — based on real projects.
         </p>
-      </div>
+      </header>
 
       {/* Post list */}
-      <div className="section pb-24">
+      <section className="section pb-24">
         {posts.length === 0 ? (
           <p className="font-mono text-sm text-(--muted)">{"// no posts yet — check back soon"}</p>
         ) : (
@@ -111,7 +111,7 @@ export default function BlogPage() {
             ))}
           </div>
         )}
-      </div>
+      </section>
     </main>
   );
 }

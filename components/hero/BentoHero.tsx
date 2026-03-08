@@ -55,8 +55,8 @@ function ProjectsCard() {
       </div>
       {/* Positioning */}
       <div className="flex flex-col items-center gap-0.5 mt-1 text-xs font-medium">
-        <span className="text-red-500">✖ Developer Marketer</span>
-        <span className="text-green-500">✔ Growth Partner</span>
+        <span className="text-red-600">✖ Developer Marketer</span>
+        <span className="text-green-700">✔ Growth Partner</span>
       </div>
     </div>
   );

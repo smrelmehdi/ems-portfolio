@@ -18,10 +18,10 @@ Not everything is worth automating. This is the order I recommend, built on one 
 
 The most valuable automation in any service business isn't a nurture sequence or a re-engagement campaign. It's responding to a new lead within 2 minutes.
 
-A Harvard Business Review study found that responding to a lead within 5 minutes makes you **100x more likely to reach them** than responding after 30 minutes. Every business knows this. Almost none have automated it.
+A [Harvard Business Review study](https://hbr.org) found that responding to a lead within 5 minutes makes you **100x more likely to reach them** than responding after 30 minutes. Every business knows this. Almost none have automated it.
 
 What to build:
-- Form submission → instant WhatsApp message to lead (using WhatsApp Business API or Twilio)
+- Form submission → instant WhatsApp message to lead (using [WhatsApp Business API](https://business.whatsapp.com/) or [Twilio](https://twilio.com))
 - Simultaneously → notification to your sales team with full lead context
 - 1-hour delay → follow-up SMS if no reply
 
@@ -46,7 +46,9 @@ I build a 3-touch qualification sequence that runs automatically after initial c
 
 Leads who reply to Touch 1 go to a "hot" segment. Those who don't go to a long-term nurture sequence (see step 4).
 
-**Built with:** n8n (self-hosted, free) or Make ($9/month) + Supabase for lead state management
+**Built with:** [n8n](https://n8n.io) (self-hosted, free) or Make ($9/month) + [Supabase](https://supabase.com) for lead state management.
+
+The full CRM and lead routing architecture behind this is in [Real-Time Lead Routing CRM with Next.js & Supabase](/blog/crm-nextjs-supabase).
 
 ### 3. Onboarding flow for new clients
 
@@ -81,7 +83,7 @@ Build a 12-touch nurture sequence over 6 months. Content ideas:
 
 Keep it human. Don't automate the tone out of it.
 
-**Built with:** ConvertKit (free up to 1,000 contacts) or your CRM's email sequences
+**Built with:** [Kit (ConvertKit)](https://kit.com) (free up to 1,000 contacts) or your CRM's email sequences
 
 ### 5. Re-engagement campaign for cold leads
 
@@ -99,12 +101,12 @@ Response rate on this sequence is consistently 8–12% of cold leads. That's pip
 
 | Use Case | Tool | Why |
 |---|---|---|
-| WhatsApp automation | WhatsApp Business API + Twilio | Scale + reliability |
-| Workflow automation | n8n (self-hosted) | Free, powerful, no per-task pricing |
-| Email sequences | ConvertKit or Loops | Clean, simple, affordable |
-| Forms | Tally | Free, beautiful, Notion-like |
-| Scheduling | Calendly | Standard for a reason |
-| CRM (if you don't have one) | Notion + custom Supabase | I build these — see my CRM service |
+| WhatsApp automation | [WhatsApp Business API](https://business.whatsapp.com/) + [Twilio](https://twilio.com) | Scale + reliability |
+| Workflow automation | [n8n](https://n8n.io) (self-hosted) | Free, powerful, no per-task pricing |
+| Email sequences | [Kit (ConvertKit)](https://kit.com) or Loops | Clean, simple, affordable |
+| Forms | [Tally](https://tally.so) | Free, beautiful, Notion-like |
+| Scheduling | [Calendly](https://calendly.com) | Standard for a reason |
+| CRM (if you don't have one) | Notion + custom Supabase | I build these — [full breakdown here](/blog/crm-nextjs-supabase) |
 
 ## What Not to Automate
 
@@ -128,5 +130,7 @@ That's it. You'll have covered the highest-ROI automation in your business befor
 Everything else can come later.
 
 ---
+
+If you're tracking marketing performance alongside automation, the analytics stack that ties it all together is in [Full Marketing Analytics Stack for Under $50/Month](/blog/marketing-analytics-stack-under-50).
 
 Want this built and running for your business? [Let's talk about what makes sense for you.](/#contact)

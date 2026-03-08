@@ -145,7 +145,7 @@ const jsonLd = {
       },
     },
     {
-      "@type": "ProfessionalService",
+      "@type": "Service",
       "@id": `${siteUrl}/#service`,
       name: "Mehdi — Development & Marketing",
       url: siteUrl,

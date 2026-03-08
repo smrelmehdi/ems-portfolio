@@ -2,9 +2,9 @@
 
 export default function GradientBackground() {
   return (
-    <div className="fixed inset-0 -z-10 overflow-hidden">
+    <div className="fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
       {/* Base gradient */}
-      <div className="absolute inset-0 bg-gradient-to-br from-purple-50 via-white to-blue-50" />
+      <div className="absolute inset-0 bg-linear-to-br from-purple-50 via-white to-blue-50" />
       
       {/* Animated orbs */}
       <div className="absolute top-0 -left-4 w-72 h-72 bg-purple-300 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob" />

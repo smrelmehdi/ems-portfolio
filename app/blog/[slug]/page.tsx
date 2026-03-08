@@ -142,8 +142,9 @@ export default async function BlogPostPage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* Back link */}
-      <div className="section pt-24 md:pt-32">
+      <article>
+      {/* Back link + header */}
+      <header className="section pt-24 md:pt-32">
         <div className="max-w-3xl mx-auto">
         <Link
           href="/blog"
@@ -185,17 +186,18 @@ export default async function BlogPostPage({ params }: Props) {
           <span>Mehdi</span>
         </div>
         </div>
-      </div>
+      </header>
 
       {/* Content */}
-      <div className="section pb-24">
+      <section className="section pb-24">
         <div className="max-w-3xl mx-auto">
           <MDXRemote source={post.content} components={mdxComponents} />
         </div>
-      </div>
+      </section>
+      </article>
 
       {/* CTA */}
-      <div className="section pb-24">
+      <aside className="section pb-24">
         <div className="max-w-3xl mx-auto rounded-3xl bg-linear-to-br from-(--primary) to-purple-600 p-8 md:p-10 text-white">
           <p className="text-xs uppercase tracking-widest opacity-80 mb-3">Work with me</p>
           <h2 className="text-2xl md:text-3xl font-bold mb-3 leading-snug">
@@ -212,7 +214,7 @@ export default async function BlogPostPage({ params }: Props) {
             Get in touch →
           </Link>
         </div>
-      </div>
+      </aside>
     </main>
   );
 }

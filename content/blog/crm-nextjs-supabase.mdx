@@ -6,7 +6,7 @@ tags: ["Next.js", "Supabase", "CRM", "Lead Generation", "Real Estate"]
 published: true
 ---
 
-Most real estate agencies lose leads in the gap between a form submission and a human response. The average response time in the industry is **47 minutes**. In that window, a lead has already called three competitors.
+Most real estate agencies lose leads in the gap between a form submission and a human response. The average response time in the industry is **47 minutes**. In that window, a lead has already called three competitors. (The UX patterns that cause this at the website level are covered in [Why Your Real Estate Website Is Losing Leads](/blog/real-estate-website-losing-leads).)
 
 This post breaks down the system I built to close that gap entirely.
 
@@ -37,7 +37,7 @@ Website Form / Meta Lead Ads
 
 ### Intake Layer
 
-All lead sources — website forms, Meta Lead Ads, walk-ins — push to a single Supabase Edge Function. This function:
+All lead sources — website forms, Meta Lead Ads, walk-ins — push to a single [Supabase Edge Function](https://supabase.com/docs/guides/functions). This function:
 
 1. Deduplicates by phone number (prevents the same lead going to two agents)
 2. Enriches the record with UTM parameters to track which campaign drove it
@@ -52,14 +52,14 @@ This replaced a WhatsApp group argument happening three times a week.
 ### Notification Layer
 
 Once assigned, the agent gets:
-- A WhatsApp message via the Business API (immediate, mobile-native)
+- A WhatsApp message via the [WhatsApp Business API](https://business.whatsapp.com/) (immediate, mobile-native)
 - An email with full lead context
 
 Both fire within **under 2 seconds** of the form submission.
 
 ## The CRM Dashboard
 
-The frontend is a Next.js App Router application with a Supabase real-time subscription. Agents see their pipeline update live — no page refresh, no "did that lead come in yet?" questions.
+The frontend is a [Next.js App Router](https://nextjs.org/docs/app) application with a [Supabase](https://supabase.com) real-time subscription. Agents see their pipeline update live — no page refresh, no "did that lead come in yet?" questions.
 
 Key views:
 - **My Pipeline** — leads assigned to the logged-in agent, grouped by stage
@@ -84,5 +84,7 @@ One thing I underestimated: agent adoption. The WhatsApp notification was the ke
 If I built this again I'd add WhatsApp reply-to-update directly in the pipeline (read: an agent replies "interested" and the lead stage updates automatically). That's the next iteration.
 
 ---
+
+If you're running paid ads to this pipeline, the landing page setup that makes those leads actually convert is in [The Landing Page That Fixed Our Google Ads ROI](/blog/google-ads-landing-page-that-converts).
 
 Building something similar for your team? [Get in touch](/#contact) — this kind of system typically takes 3–4 weeks to ship.
