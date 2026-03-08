@@ -3,6 +3,7 @@
 import { motion, useInView, useMotionValue, useSpring, useTransform, animate } from "framer-motion";
 import Image from "next/image";
 import { useRef, useEffect, useState, MouseEvent } from "react";
+import ProjectsOverlay from "./ProjectsOverlay";
 
 // ─── Project data ─────────────────────────────────────────────────────────────
 
@@ -13,7 +14,7 @@ const altamimi = {
   tagline: "Luxury brokerage digital infrastructure",
   problem: "Legacy system slowed lead processing by 60%.",
   solution: "Dynamic CMS, real-time routing & automated SEO generation.",
-  tech: ["Next.js", "Supabase", "Vercel", "Stripe"],
+  tech: ["Next.js", "Supabase", "Vercel", "Tailwind"],
   metrics: [
     { value: 10, suffix: "×", label: "Page Speed" },
     { value: 80, suffix: "%", label: "Faster Leads" },
@@ -433,8 +434,11 @@ const gridBg = "bg-[linear-gradient(to_right,rgba(255,255,255,0.05)_1px,transpar
 export default function CaseStudies() {
   const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
+  const [overlayOpen, setOverlayOpen] = useState(false);
 
   return (
+    <>
+    <ProjectsOverlay open={overlayOpen} onClose={() => setOverlayOpen(false)} />
     <section id="work" ref={ref} className="section py-20 md:py-28">
 
       {/* ── Section header ── */}
@@ -451,8 +455,8 @@ export default function CaseStudies() {
               Selected Work
             </span>
           </div>
-          <a
-            href="#contact"
+          <button
+            onClick={() => setOverlayOpen(true)}
             className="group relative flex items-center gap-2 rounded-full border border-[var(--primary)]/30 bg-[var(--primary)]/5 px-4 py-1.5 text-xs font-semibold text-[var(--primary)] hover:bg-[var(--primary)] hover:text-white hover:border-[var(--primary)] transition-all duration-300 overflow-hidden"
           >
             <span className="relative z-10">View all projects</span>
@@ -461,7 +465,7 @@ export default function CaseStudies() {
                 <path d="M1 4h6M4.5 1.5L7 4l-2.5 2.5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>
             </span>
-          </a>
+          </button>
         </div>
         <div className="flex flex-col md:flex-row md:items-end gap-3 md:gap-8">
           <h2 className="text-4xl md:text-6xl font-bold tracking-tight leading-none text-[var(--foreground)]">
@@ -779,5 +783,6 @@ export default function CaseStudies() {
 
       </motion.div>
     </section>
+    </>
   );
 }

@@ -1,6 +1,8 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useInView, useMotionValue, useSpring } from "framer-motion";
+import Image from "next/image";
+import { useEffect, useRef } from "react";
 import InteractiveCard from "./InteractiveCard";
 import AnimatedMetric from "./AnimatedMetric";
 import LiveClock from "./LiveClock";
@@ -9,6 +11,51 @@ import ClientSatisfactionMetric from "./ClientSatisfactionMetric";
 import dynamic from "next/dynamic";
 const MarketingMetrics = dynamic(() => import("./MarketingMetrics"), { ssr: false });
 const TerminalEasterEgg = dynamic(() => import("./TerminalEasterEgg"), { ssr: false });
+
+function ProjectsCard() {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true });
+  const motionValue = useMotionValue(0);
+  const springValue = useSpring(motionValue, { duration: 2000 });
+  const displayValue = useMotionValue(0);
+
+  useEffect(() => {
+    if (isInView) motionValue.set(47);
+  }, [isInView, motionValue]);
+
+  useEffect(() => {
+    return springValue.on("change", (latest) => {
+      displayValue.set(Math.round(latest));
+    });
+  }, [springValue, displayValue]);
+
+  return (
+    <div
+      ref={ref}
+      className="flex flex-col items-center justify-center gap-2 h-full"
+    >
+      {/* Photo */}
+      <div className="relative w-14 h-14 rounded-full overflow-hidden ring-2 ring-[var(--primary)]/40 ring-offset-2 ring-offset-transparent shrink-0">
+        <Image
+          src="/mehdi.jpg"
+          alt="Mehdi"
+          fill
+          priority
+          className="object-cover object-top"
+          sizes="56px"
+        />
+      </div>
+      {/* Number */}
+      <div className="flex flex-col items-center gap-0.5">
+        <div className="text-3xl font-bold text-[var(--foreground)] leading-none">
+          <span className="text-lg">🚀</span>{" "}
+          <motion.span>{displayValue}</motion.span>+
+        </div>
+        <div className="text-xs text-[var(--muted)] text-center">Projects Shipped</div>
+      </div>
+    </div>
+  );
+}
 
 const skills = [
   { name: "Frontend Systems", icon: "⚛️", level: 95 },
@@ -101,15 +148,10 @@ export default function BentoHero() {
             </InteractiveCard>
           </motion.div>
 
-          {/* Metric - Projects */}
+          {/* Metric - Projects + Photo */}
           <motion.div variants={itemVariants} className="md:col-span-1 md:row-span-1">
             <InteractiveCard className="h-full">
-              <AnimatedMetric
-                value={47}
-                label="Projects Shipped"
-                suffix="+"
-                icon="🚀"
-              />
+              <ProjectsCard />
             </InteractiveCard>
           </motion.div>
 

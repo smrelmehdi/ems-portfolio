@@ -1,10 +1,16 @@
 "use client";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+import { useState } from "react";
+
+const navItems = ["About", "Work", "Services", "Testimonials"];
 
 export default function Navbar() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
   return (
-    <header className="w-full border-b border-(--border) bg-white/60 backdrop-blur-lg shadow-lg">
+    <header className="w-full border-b border-(--border) bg-white/60 backdrop-blur-lg shadow-lg sticky top-0 z-40">
       <div className="section flex h-20 items-center justify-between">
+        {/* Logo */}
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -14,8 +20,9 @@ export default function Navbar() {
           EMS.
         </motion.div>
 
+        {/* Desktop nav */}
         <nav className="hidden gap-8 text-sm text-(--muted) md:flex">
-          {["About", "Work", "Services", "Testimonials"].map((item, idx) => (
+          {navItems.map((item, idx) => (
             <motion.a
               key={item}
               href={`#${item.toLowerCase()}`}
@@ -26,18 +33,14 @@ export default function Navbar() {
               whileHover={{ scale: 1.08 }}
             >
               {item}
-              <motion.span
-                layoutId="underline"
-                className="absolute left-0 -bottom-1 h-0.5 w-full bg-(--primary) opacity-0 group-hover:opacity-100"
-                transition={{ duration: 0.2 }}
-              />
             </motion.a>
           ))}
         </nav>
 
+        {/* Desktop CTA */}
         <motion.a
           href="#contact"
-          className="rounded-xl bg-(--primary) px-4 py-2 text-sm font-medium text-white transition hover:opacity-90 shadow-lg"
+          className="hidden md:inline-flex rounded-xl bg-(--primary) px-4 py-2 text-sm font-medium text-white transition hover:opacity-90 shadow-lg"
           whileHover={{ scale: 1.07, boxShadow: "0 4px 24px rgba(0,0,0,0.12)" }}
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
@@ -45,7 +48,63 @@ export default function Navbar() {
         >
           Contact
         </motion.a>
+
+        {/* Mobile hamburger */}
+        <button
+          onClick={() => setMenuOpen((prev) => !prev)}
+          className="md:hidden flex flex-col justify-center items-center w-10 h-10 gap-1.5 rounded-lg hover:bg-black/5 transition-colors"
+          aria-label="Toggle menu"
+        >
+          <motion.span
+            animate={menuOpen ? { rotate: 45, y: 8 } : { rotate: 0, y: 0 }}
+            transition={{ duration: 0.2 }}
+            className="block w-5 h-0.5 bg-(--foreground) rounded-full origin-center"
+          />
+          <motion.span
+            animate={menuOpen ? { opacity: 0, scaleX: 0 } : { opacity: 1, scaleX: 1 }}
+            transition={{ duration: 0.15 }}
+            className="block w-5 h-0.5 bg-(--foreground) rounded-full"
+          />
+          <motion.span
+            animate={menuOpen ? { rotate: -45, y: -8 } : { rotate: 0, y: 0 }}
+            transition={{ duration: 0.2 }}
+            className="block w-5 h-0.5 bg-(--foreground) rounded-full origin-center"
+          />
+        </button>
       </div>
+
+      {/* Mobile menu dropdown */}
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.22, ease: "easeInOut" }}
+            className="md:hidden overflow-hidden border-t border-(--border) bg-white/90 backdrop-blur-lg"
+          >
+            <nav className="section flex flex-col py-4 gap-1">
+              {navItems.map((item) => (
+                <a
+                  key={item}
+                  href={`#${item.toLowerCase()}`}
+                  onClick={() => setMenuOpen(false)}
+                  className="py-3 px-2 text-sm font-medium text-(--muted) hover:text-(--foreground) hover:bg-black/5 rounded-lg transition-colors"
+                >
+                  {item}
+                </a>
+              ))}
+              <a
+                href="#contact"
+                onClick={() => setMenuOpen(false)}
+                className="mt-2 rounded-xl bg-(--primary) px-4 py-3 text-sm font-medium text-white text-center transition hover:opacity-90"
+              >
+                Contact
+              </a>
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

@@ -19,38 +19,38 @@ const item = {
 const services = [
   {
     img: "/icon-platforms.png",
-    alt: "Digital Platforms icon",
+    alt: "Website & Web App icon",
     bg: "bg-white",
-    title: "Digital Platforms",
-    description: "Next.js platforms built for performance, SEO scalability and real business growth.",
+    title: "Websites & Web Apps",
+    description: "Fast, modern websites and web applications built to convert — from landing pages to full platforms. SEO-ready and built to scale.",
     tags: ["Next.js", "Supabase", "Vercel"],
     href: "#contact",
   },
   {
     img: "/icon-crm.png",
-    alt: "Lead Generation & CRM icon",
+    alt: "CRM & Lead Systems icon",
     bg: "bg-white",
-    title: "Lead Generation & CRM",
-    description: "Landing flows, CRM routing and conversion-focused funnels that close more leads.",
+    title: "CRM & Lead Systems",
+    description: "Systems that capture, qualify and route leads automatically — so no opportunity slips through. From contact forms to full CRM pipelines.",
     tags: ["React", "Supabase", "APIs"],
     href: "#contact",
   },
   {
     img: "/icon-automation.png",
-    alt: "Automation Infrastructure icon",
+    alt: "Marketing & Lead Generation icon",
     bg: "bg-white",
-    title: "Automation Infrastructure",
-    description: "Smart workflows, follow-ups and operational automations that run while you sleep.",
-    tags: ["Supabase", "CronJobs", "RLS"],
+    title: "Marketing & Lead Generation",
+    description: "Paid campaigns, landing pages and conversion funnels designed to bring in real leads — not just traffic. Meta, Google and organic strategies.",
+    tags: ["Meta Ads", "Google Ads", "SEO"],
     href: "#contact",
   },
   {
     img: "/icon-analytics.png",
-    alt: "Analytics & Attribution icon",
+    alt: "Analytics & Reporting icon",
     bg: "bg-white",
-    title: "Analytics & Attribution",
-    description: "Tracking systems to measure growth, revenue impact and marketing ROI clearly.",
-    tags: ["PostgreSQL", "Search Console", "Stripe"],
+    title: "Analytics & Reporting",
+    description: "Know exactly what's working and what isn't. Custom dashboards and tracking setups that turn your data into decisions you can act on.",
+    tags: ["GA4", "Search Console", "Dashboards"],
     href: "#contact",
   },
 ];
@@ -82,7 +82,7 @@ export default function Services() {
             Services I Offer
           </h2>
           <p className="text-[var(--muted)] text-base md:text-lg md:pb-1.5">
-            Building scalable digital platforms and growth systems focused on results.
+            From websites to campaigns — everything you need to grow online, in one place.
           </p>
         </div>
       </motion.div>

@@ -41,7 +41,7 @@ export default function TerminalEasterEgg() {
     const activateTimer = setTimeout(() => {
       setHasActivated(true);
       setShowBubble(true);
-    }, 3000);
+    }, 7000);
     return () => clearTimeout(activateTimer);
   }, []);
 

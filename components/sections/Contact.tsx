@@ -4,12 +4,12 @@ import { motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
 import Image from "next/image";
 
-const CONTACT_EMAIL = "hello@mehdi.dev"; // ← update this
+const CONTACT_EMAIL = "hello@smehdi.dev";
 
 const stats = [
   { value: "24h", label: "Response time" },
   { value: "100%", label: "Satisfaction" },
-  { value: "3+", label: "Projects shipped" },
+  { value: "47+", label: "Projects shipped" },
 ];
 
 export default function Contact() {
@@ -162,7 +162,7 @@ export default function Contact() {
               <textarea
                 id="message" name="message" required rows={5}
                 value={form.message} onChange={handleChange}
-                placeholder="Tell me about your project — what you need, your timeline, your goals..."
+                placeholder={`Tell me about your project...\n\n• What are you building?\n• Timeline\n• Budget (optional)`}
                 className="rounded-xl border border-[var(--border)] bg-[#f8fafc] px-4 py-3 text-sm text-[var(--foreground)] placeholder:text-[var(--muted)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)] focus:border-transparent transition resize-none flex-1 min-h-[140px]"
               />
             </div>
@@ -173,7 +173,7 @@ export default function Contact() {
             >
               {/* shimmer sweep */}
               <span className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/15 to-transparent" />
-              {sent ? "Opening your mail client…" : "Send Message"}
+              {sent ? "Opening your mail client…" : "Discuss my project"}
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className="transition-transform group-hover:translate-x-0.5">
                 <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
@@ -183,7 +183,7 @@ export default function Contact() {
           {/* Bottom: quick options */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 text-xs text-[var(--muted)]">
             <a
-              href="https://wa.me/yourphonenumber"
+              href="https://wa.me/+971585157295"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 rounded-xl border border-[var(--border)] px-4 py-2.5 font-semibold text-[var(--foreground)] hover:border-green-400 hover:text-green-600 transition-colors group"
@@ -195,10 +195,20 @@ export default function Contact() {
               Quick chat on WhatsApp
             </a>
             <span className="hidden sm:block text-[var(--border)]">/</span>
-            <a href={`mailto:${CONTACT_EMAIL}`} className="text-[var(--primary)] font-semibold hover:underline">
+            <a
+              href={`mailto:${CONTACT_EMAIL}`}
+              className="flex items-center gap-2 rounded-xl border border-[var(--border)] px-4 py-2.5 font-semibold text-[var(--foreground)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-[var(--primary)]">
+                <rect width="20" height="16" x="2" y="4" rx="2"/>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+              </svg>
               {CONTACT_EMAIL}
             </a>
           </div>
+          <p className="text-center text-xs text-[var(--muted)] mt-2">
+            ⚡ Usually replies within a few hours — within 24h at most.
+          </p>
         </motion.div>
 
       </div>

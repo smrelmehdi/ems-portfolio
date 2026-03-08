@@ -214,7 +214,7 @@ export default function Testimonials() {
           </div>
           <div className="h-8 w-px bg-[var(--border)]" />
           <div className="text-center">
-            <div className="text-lg font-black text-[var(--foreground)]">3+</div>
+            <div className="text-lg font-black text-[var(--foreground)]">12+</div>
             <div className="text-[10px] uppercase tracking-widest text-[var(--muted)] font-semibold">Clients</div>
           </div>
         </div>
