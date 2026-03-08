@@ -35,7 +35,7 @@ function ProjectsCard() {
       className="flex flex-col items-center justify-center gap-2 h-full"
     >
       {/* Photo */}
-      <div className="relative w-14 h-14 rounded-full overflow-hidden ring-2 ring-[var(--primary)]/40 ring-offset-2 ring-offset-transparent shrink-0">
+      <div className="relative w-14 h-14 rounded-full overflow-hidden ring-2 ring-(--primary)/40 ring-offset-2 ring-offset-transparent shrink-0">
         <Image
           src="/mehdi.jpg"
           alt="Mehdi"
@@ -47,11 +47,16 @@ function ProjectsCard() {
       </div>
       {/* Number */}
       <div className="flex flex-col items-center gap-0.5">
-        <div className="text-3xl font-bold text-[var(--foreground)] leading-none">
+        <div className="text-3xl font-bold text-(--foreground) leading-none">
           <span className="text-lg">🚀</span>{" "}
           <motion.span>{displayValue}</motion.span>+
         </div>
-        <div className="text-xs text-[var(--muted)] text-center">Projects Shipped</div>
+        <div className="text-xs text-(--muted) text-center">Projects Shipped</div>
+      </div>
+      {/* Positioning */}
+      <div className="flex flex-col items-center gap-0.5 mt-1 text-xs font-medium">
+        <span className="text-red-500">✖ Developer Marketer</span>
+        <span className="text-green-500">✔ Growth Partner</span>
       </div>
     </div>
   );
@@ -98,18 +103,10 @@ export default function BentoHero() {
           {/* Main Title - Spans 2x2 */}
           <motion.div
             variants={itemVariants}
-            className="md:col-span-2 md:row-span-2 rounded-3xl bg-gradient-to-br from-[var(--primary)] to-purple-600 p-6 md:p-8 flex flex-col justify-between text-white overflow-hidden relative min-h-[260px] md:min-h-0"
+            className="md:col-span-2 md:row-span-2 rounded-3xl bg-linear-to-br from-(--primary) to-purple-600 p-6 md:p-8 flex flex-col justify-between text-white overflow-hidden relative min-h-65 md:min-h-0"
           >
-            <div className="absolute inset-0 bg-grid-white/10 [mask-image:linear-gradient(0deg,transparent,black)]" />
+            <div className="absolute inset-0 bg-grid-white/10 mask-[linear-gradient(0deg,transparent,black)]" />
             <div className="relative z-10">
-              <motion.p
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.3 }}
-                className="text-xs uppercase tracking-wider opacity-90 mb-4"
-              >
-                Developer × Marketer
-              </motion.p>
               <motion.h1
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -119,6 +116,14 @@ export default function BentoHero() {
                 Building Digital Systems That{" "}
                 <span className="text-yellow-300">Drive Real Growth</span>
               </motion.h1>
+              <motion.p
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.5 }}
+                className="text-sm opacity-75 mt-3 font-medium"
+              >
+                12+ years · Software Engineer &amp; Seasoned Marketer
+              </motion.p>
             </div>
             <motion.div
               initial={{ opacity: 0 }}
@@ -128,7 +133,7 @@ export default function BentoHero() {
             >
               <a
                 href="#contact"
-                className="rounded-xl bg-white text-[var(--primary)] px-6 py-3 text-sm font-semibold hover:bg-yellow-300 transition-all hover:scale-105 active:scale-95"
+                className="rounded-xl bg-white text-(--primary) px-6 py-3 text-sm font-semibold hover:bg-yellow-300 transition-all hover:scale-105 active:scale-95"
               >
                 Let's Talk
               </a>
@@ -155,7 +160,6 @@ export default function BentoHero() {
             </InteractiveCard>
           </motion.div>
 
-          {/* Marketing Metrics - Increased height */}
           <motion.div variants={itemVariants} className="md:col-span-2 md:row-span-2">
             <InteractiveCard className="h-full">
               <MarketingMetrics />
@@ -167,32 +171,32 @@ export default function BentoHero() {
             variants={itemVariants}
             className="md:col-span-2 md:row-span-1 rounded-3xl bg-white/60 backdrop-blur-xl border border-white/20 p-6 overflow-hidden"
           >
-            <h2 className="text-sm font-semibold text-[var(--foreground)] mb-4">
+            <h2 className="text-sm font-semibold text-(--foreground) mb-4">
               Core Skills
             </h2>
             <div className="flex flex-wrap gap-3">
-              <div className="flex items-center gap-1 px-1 py-1 rounded-full bg-white/80 shadow-sm text-[var(--foreground)] text-base font-medium">
+              <div className="flex items-center gap-1 px-1 py-1 rounded-full bg-white/80 shadow-sm text-(--foreground) text-base font-medium">
                 <span>🧩</span> Frontend Systems
               </div>
-              <div className="flex items-center gap-1 px-1 py-1 rounded-full bg-white/80 shadow-sm text-[var(--foreground)] text-base font-medium">
+              <div className="flex items-center gap-1 px-1 py-1 rounded-full bg-white/80 shadow-sm text-(--foreground) text-base font-medium">
                 <span>▲</span> Next.js
               </div>
-              <div className="flex items-center gap-1 px-1 py-1 rounded-full bg-white/80 shadow-sm text-[var(--foreground)] text-base font-medium">
+              <div className="flex items-center gap-1 px-1 py-1 rounded-full bg-white/80 shadow-sm text-(--foreground) text-base font-medium">
                 <span>🗄️</span> Databases
               </div>
-              <div className="flex items-center gap-1 px-1 py-1 rounded-full bg-white/80 shadow-sm text-[var(--foreground)] text-base font-medium">
+              <div className="flex items-center gap-1 px-1 py-1 rounded-full bg-white/80 shadow-sm text-(--foreground) text-base font-medium">
                 <span>🔗</span> API Integrations
               </div>
-              <div className="flex items-center gap-1 px-1 py-1 rounded-full bg-white/80 shadow-sm text-[var(--foreground)] text-base font-medium">
+              <div className="flex items-center gap-1 px-1 py-1 rounded-full bg-white/80 shadow-sm text-(--foreground) text-base font-medium">
                 <span>🎯</span> Lead Funnels
               </div>
-              <div className="flex items-center gap-1 px-1 py-1 rounded-full bg-white/80 shadow-sm text-[var(--foreground)] text-base font-medium">
+              <div className="flex items-center gap-1 px-1 py-1 rounded-full bg-white/80 shadow-sm text-(--foreground) text-base font-medium">
                 <span>⚙️</span> Automation
               </div>
-              <div className="flex items-center gap-1 px-1 py-1 rounded-full bg-white/80 shadow-sm text-[var(--foreground)] text-base font-medium">
+              <div className="flex items-center gap-1 px-1 py-1 rounded-full bg-white/80 shadow-sm text-(--foreground) text-base font-medium">
                 <span>📊</span> Analytics
               </div>
-              <div className="flex items-center gap-1 px-1 py-1 rounded-full bg-white/80 shadow-sm text-[var(--foreground)] text-base font-medium">
+              <div className="flex items-center gap-1 px-1 py-1 rounded-full bg-white/80 shadow-sm text-(--foreground) text-base font-medium">
                 <span>🧬</span> CRM Workflows
               </div>
             </div>
@@ -206,33 +210,33 @@ export default function BentoHero() {
             <div className="grid grid-cols-3 gap-4 text-center">
               <div className="flex flex-col items-center">
                 <span className="text-2xl">😊</span>
-                <span className="text-lg font-bold text-[var(--foreground)]">150+</span>
-                <span className="text-xs text-[var(--muted)]">Happy Clients</span>
+                <span className="text-lg font-bold text-(--foreground)">150+</span>
+                <span className="text-xs text-(--muted)">Happy Clients</span>
               </div>
               <div className="flex flex-col items-center">
                 <span className="text-2xl">🚀</span>
-                <span className="text-lg font-bold text-[var(--foreground)]">47+</span>
-                <span className="text-xs text-[var(--muted)]">Projects Shipped</span>
+                <span className="text-lg font-bold text-(--foreground)">47+</span>
+                <span className="text-xs text-(--muted)">Projects Shipped</span>
               </div>
               <div className="flex flex-col items-center">
                 <span className="text-2xl">⭐</span>
                 <span 
-                  className="text-lg font-bold text-[var(--foreground)]"
+                  className="text-lg font-bold text-(--foreground)"
                   
                 >
                   98%
                 </span>
-                <span className="text-xs text-[var(--muted)]">Satisfaction</span>
+                <span className="text-xs text-(--muted)">Satisfaction</span>
               </div>
             </div>
             <div className="flex gap-4 mt-2">
-              <a href="https://github.com/smrelmehdi" className="text-[var(--primary)] hover:underline text-xs font-medium">
+              <a href="https://github.com/smrelmehdi" className="text-(--primary) hover:underline text-xs font-medium">
                 GitHub →
               </a>
-              <a href="https://www.linkedin.com/in/el-mehdi-smerjel/" className="text-[var(--primary)] hover:underline text-xs font-medium">
+              <a href="https://www.linkedin.com/in/el-mehdi-smerjel/" className="text-(--primary) hover:underline text-xs font-medium">
                 LinkedIn →
               </a>
-              <a href="https://x.com/ElMehdii87" className="text-[var(--primary)] hover:underline text-xs font-medium">
+              <a href="https://x.com/ElMehdii87" className="text-(--primary) hover:underline text-xs font-medium">
                 Twitter →
               </a>
             </div>
@@ -248,11 +252,11 @@ export default function BentoHero() {
           {/* CTA Card */}
 <motion.div
   variants={itemVariants}
-  className="md:col-span-2 md:row-span-1 rounded-3xl bg-gradient-to-br from-[var(--primary)] to-purple-600 p-6 text-white flex items-center justify-between overflow-hidden relative group cursor-pointer"
+  className="md:col-span-2 md:row-span-1 rounded-3xl bg-linear-to-br from-(--primary) to-purple-600 p-6 text-white flex items-center justify-between overflow-hidden relative group cursor-pointer"
   whileHover={{ scale: 1.02 }}
 >
   {/* Hover gradient overlay */}
-  <div className="absolute inset-0 bg-gradient-to-tr from-purple-600/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+  <div className="absolute inset-0 bg-linear-to-tr from-purple-600/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
   {/* Text */}
   <div className="relative z-10">
