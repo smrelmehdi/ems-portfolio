@@ -1,0 +1,16 @@
+{
+  "name": "Mehdi — Developer & Digital Marketer",
+  "short_name": "Mehdi",
+  "description": "Full-stack developer and digital marketer building high-performance web apps, CRM systems, and lead generation funnels.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#5B3FE8",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "48x48",
+      "type": "image/x-icon"
+    }
+  ]
+}

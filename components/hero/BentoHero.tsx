@@ -124,12 +124,20 @@ export default function BentoHero() {
               >
                 12+ years · Software Engineer &amp; Seasoned Marketer
               </motion.p>
+              <motion.p
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.55 }}
+                className="text-sm opacity-60 mt-1"
+              >
+                Helping startups and companies turn their websites into scalable revenue systems.
+              </motion.p>
             </div>
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.6 }}
-              className="flex flex-wrap gap-3 relative z-10"
+              className="flex flex-wrap gap-3 relative z-10 mt-2"
             >
               <a
                 href="#contact"
@@ -259,18 +267,24 @@ export default function BentoHero() {
   <div className="absolute inset-0 bg-linear-to-tr from-purple-600/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
   {/* Text */}
-  <div className="relative z-10">
-    <h2 className="text-xl font-bold mb-1">
-      Ready to Build Something Amazing?
+  <div className="relative z-10 flex flex-col gap-1.5">
+    <h2 className="text-xl font-bold leading-snug">
+      Let's Build Your Growth System
     </h2>
-    <p className="text-sm opacity-90">
-      Let's turn your vision into reality
+    <p className="text-xs opacity-75 tracking-wide">
+      Websites&nbsp;•&nbsp;Funnels&nbsp;•&nbsp;Automation&nbsp;•&nbsp;Analytics
     </p>
+    <a
+      href="#contact"
+      className="mt-1 self-start rounded-lg bg-white/15 hover:bg-yellow-300 hover:text-(--primary) px-4 py-1.5 text-xs font-semibold transition-all"
+    >
+      Let's Talk →
+    </a>
   </div>
 
   {/* Icon */}
   <div className="relative z-10 flex items-center justify-center w-12 h-12 rounded-xl bg-white/10 backdrop-blur-sm text-2xl group-hover:scale-110 transition-all duration-300 group-hover:shadow-[0_0_25px_rgba(255,220,100,0.6)]">
-    💡
+    🚀
   </div>
 </motion.div>
         </motion.div>
