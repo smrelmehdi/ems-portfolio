@@ -7,9 +7,12 @@ const testimonials = [
   {
     quote:
       "Mehdi delivered something we didn't think was possible in the timeline. The platform went from a slow legacy system to a 99/100 PageSpeed score, and our leads started routing automatically within a week of launch. It felt like years of work done in weeks.",
-    name: "Mohammed Al-Tamimi",
-    role: "CEO, Altamimi Real Estate",
-    initials: "MA",
+    name: "Abdulaziz Bin Saud Altamimi",
+    role: "Chairman, Altamimi Real Estate",
+    url: "altamimirealestate.com",
+    initials: "AA",
+    avatarBg: "bg-indigo-100",
+    avatarText: "text-indigo-600",
     metrics: [
       { value: "99/100", label: "PageSpeed" },
       { value: "10×", label: "Load Speed" },
@@ -18,26 +21,62 @@ const testimonials = [
   },
   {
     quote:
-      "Working with Mehdi transformed our sales process overnight. He built a CRM pipeline that automated 90% of our follow-up and our team now spends time closing, not chasing.",
-    name: "Sarah A.",
-    role: "Founder, Fintech Startup",
-    initials: "SA",
+      "Working with Mehdi was one of the best decisions I made for my brand. He understood immediately what I needed — a site that works as hard as I do. Clean, fast, and built to convert visitors into real business enquiries.",
+    name: "Nada Ehlali",
+    role: "Founder & Investor",
+    url: "nadaehlali.com",
+    initials: "NE",
+    avatarBg: "bg-rose-100",
+    avatarText: "text-rose-600",
+    metrics: [
+      { value: "3×", label: "Enquiries" },
+      { value: "< 1s", label: "Load Time" },
+      { value: "5★", label: "Rating" },
+    ],
+  },
+  {
+    quote:
+      "Mehdi built us a sales pipeline that completely changed how our team operates. Lead routing used to be a daily headache — now it's fully automated and our follow-up rate is through the roof. Genuinely game-changing for our sales floor.",
+    name: "Mohammed Alshamrani",
+    role: "Head of Sales, Invest Altamimi",
+    url: "investaltamimi.com",
+    initials: "MS",
+    avatarBg: "bg-blue-100",
+    avatarText: "text-blue-600",
     metrics: [
       { value: "90%", label: "Automated" },
-      { value: "3×", label: "More Deals" },
+      { value: "2×", label: "Close Rate" },
       { value: "4 wks", label: "Delivery" },
     ],
   },
   {
     quote:
-      "The analytics dashboard Mehdi built gave us visibility we never had before. We finally understand where our revenue comes from and can make confident decisions every week.",
-    name: "Khalid R.",
-    role: "Head of Growth, SaaS Co.",
-    initials: "KR",
+      "Mehdi has a rare combination of technical depth and business thinking. He didn't just build what I asked for — he spotted gaps in my funnel I hadn't noticed and fixed them before they cost me. That kind of initiative is hard to find.",
+    name: "Mehdi Karim",
+    role: "Founder & Investor",
+    url: "mehdikarim.com",
+    initials: "MK",
+    avatarBg: "bg-violet-100",
+    avatarText: "text-violet-600",
     metrics: [
-      { value: "100%", label: "Data Clarity" },
-      { value: "2×", label: "Faster Decisions" },
+      { value: "4.2×", label: "ROAS" },
+      { value: "+60%", label: "Conversions" },
       { value: "5★", label: "Rating" },
+    ],
+  },
+  {
+    quote:
+      "The analytics stack Mehdi set up gave our marketing team real clarity for the first time. We could finally see which campaigns were generating qualified leads versus just traffic. Our media budget got 40% more efficient in the first month.",
+    name: "Mouad Sahif",
+    role: "Head of Marketing, Synergie Medical",
+    url: "synergiemedical.ma",
+    initials: "MSa",
+    avatarBg: "bg-emerald-100",
+    avatarText: "text-emerald-600",
+    metrics: [
+      { value: "40%", label: "Budget Saved" },
+      { value: "100%", label: "Data Clarity" },
+      { value: "2×", label: "Faster Calls" },
     ],
   },
 ];
@@ -82,16 +121,16 @@ export default function Testimonials() {
         className="mb-12 md:mb-16"
       >
         <div className="flex items-center gap-3 mb-4">
-          <div className="h-px w-10 bg-[var(--primary)]" />
-          <span className="text-xs font-semibold uppercase tracking-widest text-[var(--primary)]">
+          <div className="h-px w-10 bg-(--primary)" />
+          <span className="text-xs font-semibold uppercase tracking-widest text-(--primary)">
             Client Stories
           </span>
         </div>
         <div className="flex flex-col md:flex-row md:items-end gap-3 md:gap-8">
-          <h2 className="text-4xl md:text-6xl font-bold tracking-tight leading-none text-[var(--foreground)]">
+          <h2 className="text-4xl md:text-6xl font-bold tracking-tight leading-none text-(--foreground)">
             What Clients Say
           </h2>
-          <p className="text-[var(--muted)] text-base md:text-lg md:pb-1.5">
+          <p className="text-(--muted) text-base md:text-lg md:pb-1.5">
             Results that speak louder than promises.
           </p>
         </div>
@@ -105,9 +144,9 @@ export default function Testimonials() {
         className="relative rounded-3xl overflow-hidden"
       >
         {/* Gradient background */}
-        <div className="absolute inset-0 bg-gradient-to-br from-[var(--primary)] to-purple-700" />
+        <div className="absolute inset-0 bg-linear-to-br from-(--primary) to-purple-700" />
         {/* Grid overlay */}
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:40px_40px]" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-size-[40px_40px]" />
         {/* Glow orbs */}
         <div className="absolute -bottom-16 -left-16 h-64 w-64 rounded-full bg-yellow-300/10 blur-3xl" />
         <div className="absolute -top-16 -right-16 h-64 w-64 rounded-full bg-pink-400/10 blur-3xl" />
@@ -132,13 +171,18 @@ export default function Testimonials() {
                 </blockquote>
 
                 <div className="mt-8 flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-2xl border-2 border-white/30 shrink-0 bg-white/20 flex items-center justify-center text-white font-bold text-sm">
+                  <div className="w-12 h-12 rounded-2xl border-2 border-white/30 shrink-0 flex items-center justify-center font-bold text-sm"
+                    style={{ background: 'rgba(255,255,255,0.15)', color: 'white' }}
+                  >
                     {t.initials}
                   </div>
                   <div>
                     <StarRating />
                     <p className="text-white font-bold text-sm mt-1">{t.name}</p>
                     <p className="text-white/70 text-xs">{t.role}</p>
+                    {t.url && (
+                      <p className="text-white/40 text-[10px] font-mono mt-0.5">{t.url}</p>
+                    )}
                   </div>
                 </div>
               </div>
@@ -172,8 +216,8 @@ export default function Testimonials() {
             aria-label={`Go to testimonial ${i + 1}`}
             className={`transition-all duration-300 rounded-full ${
               i === current
-                ? "w-6 h-2.5 bg-[var(--primary)]"
-                : "w-2.5 h-2.5 bg-[var(--border)] hover:bg-[var(--muted)]"
+                ? "w-6 h-2.5 bg-(--primary)"
+                : "w-2.5 h-2.5 bg-(--border) hover:bg-(--muted)"
             }`}
           />
         ))}
@@ -184,26 +228,28 @@ export default function Testimonials() {
         initial={{ opacity: 0, y: 16 }}
         animate={inView ? { opacity: 1, y: 0 } : {}}
         transition={{ duration: 0.6, delay: 0.35, ease: "easeOut" }}
-        className="mt-4 rounded-2xl border border-[var(--border)] bg-white px-6 py-4 flex flex-wrap items-center justify-between gap-4"
+        className="mt-4 rounded-2xl border border-(--border) bg-white px-6 py-4 flex flex-wrap items-center justify-between gap-4"
       >
         <div className="flex items-center gap-3">
           <div className="flex -space-x-2">
-            <div className="w-8 h-8 rounded-full bg-indigo-100 border-2 border-white flex items-center justify-center text-[10px] font-bold text-indigo-600">MA</div>
-            <div className="w-8 h-8 rounded-full bg-violet-100 border-2 border-white flex items-center justify-center text-[10px] font-bold text-violet-600">SA</div>
-            <div className="w-8 h-8 rounded-full bg-pink-100 border-2 border-white flex items-center justify-center text-[10px] font-bold text-pink-600">KR</div>
+            <div className="w-8 h-8 rounded-full bg-indigo-100 border-2 border-white flex items-center justify-center text-[10px] font-bold text-indigo-600">AA</div>
+            <div className="w-8 h-8 rounded-full bg-rose-100 border-2 border-white flex items-center justify-center text-[10px] font-bold text-rose-600">NE</div>
+            <div className="w-8 h-8 rounded-full bg-blue-100 border-2 border-white flex items-center justify-center text-[10px] font-bold text-blue-600">MS</div>
+            <div className="w-8 h-8 rounded-full bg-violet-100 border-2 border-white flex items-center justify-center text-[10px] font-bold text-violet-600">MK</div>
+            <div className="w-8 h-8 rounded-full bg-emerald-100 border-2 border-white flex items-center justify-center text-[10px] font-bold text-emerald-600">MS</div>
           </div>
-          <p className="text-sm text-[var(--muted)]">
-            <span className="font-semibold text-[var(--foreground)]">Trusted by founders</span> across real estate, fintech &amp; SaaS
+          <p className="text-sm text-(--muted)">
+            <span className="font-semibold text-(--foreground)">Trusted by founders &amp; leaders</span> across real estate, investment &amp; healthcare
           </p>
         </div>
         <div className="flex items-center gap-6">
           <div className="text-center">
-            <div className="text-lg font-black text-[var(--foreground)]">100%</div>
-            <div className="text-[10px] uppercase tracking-widest text-[var(--muted)] font-semibold">Satisfaction</div>
+            <div className="text-lg font-black text-(--foreground)">100%</div>
+            <div className="text-[10px] uppercase tracking-widest text-(--muted) font-semibold">Satisfaction</div>
           </div>
-          <div className="h-8 w-px bg-[var(--border)]" />
+          <div className="h-8 w-px bg-(--border)" />
           <div className="text-center">
-            <div className="text-lg font-black text-[var(--foreground)]">5.0</div>
+            <div className="text-lg font-black text-(--foreground)">5.0</div>
             <div className="flex justify-center mt-0.5">
               {[...Array(5)].map((_, i) => (
                 <svg key={i} width="10" height="10" viewBox="0 0 16 16" fill="none">
@@ -212,10 +258,10 @@ export default function Testimonials() {
               ))}
             </div>
           </div>
-          <div className="h-8 w-px bg-[var(--border)]" />
+          <div className="h-8 w-px bg-(--border)" />
           <div className="text-center">
-            <div className="text-lg font-black text-[var(--foreground)]">12+</div>
-            <div className="text-[10px] uppercase tracking-widest text-[var(--muted)] font-semibold">Clients</div>
+            <div className="text-lg font-black text-(--foreground)">15+</div>
+            <div className="text-[10px] uppercase tracking-widest text-(--muted) font-semibold">Clients</div>
           </div>
         </div>
       </motion.div>
