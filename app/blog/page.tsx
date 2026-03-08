@@ -3,12 +3,12 @@ import { getAllPosts } from "@/lib/blog";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Blog",
+  title: "Blog — Web Dev, CRM & Growth",
   description:
-    "Practical articles on web development, CRM systems, lead generation, and digital marketing — from 47+ projects shipped.",
+    "Practical articles on web development, CRM systems, lead generation, and digital marketing — written from 47+ real projects.",
   alternates: { canonical: "https://smehdi.dev/blog" },
   openGraph: {
-    title: "Blog — Mehdi",
+    title: "Blog — Web Dev, CRM & Growth | Mehdi",
     description:
       "Practical articles on web development, CRM systems, lead generation, and digital marketing.",
     url: "https://smehdi.dev/blog",
@@ -20,16 +20,37 @@ export default function BlogPage() {
 
   return (
     <main className="min-h-screen bg-white">
-      {/* Header */}
-      <div className="section pt-28 pb-12 md:pt-36 md:pb-16">
-        <div className="flex items-center gap-3 mb-4">
-          <div className="h-px w-10 bg-(--primary)" />
-          <span className="text-xs font-semibold uppercase tracking-widest text-(--primary)">
-            Writing
-          </span>
+      {/* Terminal header */}
+      <div className="section pt-28 md:pt-36 pb-12 md:pb-16">
+        <div className="rounded-2xl overflow-hidden border border-(--border) shadow-sm mb-10">
+          {/* Window chrome */}
+          <div className="bg-[#1a1a2e] px-4 py-3 flex items-center gap-2">
+            <span className="w-3 h-3 rounded-full bg-red-500/80" />
+            <span className="w-3 h-3 rounded-full bg-yellow-400/80" />
+            <span className="w-3 h-3 rounded-full bg-green-500/80" />
+            <span className="ml-3 font-mono text-xs text-white/40">smehdi.dev ~/writing</span>
+          </div>
+          {/* Terminal body */}
+          <div className="bg-[#0f0f1a] px-5 md:px-8 py-5 font-mono text-sm space-y-1">
+            <p>
+              <span className="text-green-400/70">$ </span>
+              <span className="text-white/70">whoami</span>
+            </p>
+            <p className="text-white/40 pl-4">mehdi — full-stack engineer &amp; growth partner, Dubai</p>
+            <p className="mt-2">
+              <span className="text-green-400/70">$ </span>
+              <span className="text-white/70">ls ./blog --sort=newest</span>
+            </p>
+            <p className="text-white/40 pl-4">{posts.length} articles · web dev · crm · growth · marketing</p>
+            <p className="mt-2 flex items-center gap-1">
+              <span className="text-green-400/70">$ </span>
+              <span className="inline-block w-2 h-4 bg-green-400/80 animate-pulse" />
+            </p>
+          </div>
         </div>
-        <h1 className="text-4xl md:text-6xl font-bold tracking-tight leading-none text-(--foreground) mb-4">
-          Blog
+
+        <h1 className="text-4xl md:text-6xl font-bold tracking-tight leading-none text-(--foreground) mb-3">
+          Writing
         </h1>
         <p className="text-(--muted) text-base md:text-lg max-w-xl">
           Practical articles on building web apps, CRM systems, and lead generation — based on real projects.
@@ -39,20 +60,23 @@ export default function BlogPage() {
       {/* Post list */}
       <div className="section pb-24">
         {posts.length === 0 ? (
-          <p className="text-(--muted)">No posts yet. Check back soon.</p>
+          <p className="font-mono text-sm text-(--muted)">{"// no posts yet — check back soon"}</p>
         ) : (
           <div className="divide-y divide-(--border)">
-            {posts.map((post) => (
+            {posts.map((post, index) => (
               <article key={post.slug} className="py-8 group">
                 <Link href={`/blog/${post.slug}`} className="block">
-                  {/* Tags */}
-                  <div className="flex flex-wrap gap-2 mb-3">
+                  {/* Number + tags */}
+                  <div className="flex flex-wrap items-center gap-2 mb-3">
+                    <span className="font-mono text-xs text-(--muted) tabular-nums select-none">
+                      {String(index + 1).padStart(2, "0")}.
+                    </span>
                     {post.tags.slice(0, 3).map((tag) => (
                       <span
                         key={tag}
-                        className="text-xs font-medium px-2.5 py-0.5 rounded-full bg-(--primary)/8 text-(--primary)"
+                        className="font-mono text-xs font-medium px-2 py-0.5 rounded-md bg-(--primary)/8 text-(--primary)"
                       >
-                        {tag}
+                        #{tag}
                       </span>
                     ))}
                   </div>
@@ -68,18 +92,18 @@ export default function BlogPage() {
                   </p>
 
                   {/* Meta */}
-                  <div className="flex items-center gap-4 text-xs text-(--muted)">
+                  <div className="flex items-center gap-3 font-mono text-xs text-(--muted)">
                     <time dateTime={post.date}>
                       {new Date(post.date).toLocaleDateString("en-US", {
                         year: "numeric",
-                        month: "long",
+                        month: "short",
                         day: "numeric",
                       })}
                     </time>
-                    <span>·</span>
+                    <span className="opacity-40">//</span>
                     <span>{post.readingTime} min read</span>
-                    <span className="ml-auto text-(--primary) font-medium text-xs group-hover:underline">
-                      Read →
+                    <span className="ml-auto text-(--primary) font-semibold not-font-mono group-hover:underline">
+                      read →
                     </span>
                   </div>
                 </Link>

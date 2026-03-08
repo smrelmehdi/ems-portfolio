@@ -1,0 +1,132 @@
+---
+title: "Marketing Automation on a Budget: Where to Start"
+date: "2026-03-05"
+description: "You don't need HubSpot to automate your marketing. The practical order of automations to build — from instant lead follow-up to re-engagement — using tools you already have."
+tags: ["Marketing Automation", "CRM", "Lead Generation", "Growth", "Tools"]
+published: true
+---
+
+When most businesses hear "marketing automation" they picture expensive platforms, six-month implementations, and consultants charging AED 500/hour to connect a form to an email.
+
+It doesn't have to work that way. Here's how I approach it with clients who have real budgets and real timelines.
+
+## The Automation Priority Order
+
+Not everything is worth automating. This is the order I recommend, built on one principle: **automate the thing closest to revenue first.**
+
+### 1. Lead follow-up (do this first, always)
+
+The most valuable automation in any service business isn't a nurture sequence or a re-engagement campaign. It's responding to a new lead within 2 minutes.
+
+A Harvard Business Review study found that responding to a lead within 5 minutes makes you **100x more likely to reach them** than responding after 30 minutes. Every business knows this. Almost none have automated it.
+
+What to build:
+- Form submission → instant WhatsApp message to lead (using WhatsApp Business API or Twilio)
+- Simultaneously → notification to your sales team with full lead context
+- 1-hour delay → follow-up SMS if no reply
+
+This alone, for most of my clients, is the entire ROI of the engagement.
+
+**Cost: ~$20–40/month** (Twilio or WhatsApp API, depending on volume)
+
+### 2. Lead qualification sequence
+
+Once you're responding fast, the next problem is: who's worth a sales call right now?
+
+I build a 3-touch qualification sequence that runs automatically after initial contact:
+
+**Touch 1 (immediate):** Confirmation message + one qualifying question
+> *"Thanks for reaching out! Quick question — are you looking to move within 3 months, or are you exploring options for later in the year?"*
+
+**Touch 2 (24 hours, if no reply):** Value-add message
+> *"While I wait to hear from you — here's a quick breakdown of what's included: [link to info page]"*
+
+**Touch 3 (72 hours, if still no reply):** Soft close
+> *"Still happy to help — I'll leave it with you. Feel free to reach out when the timing is right."*
+
+Leads who reply to Touch 1 go to a "hot" segment. Those who don't go to a long-term nurture sequence (see step 4).
+
+**Built with:** n8n (self-hosted, free) or Make ($9/month) + Supabase for lead state management
+
+### 3. Onboarding flow for new clients
+
+Once someone signs, the chaos begins — contracts, access requests, kick-off scheduling, intake forms. This is where most agencies drop the ball and first impressions get damaged.
+
+Automate the first 48 hours:
+
+```
+Signed → 
+  Send contract (DocuSign or PandaDoc)
+  Send intake questionnaire (Tally or Typeform)
+  Create client folder in Google Drive
+  Schedule kick-off call (Calendly link in email)
+  Notify your team in Slack
+```
+
+All of this can run without a human. The client feels taken care of. Your team shows up to the kick-off call with a completed brief.
+
+**Cost: ~$0–30/month** depending on tools already in use
+
+### 4. Long-term nurture sequence
+
+The leads who don't convert immediately aren't dead — they're just not ready. In high-ticket service businesses, 40–60% of eventual conversions come from leads first contacted more than 90 days ago.
+
+Build a 12-touch nurture sequence over 6 months. Content ideas:
+
+- Case study from a similar client
+- "What we're seeing in the market right now" update
+- One practical tip related to their problem
+- Social proof (a review or a testimonial)
+- Re-qualification question ("Has anything changed with your timeline?")
+
+Keep it human. Don't automate the tone out of it.
+
+**Built with:** ConvertKit (free up to 1,000 contacts) or your CRM's email sequences
+
+### 5. Re-engagement campaign for cold leads
+
+Every 90 days, run a batch campaign to leads who've gone cold. I use a simple 3-email sequence:
+
+**Email 1:** "Are you still planning to [goal]? I'm working with a client in a similar situation right now."
+
+**Email 2 (4 days later):** A piece of value — an article, a result, a data point relevant to them.
+
+**Email 3 (4 days later):** "I'll stop sending these if now's not the right time. Just reply and I'll reach out again when it makes sense."
+
+Response rate on this sequence is consistently 8–12% of cold leads. That's pipeline from people you'd already written off.
+
+## Tools I Actually Recommend
+
+| Use Case | Tool | Why |
+|---|---|---|
+| WhatsApp automation | WhatsApp Business API + Twilio | Scale + reliability |
+| Workflow automation | n8n (self-hosted) | Free, powerful, no per-task pricing |
+| Email sequences | ConvertKit or Loops | Clean, simple, affordable |
+| Forms | Tally | Free, beautiful, Notion-like |
+| Scheduling | Calendly | Standard for a reason |
+| CRM (if you don't have one) | Notion + custom Supabase | I build these — see my CRM service |
+
+## What Not to Automate
+
+A few things I've seen go badly wrong when automated:
+
+- **Pricing conversations.** Never send automated pricing. It removes your ability to qualify first.
+- **Complaint handling.** An automated response to a complaint always makes it worse.
+- **Proposal follow-up.** One personal call beats six automated emails after you've sent a proposal.
+
+The goal is to automate the administrative, repetitive, time-sensitive work — and keep humans in the conversations that require judgment.
+
+## The 2-Day Implementation
+
+If you want to start tomorrow, here's the minimum viable automation:
+
+1. **Day 1:** Set up an instant WhatsApp reply to new form submissions. Use Twilio + n8n. Budget 4 hours.
+2. **Day 2:** Set up the 3-touch qualification sequence. Budget 3 hours.
+
+That's it. You'll have covered the highest-ROI automation in your business before the week is out.
+
+Everything else can come later.
+
+---
+
+Want this built and running for your business? [Let's talk about what makes sense for you.](/#contact)

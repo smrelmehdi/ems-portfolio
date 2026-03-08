@@ -184,28 +184,28 @@ export default function BentoHero() {
             </h2>
             <div className="flex flex-wrap gap-3">
               <div className="flex items-center gap-1 px-1 py-1 rounded-full bg-white/80 shadow-sm text-(--foreground) text-base font-medium">
-                <span>🧩</span> Frontend Systems
+                <span>🎯</span> Lead Generation
+              </div>
+              <div className="flex items-center gap-1 px-1 py-1 rounded-full bg-white/80 shadow-sm text-(--foreground) text-base font-medium">
+                <span>📣</span> Meta &amp; Google Ads
+              </div>
+              <div className="flex items-center gap-1 px-1 py-1 rounded-full bg-white/80 shadow-sm text-(--foreground) text-base font-medium">
+                <span>🔁</span> Marketing Automation
+              </div>
+              <div className="flex items-center gap-1 px-1 py-1 rounded-full bg-white/80 shadow-sm text-(--foreground) text-base font-medium">
+                <span>📊</span> Analytics &amp; Reporting
+              </div>
+              <div className="flex items-center gap-1 px-1 py-1 rounded-full bg-white/80 shadow-sm text-(--foreground) text-base font-medium">
+                <span>🧩</span> CRM Workflows
+              </div>
+              <div className="flex items-center gap-1 px-1 py-1 rounded-full bg-white/80 shadow-sm text-(--foreground) text-base font-medium">
+                <span>⚡</span> Conversion Funnels
               </div>
               <div className="flex items-center gap-1 px-1 py-1 rounded-full bg-white/80 shadow-sm text-(--foreground) text-base font-medium">
                 <span>▲</span> Next.js
               </div>
               <div className="flex items-center gap-1 px-1 py-1 rounded-full bg-white/80 shadow-sm text-(--foreground) text-base font-medium">
-                <span>🗄️</span> Databases
-              </div>
-              <div className="flex items-center gap-1 px-1 py-1 rounded-full bg-white/80 shadow-sm text-(--foreground) text-base font-medium">
                 <span>🔗</span> API Integrations
-              </div>
-              <div className="flex items-center gap-1 px-1 py-1 rounded-full bg-white/80 shadow-sm text-(--foreground) text-base font-medium">
-                <span>🎯</span> Lead Funnels
-              </div>
-              <div className="flex items-center gap-1 px-1 py-1 rounded-full bg-white/80 shadow-sm text-(--foreground) text-base font-medium">
-                <span>⚙️</span> Automation
-              </div>
-              <div className="flex items-center gap-1 px-1 py-1 rounded-full bg-white/80 shadow-sm text-(--foreground) text-base font-medium">
-                <span>📊</span> Analytics
-              </div>
-              <div className="flex items-center gap-1 px-1 py-1 rounded-full bg-white/80 shadow-sm text-(--foreground) text-base font-medium">
-                <span>🧬</span> CRM Workflows
               </div>
             </div>
           </motion.div>

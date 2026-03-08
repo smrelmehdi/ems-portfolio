@@ -4,6 +4,7 @@ import GradientBackground from "@/components/hero/GradientBackground";
 import CaseStudies from "@/components/sections/CaseStudies";
 import Services from "@/components/sections/Services";
 import Testimonials from "@/components/sections/Testimonials";
+import WritingPreview from "@/components/sections/WritingPreview";
 import Contact from "@/components/sections/Contact";
 import Footer from "@/components/sections/Footer";
 
@@ -17,6 +18,7 @@ export default function Home() {
       <CaseStudies />
       <Services />
       <Testimonials />
+      <WritingPreview />
       <Contact />
       <Footer />
     </main>

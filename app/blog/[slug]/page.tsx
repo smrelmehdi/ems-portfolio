@@ -144,12 +144,13 @@ export default async function BlogPostPage({ params }: Props) {
 
       {/* Back link */}
       <div className="section pt-24 md:pt-32">
+        <div className="max-w-3xl mx-auto">
         <Link
           href="/blog"
-          className="inline-flex items-center gap-2 text-sm text-(--muted) hover:text-(--foreground) transition-colors mb-8 group"
+          className="inline-flex items-center gap-2 font-mono text-sm text-(--muted) hover:text-(--foreground) transition-colors mb-8 group"
         >
           <span className="group-hover:-translate-x-0.5 transition-transform">←</span>
-          All posts
+          <span className="text-green-600">cd</span> /blog
         </Link>
 
         {/* Tags */}
@@ -157,44 +158,45 @@ export default async function BlogPostPage({ params }: Props) {
           {post.tags.map((tag) => (
             <span
               key={tag}
-              className="text-xs font-medium px-2.5 py-0.5 rounded-full bg-(--primary)/8 text-(--primary)"
+              className="font-mono text-xs font-medium px-2 py-0.5 rounded-md bg-(--primary)/8 text-(--primary)"
             >
-              {tag}
+              #{tag}
             </span>
           ))}
         </div>
 
         {/* Title */}
-        <h1 className="text-3xl md:text-5xl font-bold tracking-tight leading-tight text-(--foreground) mb-4 max-w-3xl">
+        <h1 className="text-3xl md:text-5xl font-bold tracking-tight leading-tight text-(--foreground) mb-4">
           {post.title}
         </h1>
 
         {/* Meta */}
-        <div className="flex items-center gap-4 text-sm text-(--muted) pb-8 border-b border-(--border)">
+        <div className="flex items-center gap-3 font-mono text-xs text-(--muted) pb-8 border-b border-(--border)">
           <time dateTime={post.date}>
             {new Date(post.date).toLocaleDateString("en-US", {
               year: "numeric",
-              month: "long",
+              month: "short",
               day: "numeric",
             })}
           </time>
-          <span>·</span>
+          <span className="opacity-40">//</span>
           <span>{post.readingTime} min read</span>
-          <span>·</span>
+          <span className="opacity-40">//</span>
           <span>Mehdi</span>
+        </div>
         </div>
       </div>
 
       {/* Content */}
       <div className="section pb-24">
-        <div className="max-w-2xl">
+        <div className="max-w-3xl mx-auto">
           <MDXRemote source={post.content} components={mdxComponents} />
         </div>
       </div>
 
       {/* CTA */}
       <div className="section pb-24">
-        <div className="max-w-2xl rounded-3xl bg-linear-to-br from-(--primary) to-purple-600 p-8 md:p-10 text-white">
+        <div className="max-w-3xl mx-auto rounded-3xl bg-linear-to-br from-(--primary) to-purple-600 p-8 md:p-10 text-white">
           <p className="text-xs uppercase tracking-widest opacity-80 mb-3">Work with me</p>
           <h2 className="text-2xl md:text-3xl font-bold mb-3 leading-snug">
             Want to build something like this?
