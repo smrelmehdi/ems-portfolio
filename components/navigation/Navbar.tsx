@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 
 const navItems = ["About", "Work", "Services", "Testimonials"];
+const blogLink = { label: "Blog", href: "/blog" };
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -35,6 +36,16 @@ export default function Navbar() {
               {item}
             </motion.a>
           ))}
+          <motion.a
+            href={blogLink.href}
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.2 + navItems.length * 0.1 }}
+            className="transition hover:text-(--foreground) relative"
+            whileHover={{ scale: 1.08 }}
+          >
+            {blogLink.label}
+          </motion.a>
         </nav>
 
         {/* Desktop CTA */}
@@ -94,6 +105,13 @@ export default function Navbar() {
                   {item}
                 </a>
               ))}
+              <a
+                href={blogLink.href}
+                onClick={() => setMenuOpen(false)}
+                className="py-3 px-2 text-sm font-medium text-(--muted) hover:text-(--foreground) hover:bg-black/5 rounded-lg transition-colors"
+              >
+                {blogLink.label}
+              </a>
               <a
                 href="#contact"
                 onClick={() => setMenuOpen(false)}

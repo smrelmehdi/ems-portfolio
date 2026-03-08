@@ -226,13 +226,13 @@ export default function BentoHero() {
               </div>
             </div>
             <div className="flex gap-4 mt-2">
-              <a href="#" className="text-[var(--primary)] hover:underline text-xs font-medium">
+              <a href="https://github.com/smrelmehdi" className="text-[var(--primary)] hover:underline text-xs font-medium">
                 GitHub →
               </a>
-              <a href="#" className="text-[var(--primary)] hover:underline text-xs font-medium">
+              <a href="https://www.linkedin.com/in/el-mehdi-smerjel/" className="text-[var(--primary)] hover:underline text-xs font-medium">
                 LinkedIn →
               </a>
-              <a href="#" className="text-[var(--primary)] hover:underline text-xs font-medium">
+              <a href="https://x.com/ElMehdii87" className="text-[var(--primary)] hover:underline text-xs font-medium">
                 Twitter →
               </a>
             </div>

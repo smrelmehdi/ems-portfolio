@@ -1,0 +1,74 @@
+---
+title: "Why Your Real Estate Website Is Losing Leads (And How to Fix It)"
+date: "2026-01-28"
+description: "Most real estate websites are brochures with a phone number. Here's the specific technical and UX patterns that turn visitors into qualified leads — based on what actually worked across 10+ property sites."
+tags: ["Lead Generation", "Web Development", "Real Estate", "SEO", "Conversion"]
+published: true
+---
+
+I've built or audited over 10 real estate websites in the past two years. Most of them share the same four problems. Fix these and you will see more enquiries — not because you're getting more traffic, but because you stop wasting the traffic you already have.
+
+## Problem 1: The Form Asks Too Much
+
+The typical real estate enquiry form has 8 fields: full name, email, phone, property type, budget, preferred area, how did you hear about us, and a message box.
+
+Nobody fills this out.
+
+The highest-converting forms I've seen have **3 fields maximum**: name, phone, and a single qualifier (e.g. "What's your budget range?"). That's it. You get the rest on the call.
+
+Every additional field drops conversion by roughly 10–15%. If your form has 8 fields, you're converting at maybe 30% of what a 3-field form would produce from the same traffic.
+
+**Fix:** Strip your form to the minimum viable information you need to make first contact. Get everything else on the call.
+
+## Problem 2: No Response Speed Guarantee
+
+Leads are hottest in the first 5 minutes. After 30 minutes the conversion rate drops by more than half. After an hour, most leads have already spoken to a competitor.
+
+Most agencies respond in 47 minutes on average. Some don't respond the same day.
+
+The fix is not "hire more people." The fix is automation:
+
+1. Immediate auto-reply (email + SMS/WhatsApp) confirming you received the enquiry and will call within 15 minutes
+2. Agent notification via WhatsApp (not email — nobody checks email fast enough)
+3. An assigned owner for every lead the moment it comes in
+
+The auto-reply alone will reduce drop-off significantly because it reassures the lead they haven't shouted into a void.
+
+## Problem 3: No SEO Beyond the Homepage
+
+A typical real estate site has:
+- `/` — homepage
+- `/about` — company info  
+- `/contact` — form
+
+That's it. Three pages. Google has almost nothing to index.
+
+The sites that rank well have **programmatic SEO** — pages generated for each area, property type, and combination:
+- `/properties/dubai-marina/apartments`
+- `/properties/downtown-dubai/villas`
+- `/buy/2-bedroom/palm-jumeirah`
+
+Each page is a real landing page with property listings, area guides, and schema markup. Together they capture the long-tail search traffic that the homepage never would.
+
+**Fix:** Build a dynamic route (`/properties/[area]/[type]`) driven by your property database. Each page gets its own title, description, and structured data automatically. This is a development investment that pays back in organic traffic for years.
+
+## Problem 4: No Tracking Past "Form Submitted"
+
+Most setups track one event: the form submission. That's the end of visibility.
+
+What you actually need to track:
+- Which traffic source led to the form (UTM parameters, preserved through redirects)
+- Which agent received the lead
+- How long until first contact
+- Whether the lead converted to a viewing
+- Whether the viewing converted to an offer
+
+Without this chain, you can't tell which Meta Ad is actually making you money (vs. which one is generating curious tyre-kickers), and you can't tell which agent has the best close rate.
+
+**Fix:** UTM parameters captured at lead intake, stored in your CRM alongside the lead record. A simple reporting view (even a Supabase view surfaced in a dashboard) will show you the full chain from ad spend to deal closed.
+
+---
+
+All four of these are fixable. The form is a 30-minute change. The auto-reply is an afternoon. The programmatic SEO and tracking are larger projects, but they're the ones with the highest long-term return.
+
+If you want help with any of these, [I'm available for projects](/contact).

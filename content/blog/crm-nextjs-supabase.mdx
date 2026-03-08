@@ -1,0 +1,88 @@
+---
+title: "How I Built a Real-Time Lead Routing CRM with Next.js & Supabase"
+date: "2026-02-12"
+description: "A deep dive into the architecture behind a CRM that automatically qualifies, routes, and follows up with real estate leads — cutting manual data entry by 45%."
+tags: ["Next.js", "Supabase", "CRM", "Lead Generation", "Real Estate"]
+published: true
+---
+
+Most real estate agencies lose leads in the gap between a form submission and a human response. The average response time in the industry is **47 minutes**. In that window, a lead has already called three competitors.
+
+This post breaks down the system I built to close that gap entirely.
+
+## The Problem
+
+The client — a Dubai real estate brokerage — was running on a mix of WhatsApp forwards, a shared Google Sheet, and gut instinct. Three agents were spending 2+ hours a day on manual data entry alone.
+
+When a lead came in from the website, it went into an inbox nobody reliably checked. Leads from Meta Ads landed in a separate tool. The agents compared notes in a WhatsApp group.
+
+The result: a 60% lead response rate at best, and zero visibility across the pipeline.
+
+## The Architecture
+
+```
+Website Form / Meta Lead Ads
+        │
+        ▼
+  Supabase Edge Function
+  (intake + deduplication)
+        │
+        ├──► Supabase DB (leads table)
+        │
+        ├──► Routing Logic (round-robin / priority)
+        │
+        └──► Webhook → WhatsApp Business API
+                      → Email notification
+```
+
+### Intake Layer
+
+All lead sources — website forms, Meta Lead Ads, walk-ins — push to a single Supabase Edge Function. This function:
+
+1. Deduplicates by phone number (prevents the same lead going to two agents)
+2. Enriches the record with UTM parameters to track which campaign drove it
+3. Stamps a `received_at` timestamp for SLA tracking
+
+### Routing Logic
+
+Routing is a simple priority queue stored in Supabase. Agents have a `capacity` field (max active leads) and a `last_assigned_at` timestamp. The function picks the next available agent with the lowest `last_assigned_at`.
+
+This replaced a WhatsApp group argument happening three times a week.
+
+### Notification Layer
+
+Once assigned, the agent gets:
+- A WhatsApp message via the Business API (immediate, mobile-native)
+- An email with full lead context
+
+Both fire within **under 2 seconds** of the form submission.
+
+## The CRM Dashboard
+
+The frontend is a Next.js App Router application with a Supabase real-time subscription. Agents see their pipeline update live — no page refresh, no "did that lead come in yet?" questions.
+
+Key views:
+- **My Pipeline** — leads assigned to the logged-in agent, grouped by stage
+- **All Leads** — manager-only view with filters by source, stage, and agent
+- **SLA Monitor** — flags leads that haven't been contacted within 15 minutes
+
+## Results
+
+After 60 days in production:
+
+| Metric | Before | After |
+|---|---|---|
+| Response time | 47 min avg | < 2 min |
+| Data entry time | 2 hrs/day | ~10 min |
+| Lead conversion rate | baseline | +45% |
+| Agent satisfaction | complaints weekly | no complaints |
+
+## What I'd Do Differently
+
+One thing I underestimated: agent adoption. The WhatsApp notification was the key — agents were already living in WhatsApp, so the CRM felt like it came to them rather than asking them to go somewhere new.
+
+If I built this again I'd add WhatsApp reply-to-update directly in the pipeline (read: an agent replies "interested" and the lead stage updates automatically). That's the next iteration.
+
+---
+
+Building something similar for your team? [Get in touch](/contact) — this kind of system typically takes 3–4 weeks to ship.
