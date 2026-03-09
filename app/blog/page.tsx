@@ -22,6 +22,13 @@ export default function BlogPage() {
     <main className="min-h-screen bg-white">
       {/* Terminal header */}
       <header className="section pt-28 md:pt-36 pb-12 md:pb-16">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-2 font-mono text-sm text-(--muted) hover:text-(--foreground) transition-colors mb-8 group"
+        >
+          <span className="group-hover:-translate-x-0.5 transition-transform">←</span>
+          <span className="text-green-600">cd</span> ~/
+        </Link>
         <div className="rounded-2xl overflow-hidden border border-(--border) shadow-sm mb-10">
           {/* Window chrome */}
           <div className="bg-[#1a1a2e] px-4 py-3 flex items-center gap-2">

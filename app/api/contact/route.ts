@@ -5,12 +5,17 @@ function isValidEmail(email: string) {
 }
 
 export async function POST(req: NextRequest) {
-  let body: { name?: unknown; email?: unknown; message?: unknown } = {};
+  let body: { name?: unknown; email?: unknown; message?: unknown; _trap?: unknown } = {};
 
   try {
     body = await req.json();
   } catch {
     return NextResponse.json({ error: "Invalid request." }, { status: 400 });
+  }
+
+  // Honeypot: bots fill hidden fields, humans don't
+  if (typeof body._trap === "string" && body._trap.length > 0) {
+    return NextResponse.json({ success: true }); // silently discard
   }
 
   const name = typeof body.name === "string" ? body.name.trim().slice(0, 100) : "";
@@ -39,7 +44,7 @@ export async function POST(req: NextRequest) {
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      from: "Portfolio Contact <onboarding@resend.dev>",
+      from: "Portfolio Contact <noreply@smehdi.dev>",
       to: notifyEmail,
       reply_to: email,
       subject: `New enquiry from ${name}`,

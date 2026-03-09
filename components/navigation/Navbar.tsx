@@ -1,6 +1,7 @@
 "use client";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
+import Image from "next/image";
 
 const navItems = ["About", "Work", "Services", "Testimonials"];
 const blogLink = { label: "Blog", href: "/blog" };
@@ -12,14 +13,15 @@ export default function Navbar() {
     <header className="w-full border-b border-(--border) bg-white/60 backdrop-blur-lg shadow-lg sticky top-0 z-40">
       <div className="section flex h-20 items-center justify-between">
         {/* Logo */}
-        <motion.div
+        <motion.a
+          href="/"
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: "easeOut" }}
-          className="text-lg font-semibold tracking-tight text-(--primary) drop-shadow-md"
+          className="flex items-center"
         >
-          EMS.
-        </motion.div>
+          <Image src="/logo_ems_mark.png" alt="EMS logo" width={160} height={48} priority />
+        </motion.a>
 
         {/* Desktop nav */}
         <nav className="hidden gap-8 text-sm text-(--muted) md:flex">

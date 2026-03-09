@@ -43,16 +43,19 @@ async function notifyLead(lead: { name: string; whatsapp: string; email: string;
   const resendKey = process.env.RESEND_API_KEY;
   const notifyEmail = process.env.NOTIFY_EMAIL;
 
-  if (!resendKey || !notifyEmail) return;
+  if (!resendKey || !notifyEmail) {
+    console.error("❌ notifyLead: missing RESEND_API_KEY or NOTIFY_EMAIL");
+    return;
+  }
 
-  await fetch("https://api.resend.com/emails", {
+  const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: {
       Authorization: `Bearer ${resendKey}`,
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      from: "Portfolio Terminal <onboarding@resend.dev>",
+      from: "Portfolio Terminal <noreply@smehdi.dev>",
       to: notifyEmail,
       subject: `New terminal lead: ${lead.name}`,
       html: `
@@ -64,6 +67,13 @@ async function notifyLead(lead: { name: string; whatsapp: string; email: string;
       `,
     }),
   });
+
+  if (!res.ok) {
+    const body = await res.text();
+    console.error(`❌ Resend error ${res.status}:`, body);
+  } else {
+    console.log(`✅ Lead email sent to ${notifyEmail} for: ${lead.name}`);
+  }
 }
 
 export async function POST(req: NextRequest) {

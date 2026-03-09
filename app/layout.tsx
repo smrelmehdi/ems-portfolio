@@ -72,7 +72,7 @@ export const metadata: Metadata = {
       "Full-stack developer and digital marketer building high-performance web apps, CRM systems, and lead generation funnels. 47+ projects shipped.",
     images: [
       {
-        url: "/og-image.png",
+        url: "/og.png",
         width: 1200,
         height: 630,
         alt: "Mehdi — Developer & Digital Marketer",
@@ -85,7 +85,7 @@ export const metadata: Metadata = {
     description:
       "Full-stack developer and digital marketer. Web apps, CRM systems & lead funnels. 47+ projects shipped.",
     creator: "@mehdi",
-    images: ["/og-image.png"],
+    images: ["/og.png"],
   },
   icons: {
     icon: "/favicon.ico",

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
@@ -16,7 +16,7 @@ export default function Contact() {
   const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
 
-  const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [form, setForm] = useState({ name: "", email: "", message: "", _trap: "" });
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [errorMsg, setErrorMsg] = useState("");
 
@@ -34,6 +34,7 @@ export default function Contact() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),
+        // _trap is a honeypot — bots fill it, we check server-side
       });
       const data = await res.json();
       if (!res.ok) {
@@ -78,7 +79,7 @@ export default function Contact() {
       {/* Bento grid */}
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-4 items-stretch">
 
-        {/* Left hero card â€” photo + identity (spans 2 cols) */}
+        {/* Left hero card €” photo + identity (spans 2 cols) */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -119,7 +120,7 @@ export default function Contact() {
           </div>
         </motion.div>
 
-        {/* Right â€” form card (spans 3 cols) */}
+        {/* Right €” form card (spans 3 cols) */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -159,6 +160,17 @@ export default function Contact() {
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="flex flex-col gap-4 flex-1">
+              {/* Honeypot — hidden from humans, bots fill it and get silently dropped */}
+              <input
+                type="text"
+                name="_trap"
+                value={form._trap}
+                onChange={handleChange}
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                style={{ display: "none" }}
+              />
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="flex flex-col gap-1.5">
                   <label htmlFor="name" className="text-[10px] font-bold uppercase tracking-widest text-(--muted)">Name</label>
@@ -185,7 +197,7 @@ export default function Contact() {
                 <textarea
                   id="message" name="message" required rows={5}
                   value={form.message} onChange={handleChange}
-                  placeholder={`Tell me about your project...\n\nâ€¢ What are you building?\nâ€¢ Timeline\nâ€¢ Budget (optional)`}
+                  placeholder={`Tell me about your project...\n\n• What are you building?\n• Timeline\n• Budget (optional)`}
                   className="rounded-xl border border-(--border) bg-[#f8fafc] px-4 py-3 text-sm text-(--foreground) placeholder:text-(--muted) focus:outline-none focus:ring-2 focus:ring-(--primary) focus:border-transparent transition resize-none flex-1 min-h-35"
                 />
               </div>
@@ -200,7 +212,7 @@ export default function Contact() {
                 className="group relative w-full overflow-hidden rounded-xl bg-(--primary) text-white font-semibold text-sm py-4 flex items-center justify-center gap-2 hover:opacity-90 active:scale-[0.98] transition-all disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 <span className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-linear-to-r from-transparent via-white/15 to-transparent" />
-                {status === "sending" ? "Sendingâ€¦" : "Discuss my project"}
+                {status === "sending" ? "Sending…" : "Discuss my project"}
                 {status !== "sending" && (
                   <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className="transition-transform group-hover:translate-x-0.5">
                     <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -236,7 +248,7 @@ export default function Contact() {
             </a>
           </div>
           <p className="text-center text-xs text-(--muted) mt-2">
-            âš¡ Usually replies within a few hours â€” within 24h at most.
+            ⚡ Usually replies within a few hours — within 24h at most.
           </p>
         </motion.div>
 
