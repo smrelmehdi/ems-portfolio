@@ -42,7 +42,7 @@ export default function Contact() {
         setErrorMsg(data.error ?? "Something went wrong. Please try again.");
       } else {
         setStatus("sent");
-        setForm({ name: "", email: "", message: "" });
+        setForm({ name: "", email: "", message: "", _trap: "" });
       }
     } catch {
       setStatus("error");
