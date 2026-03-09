@@ -1,7 +1,6 @@
 "use client";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
-import Image from "next/image";
 
 const navItems = ["About", "Work", "Services", "Testimonials"];
 const blogLink = { label: "Blog", href: "/blog" };
@@ -20,7 +19,17 @@ export default function Navbar() {
           transition={{ duration: 0.7, ease: "easeOut" }}
           className="flex items-center"
         >
-          <Image src="/logo_ems_mark.png" alt="EMS logo" width={160} height={48} priority />
+          <span
+            className="text-2xl font-black tracking-tight select-none"
+            style={{
+              background: "linear-gradient(90deg, #ec4899 0%, #8b5cf6 55%, #6366f1 100%)",
+              WebkitBackgroundClip: "text",
+              WebkitTextFillColor: "transparent",
+              backgroundClip: "text",
+            }}
+          >
+            EMS_
+          </span>
         </motion.a>
 
         {/* Desktop nav */}
@@ -53,13 +62,27 @@ export default function Navbar() {
         {/* Desktop CTA */}
         <motion.a
           href="#contact"
-          className="hidden md:inline-flex rounded-xl bg-(--primary) px-4 py-2 text-sm font-medium text-white transition hover:opacity-90 shadow-lg"
-          whileHover={{ scale: 1.07, boxShadow: "0 4px 24px rgba(0,0,0,0.12)" }}
+          className="hidden md:inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold text-white transition shadow-lg"
+          style={{ background: "linear-gradient(90deg, #ec4899 0%, #8b5cf6 55%, #6366f1 100%)" }}
+          whileHover={{ scale: 1.07, boxShadow: "0 4px 28px rgba(139,92,246,0.35)" }}
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.4 }}
         >
-          Contact
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+          </svg>
+          Let&apos;s Talk
         </motion.a>
 
         {/* Mobile hamburger */}

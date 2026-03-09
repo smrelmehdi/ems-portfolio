@@ -87,11 +87,6 @@ export const metadata: Metadata = {
     creator: "@mehdi",
     images: ["/og.png"],
   },
-  icons: {
-    icon: "/favicon.ico",
-    shortcut: "/favicon.ico",
-    apple: "/apple-touch-icon.png",
-  },
   manifest: "/site.webmanifest",
 };
 
