@@ -16,9 +16,12 @@ export default function Contact() {
   const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
 
-  const [form, setForm] = useState({ name: "", email: "", message: "", _trap: "" });
+  const [form, setForm] = useState({ name: "", email: "", message: "", website: "", _ts: "" });
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [errorMsg, setErrorMsg] = useState("");
+
+  // Record when the form mounted so server can reject instant (bot) submissions
+  const mountTime = useRef(Date.now());
 
   function handleChange(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -33,7 +36,7 @@ export default function Contact() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, _ts: String(mountTime.current) }),
         // _trap is a honeypot — bots fill it, we check server-side
       });
       const data = await res.json();
@@ -42,7 +45,7 @@ export default function Contact() {
         setErrorMsg(data.error ?? "Something went wrong. Please try again.");
       } else {
         setStatus("sent");
-        setForm({ name: "", email: "", message: "", _trap: "" });
+        setForm({ name: "", email: "", message: "", website: "", _ts: "" });
       }
     } catch {
       setStatus("error");
@@ -160,16 +163,16 @@ export default function Contact() {
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="flex flex-col gap-4 flex-1">
-              {/* Honeypot — hidden from humans, bots fill it and get silently dropped */}
+              {/* Honeypot — named "website" so bots fill it; hidden via CSS position not display:none */}
               <input
                 type="text"
-                name="_trap"
-                value={form._trap}
+                name="website"
+                value={form.website}
                 onChange={handleChange}
                 tabIndex={-1}
                 autoComplete="off"
                 aria-hidden="true"
-                style={{ display: "none" }}
+                style={{ position: "absolute", left: "-9999px", width: "1px", height: "1px", overflow: "hidden" }}
               />
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="flex flex-col gap-1.5">

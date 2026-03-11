@@ -20,8 +20,8 @@ const services = [
   {
     img: "/icon-platforms.png",
     alt: "Website & Web App icon",
-    title: "Websites & Web Apps",
-    description: "Fast, modern websites and web applications built to convert — from landing pages to full platforms. SEO-ready and built to scale.",
+    title: "Growth Platforms",
+    description: "Conversion-focused digital platforms built as the foundation of your growth system — from landing pages to full scalable web applications.",
     tags: ["Next.js", "Supabase", "Vercel"],
     href: "#contact",
     num: "01",
@@ -30,8 +30,8 @@ const services = [
   {
     img: "/icon-crm.png",
     alt: "CRM & Lead Systems icon",
-    title: "CRM & Lead Systems",
-    description: "I build custom CRM systems from scratch — tailored to your exact workflow, fully automated, and designed to deliver serious results from day one.",
+    title: "CRM & Automation Systems",
+    description: "Custom CRM infrastructure designed to capture, route and automate leads — tailored to your workflow and built to scale with your business.",
     tags: ["React", "Supabase", "APIs"],
     href: "#contact",
     num: "02",
@@ -40,8 +40,8 @@ const services = [
   {
     img: "/icon-automation.png",
     alt: "Marketing & Lead Generation icon",
-    title: "Marketing & Lead Generation",
-    description: "Paid campaigns, landing pages and conversion funnels designed to bring in real leads — not just traffic. Meta, Google and organic strategies.",
+    title: "Traffic & Funnel Systems",
+    description: "Paid traffic and funnel architecture designed to turn attention into qualified leads and predictable revenue.",
     tags: ["Meta Ads", "Google Ads", "SEO"],
     href: "#contact",
     num: "03",
@@ -50,8 +50,8 @@ const services = [
   {
     img: "/icon-analytics.png",
     alt: "Analytics & Reporting icon",
-    title: "Analytics & Reporting",
-    description: "Know exactly what's working and what isn't. Custom dashboards and tracking setups that turn your data into decisions you can act on.",
+    title: "Growth Data Infrastructure",
+    description: "Tracking, attribution and reporting systems that show exactly where growth comes from and where to optimize next.",
     tags: ["GA4", "Search Console", "Dashboards"],
     href: "#contact",
     num: "04",
@@ -83,7 +83,7 @@ export default function Services() {
         </div>
         <div className="flex flex-col md:flex-row md:items-end gap-3 md:gap-8">
           <h2 className="text-4xl md:text-6xl font-bold tracking-tight leading-none text-(--foreground)">
-            Services I Offer
+            Growth Systems I Build
           </h2>
           <p className="text-(--muted) text-base md:text-lg md:pb-1.5">
             From websites to campaigns — everything you need to grow online, in one place.
@@ -102,7 +102,6 @@ export default function Services() {
           <motion.a
             key={title}
             href={href}
-            variants={item}
             whileHover={{ y: -4, scale: 1.01 }}
             transition={{ duration: 0.2 }}
             className="group relative flex flex-col md:flex-row gap-4 md:gap-5 rounded-3xl bg-white border border-(--border) p-6 md:p-7 shadow-sm hover:shadow-md hover:border-(--primary)/30 transition-all duration-300 cursor-pointer overflow-hidden"
@@ -160,7 +159,7 @@ export default function Services() {
                 Available for projects
               </span>
             </div>
-            <h3 className="text-xl md:text-2xl font-bold">Ready to build something that works?</h3>
+            <h3 className="text-xl md:text-2xl font-bold">Ready to build a growth system that actually scales?</h3>
             <p className="text-sm opacity-80 mt-1">{"Let\u2019s scope your project \u2014 usually a 30-min call is all it takes."}</p>
           </div>
           <a

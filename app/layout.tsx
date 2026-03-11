@@ -155,7 +155,11 @@ const jsonLd = {
       availableChannel: {
         "@type": "ServiceChannel",
         serviceUrl: siteUrl,
-        serviceEmail: "hello@smehdi.dev",
+      },
+      contactPoint: {
+        "@type": "ContactPoint",
+        email: "hello@smehdi.dev",
+        contactType: "customer support",
       },
     },
   ],

@@ -62,6 +62,30 @@ body {
   background-size: 20px 20px;
 }
 
+/* Page scrollbar — barely-there */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #e8eaed;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #e8eaed transparent;
+}
+
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
 }
@@ -69,4 +93,19 @@ body {
 .scrollbar-hide {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+/* CaseStudySlider horizontal snap scroll */
+.case-study-slider-scroll {
+  scrollbar-width: thin;
+}
+.case-study-slider-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+.case-study-slider-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.case-study-slider-scroll::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
 }

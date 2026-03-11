@@ -115,6 +115,8 @@ export default function TerminalEasterEgg() {
       ]);
     } finally {
       setIsTyping(false);
+      // Restore focus so the user can keep typing without clicking again
+      requestAnimationFrame(() => inputRef.current?.focus());
     }
   };
 

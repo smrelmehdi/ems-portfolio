@@ -4,8 +4,18 @@ function isValidEmail(email: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
 
+const SPAM_PATTERNS = [
+  /\b(viagra|cialis|casino|crypto|bitcoin|nft|forex|loan|debt|seo\s+service|buy\s+followers|cheap\s+traffic)\b/i,
+  /https?:\/\/[^\s]{30,}/i, // long URLs
+  /(\b\w+\.(?:com|net|org|info|biz)\b.*){3,}/i, // 3+ domains in one message
+];
+
+function isSpam(message: string): boolean {
+  return SPAM_PATTERNS.some((re) => re.test(message));
+}
+
 export async function POST(req: NextRequest) {
-  let body: { name?: unknown; email?: unknown; message?: unknown; _trap?: unknown } = {};
+  let body: { name?: unknown; email?: unknown; message?: unknown; website?: unknown; _ts?: unknown } = {};
 
   try {
     body = await req.json();
@@ -13,8 +23,14 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Invalid request." }, { status: 400 });
   }
 
-  // Honeypot: bots fill hidden fields, humans don't
-  if (typeof body._trap === "string" && body._trap.length > 0) {
+  // Honeypot: bots fill "website", humans don't
+  if (typeof body.website === "string" && body.website.length > 0) {
+    return NextResponse.json({ success: true }); // silently discard
+  }
+
+  // Timing check: reject submissions that arrive in under 3 seconds (bots)
+  const ts = typeof body._ts === "string" ? parseInt(body._ts, 10) : 0;
+  if (!ts || Date.now() - ts < 3000) {
     return NextResponse.json({ success: true }); // silently discard
   }
 
@@ -28,6 +44,10 @@ export async function POST(req: NextRequest) {
 
   if (!isValidEmail(email)) {
     return NextResponse.json({ error: "Invalid email address." }, { status: 400 });
+  }
+
+  if (isSpam(message)) {
+    return NextResponse.json({ success: true }); // silently discard
   }
 
   const resendKey = process.env.RESEND_API_KEY;

@@ -14,12 +14,12 @@ function MetricBar({ label, value, color, meta }: MetricBarProps) {
     <div className="space-y-2">
       <div className="flex items-center justify-between gap-3">
         <div>
-          <p className="text-xs sm:text-sm font-medium text-[var(--foreground)]">
+          <p className="text-xs sm:text-sm font-medium text-(--foreground)">
             {label}
           </p>
-          <p className="text-[10px] sm:text-xs text-[var(--muted)]">{meta}</p>
+          <p className="text-[10px] sm:text-xs text-(--muted)">{meta}</p>
         </div>
-        <span className="text-xs sm:text-sm font-semibold text-[var(--foreground)]">
+        <span className="text-xs sm:text-sm font-semibold text-(--foreground)">
           {value}%
         </span>
       </div>
@@ -40,28 +40,28 @@ function MetricBar({ label, value, color, meta }: MetricBarProps) {
 export default function MarketingMetrics() {
   const metrics = [
     {
-      label: "Lead Conversion Flow",
-      value: 89,
+      label: "Client Retention Rate",
+      value: 96,
       color: "#6366f1",
-      meta: "Landing pages, forms, CTA structure",
+      meta: "Returning & referred clients",
     },
     {
-      label: "Analytics Coverage",
-      value: 92,
-      color: "#8b5cf6",
-      meta: "Tracking, reporting, attribution setup",
-    },
-    {
-      label: "Automation Efficiency",
-      value: 86,
-      color: "#06b6d4",
-      meta: "CRM workflows, lead routing, follow-up logic",
-    },
-    {
-      label: "Revenue System Impact",
+      label: "On-Time Project Delivery",
       value: 94,
+      color: "#8b5cf6",
+      meta: "Across 47+ projects shipped",
+    },
+    {
+      label: "Avg. Conversion Rate Lift",
+      value: 74,
+      color: "#06b6d4",
+      meta: "Across landing page & funnel builds",
+    },
+    {
+      label: "Full-Funnel Attribution Setup",
+      value: 91,
       color: "#f59e0b",
-      meta: "Measured commercial performance",
+      meta: "Projects with complete tracking coverage",
     },
   ];
 
@@ -83,7 +83,7 @@ export default function MarketingMetrics() {
         </div>
 
         <div className="rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] sm:text-xs font-medium text-emerald-700">
-          ↑ 24% this month
+          4.9 / 5 avg. rating
         </div>
       </div>
 
@@ -100,9 +100,9 @@ export default function MarketingMetrics() {
         ))}
       </div>
 
-      <div className="mt-5 border-t border-white/30 pt-4 text-xs text-[var(--muted)]">
-        <span className="font-semibold text-[var(--foreground)]">$2.4M+</span>{" "}
-        attributed revenue impact across digital systems and campaigns
+      <div className="mt-5 border-t border-white/30 pt-4 text-xs text-(--muted)">
+        <span className="font-semibold text-(--foreground)">150+ clients</span>{" "}
+        across real estate, SaaS &amp; personal brand — 0 failed launches
       </div>
     </motion.div>
   );

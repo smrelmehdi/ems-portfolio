@@ -128,7 +128,7 @@ export default function Testimonials() {
         </div>
         <div className="flex flex-col md:flex-row md:items-end gap-3 md:gap-8">
           <h2 className="text-4xl md:text-6xl font-bold tracking-tight leading-none text-(--foreground)">
-            What Clients Say
+            Results Clients Talk About
           </h2>
           <p className="text-(--muted) text-base md:text-lg md:pb-1.5">
             Results that speak louder than promises.

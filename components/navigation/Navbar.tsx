@@ -12,11 +12,8 @@ export default function Navbar() {
     <header className="w-full border-b border-(--border) bg-white/60 backdrop-blur-lg shadow-lg sticky top-0 z-40">
       <div className="section flex h-20 items-center justify-between">
         {/* Logo */}
-        <motion.a
+        <a
           href="/"
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: "easeOut" }}
           className="flex items-center"
         >
           <span
@@ -30,7 +27,7 @@ export default function Navbar() {
           >
             EMS_
           </span>
-        </motion.a>
+        </a>
 
         {/* Desktop nav */}
         <nav className="hidden gap-8 text-sm text-(--muted) md:flex">
@@ -38,9 +35,6 @@ export default function Navbar() {
             <motion.a
               key={item}
               href={`#${item.toLowerCase()}`}
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.2 + idx * 0.1 }}
               className="transition hover:text-(--foreground) relative"
               whileHover={{ scale: 1.08 }}
             >
@@ -49,9 +43,6 @@ export default function Navbar() {
           ))}
           <motion.a
             href={blogLink.href}
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 + navItems.length * 0.1 }}
             className="transition hover:text-(--foreground) relative"
             whileHover={{ scale: 1.08 }}
           >
@@ -62,12 +53,8 @@ export default function Navbar() {
         {/* Desktop CTA */}
         <motion.a
           href="#contact"
-          className="hidden md:inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold text-white transition shadow-lg"
-          style={{ background: "linear-gradient(90deg, #ec4899 0%, #8b5cf6 55%, #6366f1 100%)" }}
+          className="hidden md:inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold text-white transition shadow-lg [background:linear-gradient(90deg,#ec4899_0%,#8b5cf6_55%,#6366f1_100%)]"
           whileHover={{ scale: 1.07, boxShadow: "0 4px 28px rgba(139,92,246,0.35)" }}
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"

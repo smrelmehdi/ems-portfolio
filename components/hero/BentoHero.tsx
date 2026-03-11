@@ -2,7 +2,7 @@
 
 import { motion, useInView, useMotionValue, useSpring } from "framer-motion";
 import Image from "next/image";
-import { useEffect, useRef } from "react";
+import React, { useEffect, useRef } from "react";
 import InteractiveCard from "./InteractiveCard";
 import AnimatedMetric from "./AnimatedMetric";
 import LiveClock from "./LiveClock";
@@ -47,16 +47,15 @@ function ProjectsCard() {
       </div>
       {/* Number */}
       <div className="flex flex-col items-center gap-0.5">
-        <div className="text-3xl font-bold text-(--foreground) leading-none">
-          <span className="text-lg">🚀</span>{" "}
+        <div className="text-3xl font-bold text-(--foreground) leading-none tabular-nums">
           <motion.span>{displayValue}</motion.span>+
         </div>
         <div className="text-xs text-(--muted) text-center">Projects Shipped</div>
       </div>
       {/* Positioning */}
-      <div className="flex flex-col items-center gap-0.5 mt-1 text-xs font-medium">
-        <span className="text-red-600">✖ Developer Marketer</span>
-        <span className="text-green-700">✔ Growth Partner</span>
+      <div className="flex items-center gap-1.5 mt-1">
+        <span className="inline-block h-1.5 w-1.5 rounded-full bg-(--primary)" />
+        <span className="text-[11px] font-semibold text-(--primary) tracking-wide">Growth Partner</span>
       </div>
     </div>
   );
@@ -114,7 +113,7 @@ export default function BentoHero() {
                 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight"
               >
                 Building Digital Systems That{" "}
-                <span className="text-yellow-300">Drive Real Growth</span>
+                <span className="text-yellow-300">Actually Scale</span>
               </motion.h1>
               <motion.p
                 initial={{ opacity: 0, y: 10 }}
@@ -182,31 +181,22 @@ export default function BentoHero() {
             <h2 className="text-sm font-semibold text-(--foreground) mb-4">
               Core Skills
             </h2>
-            <div className="flex flex-wrap gap-3">
-              <div className="flex items-center gap-1 px-1 py-1 rounded-full bg-white/80 shadow-sm text-(--foreground) text-base font-medium">
-                <span>🎯</span> Lead Generation
-              </div>
-              <div className="flex items-center gap-1 px-1 py-1 rounded-full bg-white/80 shadow-sm text-(--foreground) text-base font-medium">
-                <span>📣</span> Meta &amp; Google Ads
-              </div>
-              <div className="flex items-center gap-1 px-1 py-1 rounded-full bg-white/80 shadow-sm text-(--foreground) text-base font-medium">
-                <span>🔁</span> Marketing Automation
-              </div>
-              <div className="flex items-center gap-1 px-1 py-1 rounded-full bg-white/80 shadow-sm text-(--foreground) text-base font-medium">
-                <span>📊</span> Analytics &amp; Reporting
-              </div>
-              <div className="flex items-center gap-1 px-1 py-1 rounded-full bg-white/80 shadow-sm text-(--foreground) text-base font-medium">
-                <span>🧩</span> CRM Workflows
-              </div>
-              <div className="flex items-center gap-1 px-1 py-1 rounded-full bg-white/80 shadow-sm text-(--foreground) text-base font-medium">
-                <span>⚡</span> Conversion Funnels
-              </div>
-              <div className="flex items-center gap-1 px-1 py-1 rounded-full bg-white/80 shadow-sm text-(--foreground) text-base font-medium">
-                <span>▲</span> Next.js
-              </div>
-              <div className="flex items-center gap-1 px-1 py-1 rounded-full bg-white/80 shadow-sm text-(--foreground) text-base font-medium">
-                <span>🔗</span> API Integrations
-              </div>
+            <div className="grid grid-cols-2 md:flex md:flex-wrap gap-2">
+              {[
+                "Lead Generation", "Meta & Google Ads", "SEO Strategy", "Email Marketing", "Conversion Funnels",
+                "Next.js", "TypeScript", "PostgreSQL", "API Integrations", "Tailwind CSS",
+              ].map((skill, i) => (
+                <span
+                  key={skill}
+                  className={`px-3 py-1.5 rounded-full border text-xs font-medium tracking-wide text-center ${
+                    i < 5
+                      ? "border-(--primary)/20 bg-(--primary)/5 text-(--foreground)"
+                      : "border-(--border) bg-white text-(--foreground)"
+                  }`}
+                >
+                  {skill}
+                </span>
+              ))}
             </div>
           </motion.div>
 
@@ -215,38 +205,37 @@ export default function BentoHero() {
             variants={itemVariants}
             className="md:col-span-2 md:row-span-1 rounded-3xl bg-white/60 backdrop-blur-xl border border-white/20 p-6 flex flex-col items-center justify-center gap-3"
           >
-            <div className="grid grid-cols-3 gap-4 text-center">
-              <div className="flex flex-col items-center">
-                <span className="text-2xl">😊</span>
-                <span className="text-lg font-bold text-(--foreground)">150+</span>
-                <span className="text-xs text-(--muted)">Happy Clients</span>
-              </div>
-              <div className="flex flex-col items-center">
-                <span className="text-2xl">🚀</span>
-                <span className="text-lg font-bold text-(--foreground)">47+</span>
-                <span className="text-xs text-(--muted)">Projects Shipped</span>
-              </div>
-              <div className="flex flex-col items-center">
-                <span className="text-2xl">⭐</span>
-                <span 
-                  className="text-lg font-bold text-(--foreground)"
-                  
-                >
-                  98%
-                </span>
-                <span className="text-xs text-(--muted)">Satisfaction</span>
-              </div>
+            <div className="grid grid-cols-3 divide-x divide-(--border) w-full">
+              {[
+                { value: "150+", label: "Happy Clients" },
+                { value: "47+",  label: "Projects Shipped" },
+                { value: "98%",  label: "Satisfaction" },
+              ].map(({ value, label }) => (
+                <div key={label} className="flex flex-col items-center gap-1 px-2">
+                  <div className="h-0.5 w-6 rounded-full bg-(--primary) mb-1" />
+                  <span className="text-xl font-bold text-(--foreground) tabular-nums leading-none">{value}</span>
+                  <span className="text-[11px] text-(--muted) text-center leading-snug">{label}</span>
+                </div>
+              ))}
             </div>
-            <div className="flex gap-4 mt-2">
-              <a href="https://github.com/smrelmehdi" className="text-(--primary) hover:underline text-xs font-medium">
-                GitHub →
-              </a>
-              <a href="https://www.linkedin.com/in/el-mehdi-smerjel/" className="text-(--primary) hover:underline text-xs font-medium">
-                LinkedIn →
-              </a>
-              <a href="https://x.com/ElMehdii87" className="text-(--primary) hover:underline text-xs font-medium">
-                Twitter →
-              </a>
+            <div className="flex items-center gap-1 mt-1">
+              {[
+                { label: "GitHub",   href: "https://github.com/smrelmehdi" },
+                { label: "LinkedIn", href: "https://www.linkedin.com/in/el-mehdi-smerjel/" },
+                { label: "Twitter",  href: "https://x.com/ElMehdii87" },
+              ].map(({ label, href }, i) => (
+                <React.Fragment key={label}>
+                  {i > 0 && <span className="text-(--border) select-none">·</span>}
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-2 py-1 text-xs font-semibold text-(--primary) hover:text-(--foreground) transition-colors"
+                  >
+                    {label}
+                  </a>
+                </React.Fragment>
+              ))}
             </div>
           </motion.div>
 
@@ -283,8 +272,10 @@ export default function BentoHero() {
   </div>
 
   {/* Icon */}
-  <div className="relative z-10 flex items-center justify-center w-12 h-12 rounded-xl bg-white/10 backdrop-blur-sm text-2xl group-hover:scale-110 transition-all duration-300 group-hover:shadow-[0_0_25px_rgba(255,220,100,0.6)]">
-    🚀
+  <div className="relative z-10 flex items-center justify-center w-12 h-12 rounded-xl bg-white/10 backdrop-blur-sm group-hover:scale-110 transition-all duration-300 group-hover:shadow-[0_0_25px_rgba(255,220,100,0.4)]">
+    <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden>
+      <path d="M4 11h14M12 5l6 6-6 6" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
   </div>
 </motion.div>
         </motion.div>
