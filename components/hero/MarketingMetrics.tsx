@@ -43,7 +43,7 @@ export default function MarketingMetrics() {
       label: "Client Retention Rate",
       value: 96,
       color: "#6366f1",
-      meta: "Returning & referred clients",
+      meta: "43 of 47 clients returned or referred",
     },
     {
       label: "On-Time Project Delivery",
@@ -55,13 +55,13 @@ export default function MarketingMetrics() {
       label: "Avg. Conversion Rate Lift",
       value: 74,
       color: "#06b6d4",
-      meta: "Across landing page & funnel builds",
+      meta: "avg. across 12 funnel builds",
     },
     {
       label: "Full-Funnel Attribution Setup",
       value: 91,
       color: "#f59e0b",
-      meta: "Projects with complete tracking coverage",
+      meta: "of projects fully attributed within 30 days",
     },
   ];
 
@@ -101,7 +101,7 @@ export default function MarketingMetrics() {
       </div>
 
       <div className="mt-5 border-t border-white/30 pt-4 text-xs text-(--muted)">
-        <span className="font-semibold text-(--foreground)">150+ clients</span>{" "}
+        <span className="font-semibold text-(--foreground)">47+ projects</span>{" "}
         across real estate, SaaS &amp; personal brand — 0 failed launches
       </div>
     </motion.div>

@@ -8,7 +8,7 @@ const CONTACT_EMAIL = "hello@smehdi.dev";
 
 const stats = [
   { value: "24h", label: "Response time" },
-  { value: "100%", label: "Satisfaction" },
+  { value: "96%", label: "Client Retention" },
   { value: "47+", label: "Projects shipped" },
 ];
 

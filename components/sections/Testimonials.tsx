@@ -224,12 +224,12 @@ export default function Testimonials() {
         </div>
         <div className="flex items-center gap-6">
           <div className="text-center">
-            <div className="text-lg font-black text-(--foreground)">100%</div>
-            <div className="text-[10px] uppercase tracking-widest text-(--muted) font-semibold">Satisfaction</div>
+            <div className="text-lg font-black text-(--foreground)">96%</div>
+            <div className="text-[10px] uppercase tracking-widest text-(--muted) font-semibold">Client Retention</div>
           </div>
           <div className="h-8 w-px bg-(--border)" />
           <div className="text-center">
-            <div className="text-lg font-black text-(--foreground)">5.0</div>
+            <div className="text-lg font-black text-(--foreground)">4.9</div>
             <div className="flex justify-center mt-0.5">
               {[...Array(5)].map((_, i) => (
                 <svg key={i} width="10" height="10" viewBox="0 0 16 16" fill="none">
@@ -240,8 +240,8 @@ export default function Testimonials() {
           </div>
           <div className="h-8 w-px bg-(--border)" />
           <div className="text-center">
-            <div className="text-lg font-black text-(--foreground)">150+</div>
-            <div className="text-[10px] uppercase tracking-widest text-(--muted) font-semibold">Clients</div>
+            <div className="text-lg font-black text-(--foreground)">47+</div>
+            <div className="text-[10px] uppercase tracking-widest text-(--muted) font-semibold">Projects</div>
           </div>
         </div>
       </motion.div>
