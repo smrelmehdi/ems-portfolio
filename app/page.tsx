@@ -9,9 +9,11 @@ import WritingPreview from "@/components/sections/WritingPreview";
 import Contact from "@/components/sections/Contact";
 import Footer from "@/components/sections/Footer";
 import CaseStudies from "@/components/sections/CaseStudies";
+import { getAllPosts } from "@/lib/blog";
 
 
-export default function Home() {
+export default async function Home() {
+  const posts = getAllPosts().slice(0, 4);
   return (
     <main>
       <GradientBackground />
@@ -20,7 +22,7 @@ export default function Home() {
       <CaseStudies />
       <Services />
       <Testimonials />
-      <WritingPreview />
+      <WritingPreview posts={posts} />
       <Contact />
       <Footer />
     </main>

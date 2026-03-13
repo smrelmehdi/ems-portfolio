@@ -136,79 +136,55 @@ export default function Testimonials() {
         </div>
       </motion.div>
 
-      {/* Testimonial card */}
-      <motion.div
-        initial={{ opacity: 0, y: 24 }}
-        animate={inView ? { opacity: 1, y: 0 } : {}}
-        transition={{ duration: 0.7, delay: 0.15, ease: "easeOut" }}
-        className="relative rounded-3xl overflow-hidden"
-      >
-        {/* Gradient background */}
-        <div className="absolute inset-0 bg-linear-to-br from-(--primary) to-purple-700" />
-        {/* Grid overlay */}
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-size-[40px_40px]" />
-        {/* Glow orbs */}
-        <div className="absolute -bottom-16 -left-16 h-64 w-64 rounded-full bg-yellow-300/10 blur-3xl" />
-        <div className="absolute -top-16 -right-16 h-64 w-64 rounded-full bg-pink-400/10 blur-3xl" />
-
-        <div className="relative z-10 p-8 md:p-12 lg:p-16 flex flex-col lg:flex-row gap-10 lg:gap-16 items-start lg:items-center">
-
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={current}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.4, ease: "easeInOut" }}
-              className="contents"
-            >
-              {/* Quote side */}
-              <div className="flex-1 min-w-0">
-                <div className="text-[80px] leading-none font-black text-white/20 select-none -mb-4">&ldquo;</div>
-
-                <blockquote className="text-white text-lg md:text-xl lg:text-2xl font-medium leading-relaxed">
+      {/* Testimonial rows */}
+      <div className="divide-y divide-(--border)">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={current}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.4, ease: "easeInOut" }}
+            className="flex flex-col lg:flex-row gap-8 lg:gap-16 py-10 lg:items-center"
+          >
+            {/* Left accent + quote */}
+            <div className="flex gap-6 flex-1 min-w-0">
+              <div className="w-1 shrink-0 rounded-full bg-(--primary) self-stretch" />
+              <div className="min-w-0">
+                <blockquote className="text-(--foreground) text-lg md:text-xl lg:text-2xl font-medium leading-relaxed">
                   {t.quote}
                 </blockquote>
-
-                <div className="mt-8 flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-2xl border-2 border-white/30 shrink-0 flex items-center justify-center font-bold text-sm"
-                    style={{ background: 'rgba(255,255,255,0.15)', color: 'white' }}
-                  >
+                <div className="mt-6 flex items-center gap-4">
+                  <div className={`w-10 h-10 rounded-xl shrink-0 flex items-center justify-center font-bold text-xs ${t.avatarBg} ${t.avatarText}`}>
                     {t.initials}
                   </div>
                   <div>
                     <StarRating />
-                    <p className="text-white font-bold text-sm mt-1">{t.name}</p>
-                    <p className="text-white/70 text-xs">{t.role}</p>
+                    <p className="text-(--foreground) font-bold text-sm mt-1">{t.name}</p>
+                    <p className="text-(--muted) text-xs">{t.role}</p>
                     {t.url && (
-                      <p className="text-white/40 text-[10px] font-mono mt-0.5">{t.url}</p>
+                      <p className="text-(--muted) opacity-60 text-[10px] font-mono mt-0.5">{t.url}</p>
                     )}
                   </div>
                 </div>
               </div>
+            </div>
 
-              {/* Metrics side */}
-              <div className="shrink-0 w-full lg:w-auto">
-                <div className="grid grid-cols-3 lg:grid-cols-1 gap-2 lg:gap-4">
-                  {t.metrics.map(({ value, label }) => (
-                    <div
-                      key={label}
-                      className="rounded-xl lg:rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 px-3 py-3 lg:px-5 lg:py-4 text-white text-center lg:text-left"
-                    >
-                      <div className="text-xl lg:text-3xl font-black leading-none">{value}</div>
-                      <div className="text-[9px] lg:text-[10px] font-semibold uppercase tracking-tight lg:tracking-widest opacity-70 mt-1 leading-tight">{label}</div>
-                    </div>
-                  ))}
+            {/* Metrics */}
+            <div className="shrink-0 grid grid-cols-3 lg:grid-cols-1 gap-3 lg:gap-2 lg:w-44">
+              {t.metrics.map(({ value, label }) => (
+                <div key={label} className="border-l-2 border-(--border) pl-4">
+                  <div className="text-2xl lg:text-3xl font-black leading-none text-(--primary)">{value}</div>
+                  <div className="text-[10px] font-semibold uppercase tracking-widest text-(--muted) mt-1">{label}</div>
                 </div>
-              </div>
-            </motion.div>
-          </AnimatePresence>
-
-        </div>
-      </motion.div>
+              ))}
+            </div>
+          </motion.div>
+        </AnimatePresence>
+      </div>
 
       {/* Dot indicators */}
-      <div className="mt-5 flex items-center justify-center gap-0">
+      <div className="mt-2 flex items-center justify-center gap-0">
         {testimonials.map((_, i) => (
           <button
             key={i}
@@ -264,7 +240,7 @@ export default function Testimonials() {
           </div>
           <div className="h-8 w-px bg-(--border)" />
           <div className="text-center">
-            <div className="text-lg font-black text-(--foreground)">15+</div>
+            <div className="text-lg font-black text-(--foreground)">150+</div>
             <div className="text-[10px] uppercase tracking-widest text-(--muted) font-semibold">Clients</div>
           </div>
         </div>

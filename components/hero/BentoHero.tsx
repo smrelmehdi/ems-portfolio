@@ -113,7 +113,7 @@ export default function BentoHero() {
                 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight"
               >
                 Building Digital Systems That{" "}
-                <span className="text-yellow-300">Actually Scale</span>
+                <span className="text-emerald-300">Actually Scale</span>
               </motion.h1>
               <motion.p
                 initial={{ opacity: 0, y: 10 }}

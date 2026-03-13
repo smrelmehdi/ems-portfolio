@@ -12,6 +12,7 @@ export interface PostMeta {
   tags: string[];
   readingTime: number; // minutes
   published: boolean;
+  result?: string;
 }
 
 export interface Post extends PostMeta {
@@ -41,6 +42,7 @@ export function getAllPosts(): PostMeta[] {
         tags: data.tags ?? [],
         readingTime: estimateReadingTime(content),
         published: data.published !== false,
+        result: data.result,
       };
     })
     .filter((p) => p.published)

@@ -3,36 +3,21 @@
 import { motion, useInView } from "framer-motion";
 import Link from "next/link";
 import { useRef } from "react";
+import type { PostMeta } from "@/lib/blog";
 
-const posts = [
-  {
-    num: "01",
-    tag: "CRM",
-    tagColor: "text-violet-400",
-    title: "Real-Time Lead Routing CRM with Next.js & Supabase",
-    result: "Response time: 47 min → < 2 min",
-    resultColor: "text-emerald-400",
-    href: "/blog/crm-nextjs-supabase",
-  },
-  {
-    num: "02",
-    tag: "Paid Ads",
-    tagColor: "text-orange-400",
-    title: "The Landing Page That Fixed Our Google Ads ROI",
-    result: "ROAS: -20% → 4.2x in 6 weeks",
-    resultColor: "text-emerald-400",
-    href: "/blog/google-ads-landing-page-that-converts",
-  },
-  {
-    num: "03",
-    tag: "Automation",
-    tagColor: "text-blue-400",
-    title: "Marketing Automation on a Budget: Where to Start",
-    result: "Lead response: instant, 24/7, fully automated",
-    resultColor: "text-emerald-400",
-    href: "/blog/marketing-automation-budget-what-to-build-first",
-  },
-];
+const TAG_COLORS: Record<string, string> = {
+  "CRM":                  "text-violet-400",
+  "Google Ads":           "text-orange-400",
+  "Marketing Automation": "text-blue-400",
+  "Analytics":            "text-cyan-400",
+  "Real Estate":          "text-amber-400",
+  "Lead Generation":      "text-pink-400",
+  "Next.js":              "text-emerald-400",
+};
+
+function tagColor(tag: string): string {
+  return TAG_COLORS[tag] ?? "text-white/50";
+}
 
 const container = {
   hidden: { opacity: 0 },
@@ -44,7 +29,7 @@ const row = {
   show: { opacity: 1, x: 0, transition: { duration: 0.5, ease: "easeOut" as const } },
 };
 
-export default function WritingPreview() {
+export default function WritingPreview({ posts }: { posts: PostMeta[] }) {
   const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
 
@@ -101,7 +86,7 @@ export default function WritingPreview() {
           {/* Prompt line */}
           <p className="font-mono text-sm mb-5">
             <span className="text-green-400/70">$ </span>
-            <span className="text-white/50">cat ./blog/latest --limit 3</span>
+            <span className="text-white/50">cat ./blog/latest --limit 4</span>
           </p>
 
           {/* Post rows */}
@@ -111,20 +96,20 @@ export default function WritingPreview() {
             animate={inView ? "show" : "hidden"}
             className="space-y-0 divide-y divide-white/6"
           >
-            {posts.map((p) => (
-              <motion.div key={p.num} variants={row}>
+            {posts.map((p, i) => (
+              <motion.div key={p.slug} variants={row}>
                 <Link
-                  href={p.href}
+                  href={`/blog/${p.slug}`}
                   className="group flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-5 py-4 hover:bg-white/3 -mx-5 md:-mx-8 px-5 md:px-8 transition-colors duration-200"
                 >
                   {/* Number */}
                   <span className="font-mono text-xs text-white/20 tabular-nums shrink-0 hidden sm:block">
-                    {p.num}
+                    {String(i + 1).padStart(2, "0")}
                   </span>
 
                   {/* Tag */}
-                  <span className={`font-mono text-[11px] font-semibold shrink-0 ${p.tagColor}`}>
-                    [{p.tag}]
+                  <span className={`font-mono text-[11px] font-semibold shrink-0 ${tagColor(p.tags[0])}`}>
+                    [{p.tags[0]}]
                   </span>
 
                   {/* Title */}
@@ -133,8 +118,8 @@ export default function WritingPreview() {
                   </span>
 
                   {/* Result — hidden on mobile */}
-                  <span className={`font-mono text-[11px] shrink-0 hidden md:block ${p.resultColor}`}>
-                    // {p.result}
+                  <span className="font-mono text-[11px] shrink-0 hidden md:block text-emerald-400">
+                    {p.result ? `// ${p.result}` : ""}
                   </span>
 
                   {/* Arrow */}
