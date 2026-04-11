@@ -20,7 +20,7 @@ const altamimi = {
     { value: 80, suffix: "%", label: "Faster Leads" },
     { value: 300, suffix: "+", label: "SEO Pages" },
   ],
-  image: "/altamimiwebsite.jpeg",
+  image: "/case-studies/altamimi-listing.png",
   link: "https://altamimirealestate.com",
   domain: "altamimirealestate.com",
 };
@@ -37,7 +37,7 @@ const crm = {
     { value: 45, suffix: "%", label: "Efficiency Gain" },
     { value: 3, suffix: "×", label: "Agent Output" },
   ],
-  image: "/crmwebsite.jpeg",
+  image: "/case-studies/altamimi-crm.png",
   link: "#",
   domain: "crm.internal",
 };
@@ -54,8 +54,8 @@ const roi = {
     { value: 92, suffix: "%", label: "User Engagement" },
     { value: 3, suffix: "×", label: "Lead Conversion" },
   ],
-  image: "/roiwebsite.jpeg",
-  link: "#",
+  image: "/case-studies/altamimi-roi.png",
+  link: "https://roi.altamimirealestate.com",
   domain: "roi.altamimirealestate.com",
 };
 

@@ -29,6 +29,7 @@ interface CaseStudy {
   id: string;
   label: string;
   index: string;
+  published?: boolean;
   title: string;
   summary: string;
   liveUrl?: string;
@@ -44,6 +45,7 @@ interface CaseStudy {
 
 //  Data 
 
+// TODO: Add screenshots later — public/case-studies/{project}-{feature}.png
 const caseStudies: CaseStudy[] = [
   {
     id: "real-estate-digital-platform",
@@ -55,9 +57,9 @@ const caseStudies: CaseStudy[] = [
     industry: "Real Estate · Dubai",
     duration: "8 weeks",
     metrics: [
-      { value: "−89%", label: "Lead Response Speed", sub: "from 4h → 26 min" },
-      { value: "3×", label: "Agent Capacity", sub: "per agent / month" },
-      { value: "2,100+", label: "Leads Routed / Month", sub: "automated routing" },
+      { value: "−89%", label: "Lead Response Speed", sub: "from 4h → under 2 min" },
+      { value: "3×", label: "Agent Output", sub: "per agent / month" },
+      { value: "99/100", label: "PageSpeed Score", sub: "from 34/100" },
     ],
     pipeline: [
       { label: "Meta Ads", icon: "📣" },
@@ -68,19 +70,20 @@ const caseStudies: CaseStudy[] = [
       { label: "Deal Tracked", icon: "✅" },
     ],
     challenge:
-      "Leads arrived through five disconnected channels with no unified inbox. Manual routing created 4-hour delays. Agents spent 40% of their day on admin tasks instead of selling.",
+      "The brokerage ran on a slow WordPress site scoring 34/100 on PageSpeed with zero SEO infrastructure. Leads arrived through 5 disconnected channels with no unified inbox — creating 4-hour routing delays. Agents spent 40% of their day on admin tasks instead of selling.",
     solution:
-      "Built a full-stack platform: a luxury listing site, a CRM dashboard with automated lead scoring and routing, a mobile app for on-the-go agents, and an ROI calculator for investor conversations.",
-    stack: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Node.js", "Vercel", "Tailwind CSS", "Framer Motion", "Meta Ads API", "WhatsApp API", "Resend", "Google Maps API"],
+      "Built 5 products on Supabase: a Next.js listing site (99/100 PageSpeed), an investor ROI calculator, a real-time CRM with automated routing, a React Native agent app, and a lead automation layer connecting Meta Ads, WhatsApp API, and email.",
+    stack: ["Next.js", "TypeScript", "React Native", "Expo", "Supabase", "PostgreSQL", "Node.js", "Vercel", "Tailwind CSS", "Framer Motion", "Recharts", "Meta Ads API", "WhatsApp Business API", "Resend", "Google Maps API", "Playwright"],
     media: [
-      { id: "listing-site", label: "Listing Platform", type: "desktop", accent: "from-indigo-500 to-violet-600", tags: ["Next.js", "CMS", "SEO"] },
-      { id: "crm-dashboard", label: "CRM Dashboard", type: "desktop", accent: "from-sky-500 to-blue-600", tags: ["Lead Routing", "Pipeline", "Automation"] },
-      { id: "roi-calculator", label: "ROI Calculator", type: "desktop", accent: "from-emerald-500 to-teal-600", tags: ["Investor Tool", "Interactive", "Export"] },
-      { id: "mobile-app", label: "Agent Mobile App", type: "mobile", accent: "from-amber-500 to-orange-500", tags: ["React Native", "Push Alerts", "Offline"] },
+      { id: "listing-site", label: "Listing Platform", type: "desktop", accent: "from-indigo-500 to-violet-600", tags: ["Next.js", "CMS", "SEO"], image: "/case-studies/altamimi-listing.png" },
+      { id: "crm-dashboard", label: "CRM Dashboard", type: "desktop", accent: "from-sky-500 to-blue-600", tags: ["Lead Routing", "Pipeline", "Automation"], image: "/case-studies/altamimi-crm.png" },
+      { id: "roi-calculator", label: "ROI Calculator", type: "desktop", accent: "from-emerald-500 to-teal-600", tags: ["Investor Tool", "Interactive", "Export"], image: "/case-studies/altamimi-roi.png" },
+      { id: "mobile-app", label: "Agent Mobile App", type: "mobile", accent: "from-amber-500 to-orange-500", tags: ["React Native", "Push Alerts", "Offline"], image: "/case-studies/altamimi-mobile.png" },
     ],
   },
   {
     id: "personal-brand-conversion-system",
+    published: false,
     label: "Case Study",
     index: "02",
     title: "Personal Brand & Conversion System",
@@ -115,6 +118,7 @@ const caseStudies: CaseStudy[] = [
   },
   {
     id: "marketing-analytics-growth-stack",
+    published: false,
     label: "Case Study",
     index: "03",
     title: "Marketing Analytics Growth Stack",
@@ -287,7 +291,7 @@ function ScreenCard({ item }: { item: MediaItem }) {
         </div>
       )}
       {/* Screen — image or placeholder */}
-      <div className="relative flex-1 bg-slate-100 overflow-hidden">
+      <div className="relative flex-1 overflow-hidden">
         {item.image ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -296,11 +300,14 @@ function ScreenCard({ item }: { item: MediaItem }) {
             className="w-full h-full object-cover object-top"
           />
         ) : (
-          <div className="w-full h-full bg-slate-100 flex items-end justify-center pb-3">
-            <span className="text-[9px] font-mono uppercase tracking-[0.2em] text-slate-300">
-              {item.label}
-            </span>
-          </div>
+          <>
+            <div className={`absolute inset-0 bg-linear-to-br ${item.accent} opacity-45`} />
+            <div className="relative z-10 w-full h-full flex items-center justify-center">
+              <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-white/60">
+                {item.label}
+              </span>
+            </div>
+          </>
         )}
       </div>
     </div>
@@ -310,6 +317,7 @@ function ScreenCard({ item }: { item: MediaItem }) {
 function MediaGrid({ items, delay }: { items: MediaItem[]; delay: number }) {
   const desktopItems = items.filter((i) => i.type === "desktop");
   const mobileItem = items.find((i) => i.type === "mobile");
+  const allItems = [...desktopItems, ...(mobileItem ? [mobileItem] : [])];
 
   return (
     <motion.div
@@ -324,12 +332,10 @@ function MediaGrid({ items, delay }: { items: MediaItem[]; delay: number }) {
       {/* Scroll container — fade hint on mobile only */}
       <div className="relative">
         <div className="overflow-x-auto scrollbar-hide -mx-4 px-4 md:mx-0 md:px-0 md:overflow-x-visible">
+          {/* Cards */}
           <div className="flex gap-2 md:gap-3 items-stretch h-44 md:h-52">
             {desktopItems.map((item) => (
-              <div
-                key={item.id}
-                className="shrink-0 w-64 md:flex-1 md:w-auto h-full"
-              >
+              <div key={item.id} className="shrink-0 w-64 md:flex-1 md:w-auto h-full">
                 <ScreenCard item={item} />
               </div>
             ))}
@@ -338,6 +344,33 @@ function MediaGrid({ items, delay }: { items: MediaItem[]; delay: number }) {
                 <ScreenCard item={mobileItem} />
               </div>
             )}
+          </div>
+          {/* Labels + tag pills — synced to card widths inside the same scroll container */}
+          <div className="flex gap-2 md:gap-3 items-start mt-2">
+            {allItems.map((item) => (
+              <div
+                key={item.id + "-label"}
+                className={`shrink-0 flex flex-col items-center gap-1 ${
+                  item.type === "desktop"
+                    ? "w-64 md:flex-1 md:w-auto"
+                    : "w-28 md:w-32 pr-4 md:pr-0"
+                }`}
+              >
+                <span className="text-[10px] font-semibold text-(--foreground) text-center leading-tight">
+                  {item.label}
+                </span>
+                <div className="flex flex-wrap justify-center gap-1">
+                  {item.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-full border border-(--border) bg-white/60 px-1.5 py-0.5 text-[9px] font-medium text-(--muted)"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
         {/* Right-edge fade — mobile only */}
@@ -441,9 +474,10 @@ export default function CaseStudyFeature() {
   const [direction, setDirection] = useState(0);
   const [tabNavGone, setTabNavGone] = useState(false);
   const [sectionInView, setSectionInView] = useState(false);
-  const total = caseStudies.length;
+  const published = caseStudies.filter((s) => s.published !== false);
+  const total = published.length;
   const showStickyNav = tabNavGone && sectionInView;
-  const study = caseStudies[index];
+  const study = published[index];
 
   const goTo = useCallback(
     (next: number) => {
@@ -520,7 +554,7 @@ export default function CaseStudyFeature() {
       {/*  Tab navigation  */}
       <div ref={tabNavRef} className="flex items-center gap-2 md:gap-3 mb-8 md:mb-10">
         <div className="flex flex-1 gap-2 md:gap-3" role="tablist" aria-label="Case study slides">
-          {caseStudies.map((s, i) => (
+          {published.map((s, i) => (
             <button
               key={s.id}
               role="tab"
@@ -633,7 +667,7 @@ export default function CaseStudyFeature() {
           <div className="mx-4 mb-4 flex items-center gap-3 rounded-2xl border border-(--border) bg-white/90 backdrop-blur-md px-4 py-3 shadow-xl shadow-black/10">
             {/* Slide dots */}
             <div className="flex items-center gap-1.5 flex-1">
-              {caseStudies.map((s, i) => (
+              {published.map((s, i) => (
                 <button
                   key={s.id}
                   onClick={() => goTo(i)}

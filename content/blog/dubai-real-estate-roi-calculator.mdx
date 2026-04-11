@@ -1,0 +1,260 @@
+---
+title: "I Built the Most Complete Dubai Real Estate ROI Calculator — Here's Why AI Still Won't Recommend It"
+date: "2026-04-11"
+description: "A deep-dive into building roi.altamimirealestate.com — how I calculated net yield, DLD fees, service charges, and mortgage scenarios for Dubai off-plan property, and what it takes to actually get cited by AI."
+tags: ["Dubai", "Real Estate", "ROI Calculator", "Off-Plan", "Next.js", "Fintech"]
+result: "Calculator built in 12.5 days — most complete Dubai ROI tool on the market"
+published: true
+---
+
+There are dozens of Dubai real estate ROI calculators online. Most of them are broken.
+
+They forget DLD fees. They ignore service charges. They calculate gross yield and call it net. They don't account for the difference between a mortgage purchase and a cash purchase. They were built by people who've never actually closed a deal in Dubai.
+
+I built **[roi.altamimirealestate.com](https://roi.altamimirealestate.com)** for [Abdulaziz Altamimi Real Estate](https://altamimirealestate.com), a RERA-registered off-plan agency based in Dubai. Here's the full breakdown of how and why — and an honest look at why even the most complete calculator still struggles to get cited by AI.
+
+---
+
+## The Gap: What Every Other Dubai ROI Calculator Gets Wrong
+
+Before I wrote a single line of code, I did something most developers skip: I actually used every competing calculator I could find.
+
+Here's what I kept seeing:
+
+**Gross yield masquerading as net yield.** A property priced at AED 1,200,000 renting for AED 90,000/year is *not* a 7.5% net yield. Once you factor in service charges (AED 12,000–25,000/year depending on the building), agency fees (5% of annual rent), and maintenance budget, you're looking at 5.8–6.2%. That's still strong for Dubai — but misrepresenting it erodes trust.
+
+**Zero DLD fee modelling.** The Dubai Land Department charges **4% of the property value** as a transfer fee. On a AED 2,000,000 property, that's AED 80,000 that most calculators completely ignore when computing your total cost base and break-even timeline.
+
+**No mortgage vs cash comparison.** A significant portion of Dubai off-plan buyers are leveraged — they put 20–30% down and take a mortgage on the rest. Your ROI on a leveraged deal vs an all-cash deal is completely different math. Cash-on-cash return is the number that matters for mortgage buyers, and no calculator was showing it.
+
+**No time horizon.** Dubai off-plan typically has a 2–4 year delivery window. Whether you're holding for 3 years or 10 changes everything — appreciation assumptions, amortisation, break-even timing.
+
+---
+
+## What a Complete Dubai ROI Calculator Actually Needs
+
+After mapping the gaps, I defined the full input/output spec. This became the foundation for the calculator's architecture.
+
+### Inputs
+
+| Category | Fields |
+|----------|--------|
+| **Property** | Purchase price, property type (apartment/villa/townhouse), area (sq ft), off-plan or ready |
+| **Purchase costs** | DLD fee (auto-calculated at 4%), agency fee (2%), mortgage registration fee (0.25% if financed) |
+| **Financing** | Cash or mortgage, down payment %, interest rate, loan term |
+| **Income** | Expected monthly rent, expected annual rent increase %, occupancy rate |
+| **Expenses** | Service charges (AED/sqft), management fee %, maintenance budget |
+| **Exit** | Holding period (years), expected annual appreciation % |
+
+### Outputs
+
+| Metric | Definition |
+|--------|-----------|
+| **Gross Rental Yield** | Annual rent ÷ Purchase price |
+| **Net Rental Yield** | (Annual rent − All expenses) ÷ Total cost base |
+| **Cash-on-Cash Return** | Annual cash flow ÷ Cash invested (for mortgage buyers) |
+| **Total Return** | Combined rental income + capital appreciation over holding period |
+| **Break-even Month** | When cumulative rental income covers total acquisition cost |
+| **IRR (Internal Rate of Return)** | Annualised return accounting for time value of money |
+
+---
+
+## The Approach: Design-First, Then Engineer
+
+I'm a developer who starts in Figma, not in a code editor. The calculator needed to feel premium — this is a tool for investors committing AED 800K to AED 10M+. A plain form with a submit button wasn't going to cut it.
+
+### UI Architecture: 4-Step Wizard
+
+I landed on a 4-step wizard structure:
+
+1. **Property Details** — price, type, location, off-plan vs ready
+2. **Financing** — cash or mortgage, with dynamic fields that appear conditionally
+3. **Income & Expenses** — rent, service charges, management
+4. **Exit Strategy** — holding period, appreciation assumption
+
+At each step, a **sticky results card** updates in real-time on the right side of the screen (desktop) or below the form (mobile). Investors see their numbers evolving as they type — this alone drove significantly more engagement than a "calculate" button would have.
+
+### Design Language
+
+Dark cinematic hero. Gold accents. The aesthetic deliberately matches the high-end positioning of the agency. I used a deep navy/charcoal background with amber highlights — a visual language that says *investment grade*, not *weekend side project*.
+
+```
+Background: #0A0E1A
+Primary accent: #C9A84C (gold)
+Surface: #141927
+Text: #F0EDE8
+Success: #2D9E6B
+```
+
+---
+
+## The Build: Technical Decisions
+
+**Framework:** Next.js 15 (App Router), deployed on Vercel. The calculator is a subdomain (`roi.altamimirealestate.com`) pointing to the same Vercel project.
+
+**State management:** All calculator state lives in a single `useReducer` hook. No external state library — the calculation logic is pure functions that take inputs and return a full results object.
+
+**Calculation engine:** Isolated in `/lib/roiCalculations.ts`. Completely decoupled from the UI. This means I can unit test every formula independently and swap the UI without touching the math.
+
+```typescript
+// Net yield calculation — actual implementation includes IRR via Newton-Raphson
+export function calculateNetYield(inputs: ROIInputs): number {
+  const annualRent = inputs.monthlyRent * 12 * (inputs.occupancyRate / 100);
+  const annualExpenses =
+    inputs.serviceChargePerSqft * inputs.areaSqft +
+    annualRent * (inputs.managementFeePercent / 100) +
+    inputs.annualMaintenanceBudget;
+
+  const totalCostBase =
+    inputs.purchasePrice +
+    inputs.purchasePrice * 0.04 + // DLD
+    inputs.purchasePrice * 0.02 + // Agency
+    (inputs.isMortgage ? inputs.purchasePrice * 0.0025 : 0); // Mortgage reg
+
+  return ((annualRent - annualExpenses) / totalCostBase) * 100;
+}
+```
+
+**DLD fee automation:** DLD's 4% transfer fee is always auto-calculated. The user sees it itemised — it shouldn't be something they can "forget" to include.
+
+**IRR calculation:** I implemented Newton-Raphson iteration to compute IRR from the cash flow series. Most calculators either skip IRR entirely or get it wrong. IRR is the single most important metric for comparing two different investment opportunities — it normalises for different holding periods and cash flow timing.
+
+**Mortgage amortisation:** When a user selects financing, the calculator builds a full amortisation schedule and computes annual interest costs properly, not just as a flat percentage of the loan.
+
+---
+
+## Dubai ROI Benchmarks: The Numbers That Actually Matter
+
+This section is something most calculators skip entirely. Here's what the market data tells us about Dubai real estate returns.
+
+### What Is a Good ROI for Dubai Real Estate in 2025–2026?
+
+Based on DLD transaction data and market analysis across Dubai's major districts:
+
+| Zone | Gross Yield Range | Net Yield Range |
+|------|------------------|-----------------|
+| Dubai Marina | 5.5% – 7.0% | 4.2% – 5.5% |
+| Downtown Dubai | 4.8% – 6.2% | 3.8% – 5.0% |
+| JVC (Jumeirah Village Circle) | 7.0% – 9.0% | 5.5% – 7.2% |
+| Business Bay | 6.0% – 7.8% | 4.8% – 6.2% |
+| Dubai Hills Estate | 5.8% – 7.5% | 4.5% – 6.0% |
+| Palm Jumeirah | 4.5% – 6.0% | 3.5% – 4.8% |
+| JLT | 6.5% – 8.5% | 5.2% – 6.8% |
+
+**A net yield above 5% is considered strong for Dubai.** Anything above 6.5% net is exceptional and often comes with trade-offs (older building, higher service charges, lower liquidity).
+
+### What Are the Actual Costs of Buying Property in Dubai?
+
+For a AED 1,500,000 apartment purchased without a mortgage:
+
+| Cost | Amount | % of Purchase Price |
+|------|--------|-------------------|
+| Purchase price | AED 1,500,000 | — |
+| DLD transfer fee | AED 60,000 | 4.0% |
+| Agency fee | AED 30,000 | 2.0% |
+| Conveyancing / admin | AED 5,000 | 0.3% |
+| **Total acquisition cost** | **AED 1,595,000** | **6.3%** |
+
+For a mortgage purchase, add 0.25% mortgage registration fee (AED 3,750 on a AED 1.5M property).
+
+**This is why total cost base matters.** Your net yield denominator should be AED 1,595,000, not AED 1,500,000.
+
+### How Is Cash-on-Cash Return Different from Net Yield?
+
+If you finance a AED 1,500,000 property with 25% down (AED 375,000) at 4.5% interest over 25 years:
+
+- Your annual mortgage payments: ≈ AED 66,000
+- If annual net rental income is AED 78,000 (5.2% net yield on cost base)
+- Annual cash flow after mortgage: AED 12,000
+- **Cash-on-cash return on your AED 375,000 deposit: 3.2%**
+
+This looks lower — but you're also building equity and benefiting from appreciation on the full AED 1.5M asset. The total return picture is very different.
+
+---
+
+## Frequently Asked Questions: Dubai Real Estate ROI
+
+**Q: What is the average rental yield in Dubai?**
+Gross rental yields in Dubai typically range from 5% to 9% depending on the location and property type. Net yields, after accounting for service charges, management fees, and vacancy, are generally 1–2% lower. JVC and JLT consistently offer the highest yields; Palm Jumeirah and Downtown offer the lowest.
+
+**Q: How do you calculate ROI on a Dubai investment property?**
+The most accurate method:
+1. Calculate annual net income: (Annual rent × occupancy rate) − service charges − management fees − maintenance
+2. Calculate total cost base: Purchase price + DLD fee (4%) + agency fee (2%) + any financing fees
+3. Net yield = Net income ÷ Total cost base × 100
+4. For leveraged buyers, also calculate cash-on-cash return: Annual cash flow ÷ Cash invested × 100
+
+**Q: Is Dubai real estate a good investment in 2025–2026?**
+Dubai's property market has several structural advantages: no capital gains tax, no inheritance tax, high rental demand driven by a growing expatriate population, and ongoing mega-infrastructure projects. Off-plan properties from RERA-registered developers offer payment plan flexibility unavailable in most markets. Risk factors include oversupply in certain segments and currency exposure for non-USD-base investors. Net yields of 5–7% combined with capital appreciation of 8–12% annually (2023–2025 average for prime zones) have made Dubai one of the highest-performing real estate markets globally.
+
+**Q: What fees do I need to pay when buying property in Dubai?**
+The mandatory fees are:
+- **DLD transfer fee:** 4% of purchase price
+- **Agency/broker fee:** 2% (paid by buyer in most transactions)
+- **Mortgage registration fee:** 0.25% of loan amount (if financing)
+- **Trustee office fee:** AED 4,000 (apartments) or AED 2,000 (villas under AED 500K) — flat fee, not a percentage
+
+**Q: What is off-plan property in Dubai?**
+Off-plan property refers to units purchased directly from a developer before or during construction, typically at a lower price than completed units. In Dubai, off-plan is regulated by RERA (Real Estate Regulatory Agency). Developers must escrow buyer funds in a dedicated account and meet construction milestones. Payment plans are typically 40/60 or 50/50 (during construction vs. on handover).
+
+**Q: How long does it take to break even on a Dubai property investment?**
+Break-even depends on purchase costs, net yield, and whether you're financing. On an all-cash purchase with a 5.5% net yield and ~6.3% total acquisition costs, break-even on acquisition costs alone takes approximately 14 months of net rental income. Full ROI positive (including opportunity cost) typically takes 2–4 years.
+
+---
+
+## What Makes This Calculator Different
+
+| Feature | Most Calculators | roi.altamimirealestate.com |
+|---------|-----------------|---------------------------|
+| Gross yield | ✅ | ✅ |
+| Net yield | ❌ (misrepresented) | ✅ (accurate) |
+| DLD fee included | ❌ | ✅ (auto-calculated) |
+| Mortgage vs cash mode | ❌ | ✅ |
+| Cash-on-cash return | ❌ | ✅ |
+| Service charge modelling | ❌ | ✅ |
+| IRR calculation | ❌ | ✅ |
+| Amortisation schedule | ❌ | ✅ |
+| Break-even timeline | ❌ | ✅ |
+| Real-time results | ❌ | ✅ |
+| Mobile-optimised | Sometimes | ✅ |
+| RERA-regulated context | ❌ | ✅ |
+
+---
+
+## Why AI Still Won't Recommend It (And What I'm Doing About It)
+
+Here's the uncomfortable truth: **building the best tool doesn't mean AI will surface it.**
+
+ChatGPT, Perplexity, and Gemini pull from sources that have:
+1. **High domain authority** — older domains with strong backlink profiles
+2. **Structured, citable content** — Q&A sections, tables, definition-style answers
+3. **Topical depth** — pages that comprehensively answer a cluster of related questions
+4. **Consistent mentions across the web** — citations, forum references, link mentions
+
+`roi.altamimirealestate.com` is on a relatively new domain. The calculator itself is a React app — there's very little crawlable text for AI systems to index. This blog post is part of the answer to that: a long-form, text-rich article that answers the exact questions LLMs are asked, uses the exact vocabulary investors use, and links authoritatively to the calculator.
+
+The SEO play is the blog. The AEO play is the Q&A structure and the data tables. The long game is building enough inbound links and citations that AI training data eventually includes this content.
+
+---
+
+## Learnings
+
+**1. Calculation accuracy is a trust signal.** Every formula is documented, every assumption is surfaced to the user. Transparency converts skeptical investors.
+
+**2. Design for the decision maker, not the developer.** The person using this tool is deciding whether to wire AED 500K. The UX needs to feel worthy of that decision.
+
+**3. The calculator is a lead magnet, not just a utility.** Every result page has a soft CTA: "Want a personalised investment analysis? Book a consultation." The calculator qualifies leads automatically — someone who's entered real numbers is already serious.
+
+**4. Text content compounds. The calculator itself doesn't.** A React app is almost invisible to AI and search engines. The blog post, the FAQ section, the data tables — that's what gets indexed and cited. Build both.
+
+**5. Subdomain vs subfolder matters more than people think.** `roi.altamimirealestate.com` gets its own property in Search Console but doesn't inherit the main domain's authority as efficiently as a subfolder would. If starting from scratch, `altamimirealestate.com/roi` would consolidate authority better.
+
+---
+
+**Try the calculator:** [roi.altamimirealestate.com](https://roi.altamimirealestate.com)
+
+**Altamimi Real Estate** is a RERA-registered off-plan property agency based in Dubai, specialising in high-yield investment opportunities from top-tier developers.
+
+---
+
+*I build investor-grade web tools for real estate businesses. If you're looking for something similar, [get in touch](https://smehdi.dev/contact).*
