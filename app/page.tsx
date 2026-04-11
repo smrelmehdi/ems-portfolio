@@ -19,7 +19,7 @@ export default async function Home() {
       <GradientBackground />
       <Navbar />
       <BentoHero />
-      <CaseStudies />
+      <CaseStudyFeature />
       <Services />
       <Testimonials />
       <WritingPreview posts={posts} />
