@@ -20,6 +20,7 @@ export default function TerminalEasterEgg() {
   const [cmdHistoryIdx, setCmdHistoryIdx] = useState(-1);
   const [hasActivated, setHasActivated] = useState(false);
   const [showBubble, setShowBubble] = useState(false);
+  const [isMinimized, setIsMinimized] = useState(false);
 
   const inputRef = useRef<HTMLInputElement>(null);
   const historyRef = useRef<HTMLDivElement>(null);
@@ -216,9 +217,21 @@ export default function TerminalEasterEgg() {
               <div className="flex items-center justify-between border-b border-white/10 px-4 py-2.5 bg-white/5">
                 <div className="flex items-center gap-3">
                   <div className="flex gap-1.5">
-                    <div className="w-3 h-3 rounded-full bg-[#ff5f57]" />
-                    <div className="w-3 h-3 rounded-full bg-[#febc2e]" />
-                    <div className="w-3 h-3 rounded-full bg-[#28c840]" />
+                    <button
+                      onClick={() => { setIsOpen(false); setIsMinimized(false); }}
+                      className="w-3 h-3 rounded-full bg-[#ff5f57] hover:brightness-90 transition-all"
+                      title="Close"
+                    />
+                    <button
+                      onClick={() => setIsMinimized((v) => !v)}
+                      className="w-3 h-3 rounded-full bg-[#febc2e] hover:brightness-90 transition-all"
+                      title="Minimize"
+                    />
+                    <button
+                      onClick={() => setIsMinimized(false)}
+                      className="w-3 h-3 rounded-full bg-[#28c840] hover:brightness-90 transition-all"
+                      title="Restore"
+                    />
                   </div>
                   <span className="text-xs text-white/40 font-mono">
                     ems-assistant
@@ -228,8 +241,7 @@ export default function TerminalEasterEgg() {
                   </span>
                 </div>
                 <button
-                  onClick={() => setIsOpen(false)}
-                  className="text-white/30 hover:text-white text-xs font-mono transition-colors"
+                  onClick={() => { setIsOpen(false); setIsMinimized(false); }}
                 >
                   ✕
                 </button>
@@ -238,6 +250,7 @@ export default function TerminalEasterEgg() {
               {/* Output */}
               <div
                 ref={historyRef}
+                style={{ display: isMinimized ? "none" : undefined }}
                 className="h-48 md:h-72 overflow-y-auto p-3 md:p-4 font-mono text-xs md:text-sm space-y-1"
               >
                 {history.map((item, i) => (
@@ -271,6 +284,7 @@ export default function TerminalEasterEgg() {
               {/* Input */}
               <form
                 onSubmit={handleSubmit}
+                style={{ display: isMinimized ? "none" : undefined }}
                 className="border-t border-white/10 px-3 md:px-4 py-3 flex items-center gap-2"
               >
                 <span className="text-green-400 font-mono text-sm select-none">❯</span>
