@@ -1,0 +1,124 @@
+---
+title: "The Calculator That Converted: How a Free Tool Brought In the First Organic Lead"
+date: "2026-05-08"
+description: "I built a Dubai property ROI calculator for a real estate client, optimised it for search, and waited. Six weeks later, the first organic lead arrived — without any paid ads. Here's exactly what I built, how it was set up, and what the lead data actually looked like."
+tags: ["SEO", "Conversion", "Next.js", "Real Estate", "Tools"]
+result: "First organic lead acquired with zero paid spend, 6 weeks post-launch"
+published: true
+---
+
+When I proposed building a free ROI calculator for a Dubai real estate brokerage, the pitch was simple: give investors something genuinely useful, let it rank, let it do the selling. The alternative — running Meta lead-gen ads — was already in play on the main site. The calculator was meant to build a different kind of pipeline: high-intent, pre-educated investors who had already done the maths before picking up the phone.
+
+Six weeks after launch, the first organic lead came in through the calculator. No paid ads. No social push. Just search → calculator → form submit.
+
+Here's the full breakdown.
+
+---
+
+## What I Built
+
+The calculator is a Next.js 15 App Router site hosted on Vercel. It is fully static (no client-side data fetching on load), fast, and clean by design.
+
+The core feature is a multi-step wizard that takes an investor through:
+
+1. **Investment type** — off-plan or ready property, residential type
+2. **Purchase price and financing** — cash or mortgage, down payment %, rate, term
+3. **Income assumptions** — expected rent, occupancy rate, annual rent increase
+4. **Expenses** — service charge per sqft, management fee %, maintenance budget
+5. **Exit strategy** — holding period, expected annual appreciation
+
+From those inputs, it calculates:
+
+- Gross and net rental yield
+- Annual net income (after all costs)
+- Cash-on-cash return (mortgage mode)
+- IRR using Newton-Raphson iteration on the full cash flow series
+- Break-even month
+- Full year-by-year projection table
+- Off-plan vs ready property comparison mode
+
+What makes it different from most Dubai ROI calculators: it uses total cost base (purchase price + DLD fee + agency fee + mortgage registration fee) as the denominator for yield, not just the purchase price. That alone shifts the numbers by 1.5–2.5 percentage points compared to the figures developers typically show. The methodology section explains this transparently.
+
+---
+
+## The SEO Strategy
+
+The calculator targets a specific type of search intent: investors who already know what they want to invest in and are in the "validate the numbers" phase. That is a different audience from "should I buy property in Dubai" — it is further down the funnel, more specific, and converts better.
+
+Target queries:
+- *Dubai property ROI calculator*
+- *Dubai net rental yield calculator*
+- *off-plan vs ready property Dubai IRR*
+- *Dubai property investment calculator 2026*
+
+To earn rankings on those queries, I built the following alongside the calculator:
+
+**A blog** — eight long-form posts targeting related questions: how to use the calculator, off-plan vs ready comparison guide, Dubai vs London vs New York yield analysis, RERA rent increase explainer, mortgage guide, rent vs buy analysis. Each post ends with a CTA block pointing to the relevant calculator tool.
+
+**Schema markup** — `WebApplication`, `RealEstateAgent`, `FAQPage`, `BreadcrumbList`, and `WebSite` entities in the `<head>`. The FAQ schema was added after realising Google was pulling competitor FAQ results into the SERP for Dubai property calculator queries.
+
+**Open Graph + Twitter cards** — custom generated OG images per blog post using Next.js's `opengraph-image.tsx` convention.
+
+**A sitemap and robots.ts** — auto-generated via Next.js App Router conventions, nothing fancy.
+
+The site is fully ISR-ready but effectively static — no database calls on page load, sub-second TTFB on Vercel edge.
+
+---
+
+## How the Lead Capture Works
+
+The calculator has no paywall. You can run it, get your full results, and leave. But there is a lead capture mechanism that activates *after* the investor has already seen their results.
+
+The flow:
+1. Investor runs the calculator and sees their net yield, IRR, and projection table
+2. An advisor banner appears at the bottom of the results: *"Want us to run this on a real listing?"* with a WhatsApp CTA and a "Get a free review" form trigger
+3. Clicking the CTA opens a `LeadModal` — a minimal form: name, phone, optional project interest
+4. On submit, the data hits a Next.js API route (`/api/leads`) which:
+   - Writes the lead to Supabase (`leads` table)
+   - Stores the full calculator snapshot in `metadata.calculator_snapshot` — the exact numbers the investor ran: price, yield, IRR, assumptions
+   - Sends a WhatsApp notification to the agent via the WhatsApp Business API
+5. The modal shows a success confirmation screen (5-second countdown, green checkmark, personalised message) before closing
+
+The key design decision: **the snapshot is stored with the lead**. When the agent opens the lead in the CRM, they can see exactly what the investor modelled — the price range, the yield assumptions, the holding period. The first message the agent sends is contextualised. Not "hi, I see you're interested in Dubai property" but "hi, I can see you ran the numbers on a 1.8M ready apartment — the service charge input you used is conservative, here's what the RERA-approved buildings in that range are actually charging."
+
+---
+
+## The Lead That Came In
+
+The qualifier criteria were clear from the data attached to the lead:
+
+- **Source**: `roi_calculator` (tagged in `lead_source` on submission)
+- **Calculator snapshot**: off-plan, significant purchase price in the AED 1–3M range, mortgage mode selected, 7-year holding period, a real appreciation rate modelled (not the default)
+- **Form fill**: name, phone number, and a specific project interest mentioned
+
+This was not a casual clicker. Someone had run a real scenario with real numbers. The holding period, the mortgage inputs, the appreciation rate — these are things you only enter if you are actually considering the investment.
+
+The lead came in at 11pm on a weekday. Without an automated system, that notification sits unread until morning. With the WhatsApp notification triggering instantly, the agent was aware within minutes. The follow-up was sent the next morning with a contextualised opening based on the calculator snapshot. There was a response.
+
+That is a different conversation quality than a Meta lead form submission with a name, phone number, and no other context.
+
+---
+
+## What the Calculator Approach Gets Right
+
+**Pre-qualification happens before contact.** Anyone who fills in a full calculator run (price, rent, service charge, occupancy, holding period) has committed non-trivial attention to the problem. They are not browsing. The form at the end captures people already in decision mode.
+
+**The tool builds credibility before trust is asked for.** The calculator takes no position on what someone should buy. It just runs the maths accurately and explains the methodology. A brokerage that helps you do this analysis — and is transparent about the numbers even when they are unflattering — earns a fundamentally different standing with the investor than one that leads with a sales pitch.
+
+**The data follows the lead.** Storing the calculator snapshot with the lead record changes the agent's first interaction from cold outreach to warm, informed conversation. This one detail — a JSON blob of calculator inputs stored in a metadata column — is what separates this from a standard lead form.
+
+**Organic compounds; ads don't.** A Meta campaign stops generating leads the moment you stop spending. A calculator that ranks for "Dubai property ROI calculator" generates leads while I sleep. The investment in building and ranking it was front-loaded; the return extends indefinitely.
+
+---
+
+## What I'd Build Next
+
+A few things are on the roadmap:
+
+- **Email capture with a PDF output** — generate a branded PDF of the investor's calculation and email it to them. Captures email (useful for nurture), gives the investor something they can save and share, creates a second touchpoint.
+- **Saved scenarios** — let investors create an account, save multiple property scenarios, and come back to compare. Higher engagement signal, better lead quality.
+- **CRM integration on the agent side** — when the agent opens a lead from the calculator, show the calculator results inline in the lead detail view. This is partially built — the snapshot is stored — but the UI presentation could be more visual.
+
+The underlying principle is the same throughout: give the investor real value before asking for anything, let the tool do the pre-qualification, and make the agent's first conversation one they could not have had without the data.
+
+That is what a calculator can do that a lead form cannot.
