@@ -123,14 +123,10 @@ export default async function BlogPostPage({ params }: Props) {
     datePublished: post.date,
     dateModified: post.date,
     author: {
-      "@type": "Person",
-      name: "Mehdi",
-      url: "https://smehdi.dev",
+      "@id": "https://smehdi.dev/#person",
     },
     publisher: {
-      "@type": "Person",
-      name: "Mehdi",
-      url: "https://smehdi.dev",
+      "@id": "https://smehdi.dev/#person",
     },
     url: `https://smehdi.dev/blog/${slug}`,
     keywords: post.tags.join(", "),
