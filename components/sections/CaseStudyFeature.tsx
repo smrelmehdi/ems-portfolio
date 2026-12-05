@@ -96,12 +96,12 @@ const caseStudies: CaseStudy[] = [
     index: "02",
     title: "HeyYusuf — Arabic Learning App",
     summary: "My own mobile app for learning Arabic, with separate MSA, Gulf and Egyptian paths.",
-    liveUrl: "https://play.google.com/store/apps/details?id=com.heylanguages.heyyusuf",
+    liveUrl: "https://heylanguages.com/heyyusuf",
     industry: "EdTech · Mobile App",
-    duration: "Live on Google Play",
+    duration: "Live on Android & iPhone",
     metrics: [
       { value: "3", label: "Arabic Paths", sub: "MSA · Gulf · Egyptian" },
-      { value: "Live", label: "Google Play", sub: "iOS coming next" },
+      { value: "Live", label: "Android & iPhone", sub: "Google Play · App Store" },
       { value: "1 person", label: "Built End to End", sub: "product, design, code, curriculum" },
     ],
     pipeline: [
