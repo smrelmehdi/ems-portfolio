@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useRef, useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -25,6 +25,14 @@ interface MediaItem {
   image?: string;
 }
 
+interface SiteItem {
+  name: string;
+  url: string;
+  description: string;
+  status: "live" | "soon";
+  accent: string;
+}
+
 interface CaseStudy {
   id: string;
   label: string;
@@ -35,12 +43,13 @@ interface CaseStudy {
   liveUrl?: string;
   industry: string;
   duration: string;
-  metrics: Metric[];
-  pipeline: PipelineStep[];
-  challenge: string;
-  solution: string;
+  metrics?: Metric[];
+  pipeline?: PipelineStep[];
+  challenge?: string;
+  solution?: string;
   stack: string[];
-  media: MediaItem[];
+  media?: MediaItem[];
+  sites?: SiteItem[];
 }
 
 //  Data 
@@ -82,45 +91,59 @@ const caseStudies: CaseStudy[] = [
     ],
   },
   {
-    id: "personal-brand-conversion-system",
-    published: false,
-    label: "Case Study",
+    id: "heyyusuf",
+    label: "Product",
     index: "02",
-    title: "Personal Brand & Conversion System",
-    summary: "High-performance personal site and funnel for a Dubai-based founder and investor.",
-    liveUrl: "https://nadaehlali.com/",
-    industry: "Personal Brand · Dubai",
-    duration: "3 weeks",
+    title: "HeyYusuf — Arabic Learning App",
+    summary: "My own mobile app for learning Arabic, with separate MSA, Gulf and Egyptian paths.",
+    liveUrl: "https://play.google.com/store/apps/details?id=com.heylanguages.heyyusuf",
+    industry: "EdTech · Mobile App",
+    duration: "Live on Google Play",
     metrics: [
-      { value: "3×", label: "Enquiry Rate", sub: "vs. previous site" },
-      { value: "<1s", label: "Load Time", sub: "Lighthouse 98/100" },
-      { value: "100%", label: "Mobile Score", sub: "all devices" },
+      { value: "3", label: "Arabic Paths", sub: "MSA · Gulf · Egyptian" },
+      { value: "Live", label: "Google Play", sub: "iOS coming next" },
+      { value: "1 person", label: "Built End to End", sub: "product, design, code, curriculum" },
     ],
     pipeline: [
-      { label: "Brand Brief", icon: "✏️" },
-      { label: "Design System", icon: "🎨" },
-      { label: "Next.js Build", icon: "⚡" },
-      { label: "SEO & Perf", icon: "📈" },
-      { label: "Contact Funnel", icon: "📬" },
-      { label: "Analytics", icon: "📊" },
+      { label: "Choose Path", icon: "🧭" },
+      { label: "Vocabulary", icon: "📚" },
+      { label: "Listening", icon: "🎧" },
+      { label: "Pronunciation", icon: "🗣️" },
+      { label: "Guided Conversation", icon: "💬" },
     ],
     challenge:
-      "Existing site was slow, generic, and failed to communicate the founder's authority or convert visitors into business conversations. No clear funnel, no trust signals.",
+      "Most apps treat \"Arabic\" as one language. Beginners get mixed vocabulary and pronunciation from different dialects and can't tell why things change.",
     solution:
-      "Designed and built a premium editorial site with a strong visual identity, a conversion-optimised contact flow, structured data for SEO, and integrated analytics to track real enquiry intent.",
-    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "Vercel", "MDX", "GA4", "Resend", "Schema.org", "Vercel Analytics", "Hotjar"],
+      "Designed and built a mobile app with three separate learning paths. Each path aligns its vocabulary, audio and guided conversations to one dialect, with simple early lessons that lead quickly to real conversations.",
+    stack: ["Mobile App", "Supabase", "PostgreSQL", "Audio Pipeline", "Curriculum Design", "Mobile UX"],
     media: [
-      { id: "homepage", label: "Homepage Hero", type: "desktop", accent: "from-rose-500 to-pink-600", tags: ["Editorial", "Brand", "Motion"] },
-      { id: "about-page", label: "About & Story", type: "desktop", accent: "from-violet-500 to-purple-600", tags: ["Narrative", "Trust", "SEO"] },
-      { id: "contact-flow", label: "Contact Funnel", type: "desktop", accent: "from-sky-500 to-cyan-600", tags: ["Conversion", "Form", "Automation"] },
-      { id: "mobile-view", label: "Mobile Experience", type: "mobile", accent: "from-slate-600 to-slate-800", tags: ["Responsive", "Touch", "Fast"] },
+      { id: "paths", label: "Path Selection", type: "mobile", accent: "from-emerald-500 to-teal-600", tags: ["MSA", "Gulf", "Egyptian"] },
+      { id: "lesson", label: "Lessons", type: "desktop", accent: "from-indigo-500 to-violet-600", tags: ["Vocabulary", "Audio"] },
+      { id: "conversation", label: "Guided Conversation", type: "desktop", accent: "from-amber-500 to-orange-500", tags: ["Dialogue", "Practice"] },
+    ],
+  },
+  {
+    id: "business-websites",
+    label: "Websites",
+    index: "03",
+    title: "Business Websites",
+    summary: "Fast, SEO-ready websites and web tools for Dubai businesses and brands.",
+    industry: "Real Estate · Personal Brand · EdTech",
+    duration: "Ongoing",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel", "Supabase", "SEO"],
+    sites: [
+      { name: "Altamimi Real Estate", url: "https://altamimirealestate.com", description: "Property listing website for a Dubai brokerage.", status: "live", accent: "from-indigo-500 to-violet-600" },
+      { name: "Altamimi ROI Calculator", url: "https://roi.altamimirealestate.com", description: "Investor tool for estimating Dubai property returns.", status: "live", accent: "from-emerald-500 to-teal-600" },
+      { name: "Nada Ehlali", url: "https://nadaehlali.com", description: "Personal brand website for a Dubai-based founder.", status: "live", accent: "from-rose-500 to-pink-600" },
+      { name: "HeyLanguages", url: "https://heylanguages.com", description: "Language-learning website and home of HeyYusuf.", status: "live", accent: "from-sky-500 to-blue-600" },
+      { name: "Maison Nada", url: "https://maisonnada.com", description: "New website, launching soon.", status: "soon", accent: "from-amber-500 to-orange-500" },
     ],
   },
   {
     id: "marketing-analytics-growth-stack",
     published: false,
     label: "Case Study",
-    index: "03",
+    index: "04",
     title: "Marketing Analytics Growth Stack",
     summary: "Full-funnel analytics setup that cut wasted ad spend by 40% in the first month.",
     industry: "Healthcare Marketing · Morocco",
@@ -390,6 +413,50 @@ function MediaGrid({ items, delay }: { items: MediaItem[]; delay: number }) {
   );
 }
 
+function SitesGrid({ sites, delay }: { sites: SiteItem[]; delay: number }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.4, delay, ease: "easeOut" }}
+      className="rounded-2xl border border-(--border) bg-(--bgsoft) p-4 md:p-5 flex-1"
+    >
+      <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-(--muted) mb-3">
+        Websites
+      </p>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        {sites.map((site) => {
+          const host = site.url.replace(/^https?:\/\//, "");
+          const live = site.status === "live";
+          const Tag = live ? "a" : "div";
+          return (
+            <Tag
+              key={site.url}
+              {...(live ? { href: site.url, target: "_blank", rel: "noopener noreferrer" } : {})}
+              className="group flex flex-col overflow-hidden rounded-xl border border-(--border) bg-white shadow-sm transition-all duration-200 hover:border-(--primary)/40 hover:shadow-md"
+            >
+              <div className={`relative h-20 bg-linear-to-br ${site.accent} opacity-80`}>
+                <span className={`absolute right-2 top-2 rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                  live ? "bg-white/90 text-emerald-700" : "bg-white/90 text-amber-700"
+                }`}>
+                  {live ? "● Live" : "Coming soon"}
+                </span>
+              </div>
+              <div className="flex flex-1 flex-col gap-1 p-3">
+                <span className="text-sm font-semibold text-(--foreground)">{site.name}</span>
+                <span className="text-xs leading-relaxed text-(--muted)">{site.description}</span>
+                <span className="mt-auto pt-2 font-mono text-[11px] text-(--primary)">
+                  {host} {live && <span aria-hidden>↗</span>}
+                </span>
+              </div>
+            </Tag>
+          );
+        })}
+      </div>
+    </motion.div>
+  );
+}
+
 //  Slide variants 
 
 const slideVariants = {
@@ -403,30 +470,34 @@ const slideVariants = {
 function CaseStudySlide({ study }: { study: CaseStudy }) {
   return (
     <div className="w-full space-y-3">
-      {/* Row 1  3 metric cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        {study.metrics.map((m, i) => (
-          <MetricCard key={m.label} metric={m} delay={i * 0.05} />
-        ))}
-      </div>
+      {study.metrics && (
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          {study.metrics.map((m, i) => (
+            <MetricCard key={m.label} metric={m} delay={i * 0.05} />
+          ))}
+        </div>
+      )}
 
-      {/* Row 2  Pipeline */}
-      <PipelineCard steps={study.pipeline} delay={0.15} />
+      {study.pipeline && <PipelineCard steps={study.pipeline} delay={0.15} />}
 
-      {/* Row 3  Challenge + Solution */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-        <ChallengeCard text={study.challenge} delay={0.2} />
-        <SolutionCard text={study.solution} delay={0.25} />
-      </div>
+      {study.challenge && study.solution && (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <ChallengeCard text={study.challenge} delay={0.2} />
+          <SolutionCard text={study.solution} delay={0.25} />
+        </div>
+      )}
 
-      {/* Row 4  Stack + Media gallery */}
+      {study.sites && <SitesGrid sites={study.sites} delay={0.1} />}
+
       <div className="flex flex-col md:flex-row gap-3">
-        <div className="md:w-60 shrink-0">
+        <div className={study.media ? "md:w-60 shrink-0" : "w-full"}>
           <StackCard tags={study.stack} delay={0.3} />
         </div>
-        <div className="flex-1 min-w-0">
-          <MediaGrid items={study.media} delay={0.35} />
-        </div>
+        {study.media && (
+          <div className="flex-1 min-w-0">
+            <MediaGrid items={study.media} delay={0.35} />
+          </div>
+        )}
       </div>
     </div>
   );
