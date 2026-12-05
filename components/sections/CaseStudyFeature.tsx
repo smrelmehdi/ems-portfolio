@@ -48,6 +48,7 @@ interface CaseStudy {
   challenge?: string;
   solution?: string;
   stack: string[];
+  stackGroups?: { title: string; items: string[] }[];
   media?: MediaItem[];
   sites?: SiteItem[];
 }
@@ -115,7 +116,13 @@ const caseStudies: CaseStudy[] = [
       "Most apps treat \"Arabic\" as one language. Beginners get mixed vocabulary and pronunciation from different dialects and can't tell why things change.",
     solution:
       "Designed and built a mobile app with three separate learning paths. Each path aligns its vocabulary, audio and guided conversations to one dialect, with simple early lessons that lead quickly to real conversations.",
-    stack: ["Mobile App", "Supabase", "PostgreSQL", "Audio Pipeline", "Curriculum Design", "Mobile UX"],
+    stack: ["React Native", "Expo", "Supabase", "Claude API", "ElevenLabs"],
+    stackGroups: [
+      { title: "Mobile App", items: ["React Native", "Expo", "Expo Router", "TypeScript", "NativeWind", "Reanimated", "Lottie"] },
+      { title: "Backend", items: ["Supabase", "PostgreSQL"] },
+      { title: "AI & Audio", items: ["Claude API", "ElevenLabs voices"] },
+      { title: "Release", items: ["EAS Build", "Google Play", "App Store"] },
+    ],
     media: [
       { id: "paths", label: "Path Selection", type: "mobile", accent: "from-emerald-500 to-teal-600", tags: ["MSA", "Gulf", "Egyptian"] },
       { id: "lesson", label: "Lessons", type: "desktop", accent: "from-indigo-500 to-violet-600", tags: ["Vocabulary", "Audio"] },
@@ -261,7 +268,7 @@ function SolutionCard({ text, delay }: { text: string; delay: number }) {
   );
 }
 
-function StackCard({ tags, delay }: { tags: string[]; delay: number }) {
+function StackCard({ tags, groups, delay }: { tags: string[]; groups?: { title: string; items: string[] }[]; delay: number }) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 12 }}
@@ -272,6 +279,25 @@ function StackCard({ tags, delay }: { tags: string[]; delay: number }) {
       <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-(--muted) mb-3">
         Stack & Tools
       </p>
+      {groups ? (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {groups.map((g) => (
+            <div key={g.title}>
+              <p className="text-[11px] font-semibold text-(--primary) mb-2">{g.title}</p>
+              <div className="flex flex-wrap gap-1.5">
+                {g.items.map((t) => (
+                  <span
+                    key={t}
+                    className="rounded-full border border-(--border) bg-(--bgsoft) px-2.5 py-1 text-[11px] font-medium text-(--foreground)"
+                  >
+                    {t}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : (
       <div className="flex flex-wrap gap-1.5">
         {tags.map((t) => (
           <span
@@ -282,6 +308,7 @@ function StackCard({ tags, delay }: { tags: string[]; delay: number }) {
           </span>
         ))}
       </div>
+      )}
     </motion.div>
   );
 }
@@ -489,9 +516,9 @@ function CaseStudySlide({ study }: { study: CaseStudy }) {
 
       {study.sites && <SitesGrid sites={study.sites} delay={0.1} />}
 
-      <div className="flex flex-col md:flex-row gap-3">
-        <div className={study.media ? "md:w-60 shrink-0" : "w-full"}>
-          <StackCard tags={study.stack} delay={0.3} />
+      <div className={`flex gap-3 ${study.stackGroups ? "flex-col" : "flex-col md:flex-row"}`}>
+        <div className={study.media && !study.stackGroups ? "md:w-60 shrink-0" : "w-full"}>
+          <StackCard tags={study.stack} groups={study.stackGroups} delay={0.3} />
         </div>
         {study.media && (
           <div className="flex-1 min-w-0">
