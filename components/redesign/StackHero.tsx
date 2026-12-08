@@ -1,6 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import { useCallback, useRef, useState } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { STACK } from "./stack";
 import { AVAILABILITY } from "./availability";
 import s from "./StackHero.module.css";
@@ -20,11 +22,31 @@ export default function StackHero() {
     frame.current = requestAnimationFrame(() => setP(next));
   }, []);
 
+  // Scroll film: the hero fades, the logos gather into the centre and become the intro.
+  const wrap = useRef<HTMLElement>(null);
+  const { scrollYProgress: sp } = useScroll({ target: wrap, offset: ["start start", "end end"] });
+  const gather = useTransform(sp, [0.04, 0.42], [0, 1]);
+  const logoFade = useTransform(sp, [0.3, 0.44], [1, 0]);
+  const heroOut = useTransform(sp, [0, 0.16], [1, 0]);
+  const heroY = useTransform(sp, [0, 0.16], [0, -80]);
+  const photoScale = useTransform(sp, [0.36, 0.5], [0, 1]);
+  const l1 = useTransform(sp, [0.4, 0.5], [0, 1]);
+  const l2 = useTransform(sp, [0.5, 0.6], [0, 1]);
+  const l3 = useTransform(sp, [0.6, 0.7], [0, 1]);
+  const l4 = useTransform(sp, [0.7, 0.78], [0, 1]);
+  const y1 = useTransform(l1, [0, 1], [30, 0]);
+  const y2 = useTransform(l2, [0, 1], [30, 0]);
+  const y3 = useTransform(l3, [0, 1], [30, 0]);
+  const y4 = useTransform(l4, [0, 1], [30, 0]);
+  const st1 = { opacity: l1, y: y1 }, st2 = { opacity: l2, y: y2 }, st3 = { opacity: l3, y: y3 }, st4 = { opacity: l4, y: y4 };
+  const interactive = useTransform(sp, (v) => (v < 0.05 ? "auto" : "none"));
+
   return (
-    <section className={s.hero} onMouseMove={onMove} onMouseLeave={() => setP((v) => ({ ...v, on: false }))}>
+    <section ref={wrap} className={s.film}>
+    <div className={s.hero} onMouseMove={onMove} onMouseLeave={() => setP((v) => ({ ...v, on: false }))}>
       <div aria-hidden className={s.spot} style={{ left: p.x, top: p.y, opacity: p.on ? 1 : 0 }} />
 
-      <div aria-hidden className={s.field}>
+      <motion.div aria-hidden className={s.field} style={{ ["--g" as string]: gather, ["--f" as string]: logoFade, pointerEvents: interactive } as never}>
         {STACK.map((item, i) => {
           const px = (item.x / 100) * p.w;
           const py = (item.y / 100) * p.h;
@@ -38,6 +60,7 @@ export default function StackHero() {
           const size = item.size;
           return (
             <div key={item.name} className={s.pos} style={{ left: `${item.x}%`, top: `${item.y}%`, animationDelay: `${0.4 + i * 0.06}s` }}>
+              <div className={s.gather} style={{ ["--x" as string]: item.x, ["--y" as string]: item.y } as React.CSSProperties}>
               <div className={s.float} style={{ animationDuration: `${6 + (i % 5)}s`, animationDelay: `${-i}s` }}>
                 <div
                   className={s.tile}
@@ -59,14 +82,15 @@ export default function StackHero() {
                   )}
                 </div>
               </div>
+              </div>
             </div>
           );
         })}
-      </div>
+      </motion.div>
 
-      <div className={s.brand}>Mehdi<span className={s.brandDot}>.</span></div>
+      <motion.div className={s.brand} style={{ opacity: 1 }}>Mehdi<span className={s.brandDot}>.</span></motion.div>
 
-      <div className={s.main}>
+      <motion.div className={s.main} style={{ opacity: heroOut, y: heroY }}>
         <div className={s.halo} />
         <Capacity />
         <h1 className={`${s.in} ${s.title}`} style={{ animationDelay: ".1s" }}>
@@ -83,12 +107,32 @@ export default function StackHero() {
             Browse the collection <span className={s.arrowDown}>↓</span>
           </a>
         </div>
-      </div>
+      </motion.div>
 
-      <div aria-hidden className={s.cue}>
+      <motion.div aria-hidden className={s.cue} style={{ opacity: heroOut }}>
         <span>SCROLL</span>
         <span className={s.cueLine} />
+      </motion.div>
+
+      <div id="about" className={s.intro}>
+        <motion.p className={`${s.introLine} ${s.hi}`} style={st1}>
+          Hi, I&apos;m
+          <motion.span className={s.photo} style={{ scale: photoScale }}>
+            <Image src="/mehdi.jpg" alt="Mehdi" fill sizes="160px" style={{ objectFit: "cover", objectPosition: "50% 22%" }} />
+          </motion.span>
+          <span className={s.name}>
+            Mehdi<span className={s.brandDot}>.</span>
+          </span>
+        </motion.p>
+        <motion.p className={`${s.introLine} ${s.grey}`} style={st2}>I design it. I build it.</motion.p>
+        <motion.p className={s.introLine} style={st3}>Then I make sure it sells.</motion.p>
+        <motion.div className={s.facts} style={st4}>
+          <span className={s.fact}>Developer + marketer</span>
+          <span className={s.fact}>Based in Dubai</span>
+          <span className={s.fact}>Websites, apps, ads and AI</span>
+        </motion.div>
       </div>
+    </div>
     </section>
   );
 }

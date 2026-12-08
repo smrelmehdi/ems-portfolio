@@ -1,4 +1,5 @@
-.hero{font-family:var(--font-sans-tight),system-ui,sans-serif;position:relative;height:100svh;min-height:620px;max-height:1000px;overflow:hidden;background:#F5F5F7;color:#1D1D1F;display:flex;flex-direction:column}
+.film{position:relative;height:300svh;background:#F5F5F7}
+.hero{font-family:var(--font-sans-tight),system-ui,sans-serif;position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden;background:#F5F5F7;color:#1D1D1F;display:flex;flex-direction:column}
 .spot{position:absolute;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(circle,#FFD7BA99 0%,#E9D5FF66 40%,#F5F5F700 70%);pointer-events:none;transition:opacity .4s}
 .field{position:absolute;inset:0;pointer-events:none}
 .pos{position:absolute;animation:pop .7s cubic-bezier(.2,.8,.2,1) both}
@@ -48,3 +49,13 @@
 @keyframes cue{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(8px);opacity:1}}
 @media (max-width:760px){.field{opacity:.55}.main{padding-bottom:10vh}}
 @media (prefers-reduced-motion:reduce){.hero *{animation:none!important;transition:none!important}}
+
+.gather{transform:translate(calc((50 - var(--x)) * 1vw * var(--g, 0)), calc((50 - var(--y)) * 1svh * var(--g, 0))) scale(calc(1 - 0.8 * var(--g, 0)));opacity:var(--f, 1)}
+.intro{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.18em;padding:0 6vw;font-size:clamp(34px,5vw,68px);font-weight:700;letter-spacing:-0.04em;line-height:1.08;pointer-events:none}
+.introLine{margin:0}
+.grey{color:#86868B}
+.hi{display:inline-flex;align-items:center;gap:.25em;flex-wrap:wrap;justify-content:center}
+.photo{position:relative;display:inline-block;width:1.7em;height:1.15em;border-radius:99px;overflow:hidden;box-shadow:0 12px 30px -12px #00000055;rotate:-4deg}
+.name{font-family:var(--font-serif),serif;font-style:italic;font-weight:400;letter-spacing:-0.02em}
+.facts{margin-top:clamp(24px,4vh,40px);display:flex;flex-wrap:wrap;gap:10px;justify-content:center;font-size:15px;font-weight:600;letter-spacing:0;line-height:1}
+.fact{padding:10px 16px;border-radius:99px;background:#fff;color:#424245}
