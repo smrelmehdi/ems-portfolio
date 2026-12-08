@@ -11,11 +11,14 @@
 .in{position:relative;animation:in 1s cubic-bezier(.2,.8,.2,1) both}
 .badge{display:flex;align-items:center;gap:10px;background:#fff;border-radius:99px;padding:8px 14px;font-size:14px;font-weight:600;box-shadow:0 8px 20px -12px #00000030}
 .dot{width:8px;height:8px;border-radius:50%;background:#16A34A;animation:ping 1.8s infinite}
-.capacity{display:flex;align-items:center;gap:12px;background:#fff;border-radius:99px;padding:9px 16px 9px 10px;box-shadow:0 8px 20px -12px #00000030}
-.track{position:relative;width:120px;height:8px;border-radius:99px;background:#E8E8ED;overflow:hidden}
+.capacity{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+.capRow{display:flex;align-items:center;justify-content:center;gap:8px}
+.capMeter{display:flex;align-items:center;gap:10px}
+.capNote{font-size:11px;font-weight:600;color:#86868B;letter-spacing:.04em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.track{position:relative;flex:1;height:3px;border-radius:99px;background:#1D1D1F14;overflow:hidden}
 .bar{position:absolute;left:0;top:0;bottom:0;border-radius:99px;transform-origin:left;animation:fillUp 1.4s .5s cubic-bezier(.2,.8,.2,1) both;overflow:hidden}
 .bar::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#FFFFFF00,#FFFFFF99,#FFFFFF00);transform:translateX(-100%);animation:shine 2.4s 2s ease-in-out infinite}
-.capText{font-size:14px;font-weight:600;color:#1D1D1F;white-space:nowrap}
+.capText{font-size:15px;font-weight:600;color:#1D1D1F;white-space:nowrap}
 @keyframes fillUp{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes shine{to{transform:translateX(250%)}}
 .kicker{margin:0;font-size:17px;font-weight:600;color:#BF4800;letter-spacing:.01em}

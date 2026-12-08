@@ -99,13 +99,20 @@ export default function StackHero() {
 function Capacity() {
   const load = Math.min(100, Math.max(0, AVAILABILITY.load));
   const busy = load >= 70;
+  const color = busy ? "#F59E0B" : "#16A34A";
   const label = busy ? "Limited availability" : "Available for new projects";
   return (
-    <div className={`${s.in} ${s.capacity}`} role="status" aria-label={label}>
-      <span className={s.track} aria-hidden>
-        <span className={s.bar} style={{ width: `${load}%`, background: busy ? "#F59E0B" : "#16A34A" }} />
-      </span>
-      <span className={s.capText}>{label}</span>
+    <div className={`${s.in} ${s.capacity}`} role="status" aria-label={`${label}, schedule ${load}% booked`}>
+      <div className={s.capRow}>
+        <span className={s.dot} style={{ background: color }} />
+        <span className={s.capText}>{label}</span>
+      </div>
+      <div className={s.capMeter} aria-hidden>
+        <span className={s.track}>
+          <span className={s.bar} style={{ width: `${load}%`, background: color }} />
+        </span>
+        <span className={s.capNote}>{load}% booked</span>
+      </div>
     </div>
   );
 }
