@@ -44,8 +44,11 @@ function Art({ id }: { id: Service["id"] }) {
         <div className={s.sources}>
           {["Meta Ads", "WhatsApp", "Website", "Calls"].map((x) => <span key={x} className={s.src}>{x}</span>)}
         </div>
-        {[22, 38, 54, 70].map((top, i) => (
-          <span key={top} className={s.dot} style={{ top: `${top}%`, animationDelay: `${i * 0.55}s` }} />
+        {[24, 40, 56, 72].map((top, i) => (
+          <span key={top}>
+            <span className={s.flowLine} style={{ top: `${top}%` }} />
+            <span className={s.dot} style={{ top: `calc(${top}% - 5px)`, animationDelay: `${i * 0.55}s` }} />
+          </span>
         ))}
         <div className={s.inbox}><span className={s.inboxN}>1</span>inbox</div>
       </>
@@ -54,16 +57,23 @@ function Art({ id }: { id: Service["id"] }) {
     return (
       <div className={s.phone}>
         <div className={s.phoneScreen}>
+          <div className={s.phoneTop}><i /></div>
+          <div className={s.appCard} />
+          <div className={s.appCard} style={{ height: 70 }} />
+          <div className={s.appCard} />
           <div className={s.notif}>New lead · tap to call</div>
         </div>
       </div>
     );
   return (
+    <>
+    <div className={s.chartTag}>+ more leads</div>
     <div className={s.chart}>
       {[30, 45, 40, 62, 78, 100].map((h, i) => (
         <span key={i} className={s.col} style={{ height: `${h}%`, animationDelay: `${i * 0.08}s` }} />
       ))}
     </div>
+    </>
   );
 }
 
@@ -82,9 +92,12 @@ function Card({ svc, i, p }: { svc: Service; i: number; p: MotionValue<number> }
       style={{ y, background: t.bg, color: t.fg, zIndex: i + 1 }}
       aria-label={svc.name}
     >
+      <span className={s.ghost} aria-hidden>0{i + 1}</span>
       <motion.div className={s.text} style={{ scale, y: lift, filter: dim }}>
-        {t.badge && <span className={s.badge}>{t.badge}</span>}
-        <span className={s.num}>0{i + 1} / 0{N}</span>
+        <div className={s.top}>
+          <span className={s.num}>0{i + 1} / 0{N}</span>
+          {t.badge && <span className={s.badge}>{t.badge}</span>}
+        </div>
         <h3 className={s.name}>{svc.name}</h3>
         <p className={s.line}>{svc.line}</p>
         <ul className={s.includes}>
@@ -97,7 +110,7 @@ function Card({ svc, i, p }: { svc: Service; i: number; p: MotionValue<number> }
           )}
         </div>
       </motion.div>
-      <motion.div className={s.art} aria-hidden style={{ scale, y: lift, filter: dim }}>
+      <motion.div className={`${s.art} ${t.dark ? s.artDark : s.artLight}`} aria-hidden style={{ scale, y: lift, filter: dim }}>
         <Art id={svc.id} />
       </motion.div>
     </motion.article>
