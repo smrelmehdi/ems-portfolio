@@ -7,6 +7,8 @@ export type StackTool = {
   color: string;
   /** Path to the official logo in /public/stack, e.g. "/stack/meta.svg" */
   logo?: string;
+  /** Key tools never get a small size */
+  key?: boolean;
 };
 
 export type PlacedTool = StackTool & { x: number; y: number; size: number; rot: number; depth: number };
@@ -14,15 +16,15 @@ export type PlacedTool = StackTool & { x: number; y: number; size: number; rot: 
 // Logo files go in /public/stack with these names. Add `logo: "/stack/<file>"` once a file is there.
 export const TOOLS: StackTool[] = [
   // Build
-  { name: "Next.js", mono: "N", color: "#111111", logo: "/stack/nextjs.svg" },
-  { name: "React", mono: "R", color: "#0EA5C6", logo: "/stack/react.svg" },
+  { name: "Next.js", key: true, mono: "N", color: "#111111", logo: "/stack/nextjs.svg" },
+  { name: "React", key: true, mono: "R", color: "#0EA5C6", logo: "/stack/react.svg" },
   { name: "TypeScript", mono: "TS", color: "#3178C6", logo: "/stack/typescript.svg" },
   { name: "Flutter", mono: "Fl", color: "#02569B", logo: "/stack/flutter.svg" },
   { name: "Expo", mono: "Ex", color: "#3B3B45", logo: "/stack/expo.svg" },
-  { name: "Supabase", mono: "Sb", color: "#16A34A", logo: "/stack/supabase.svg" },
+  { name: "Supabase", key: true, mono: "Sb", color: "#16A34A", logo: "/stack/supabase.svg" },
   { name: "Vercel", mono: "V", color: "#111111", logo: "/stack/vercel.svg" },
   // AI
-  { name: "Claude", mono: "Cl", color: "#C15F3C", logo: "/stack/claude.svg" },
+  { name: "Claude", key: true, mono: "Cl", color: "#C15F3C", logo: "/stack/claude.svg" },
   // Marketing
   { name: "Meta", mono: "M", color: "#0866FF", logo: "/stack/meta.svg" },
   { name: "Google Ads", mono: "G", color: "#EA4335", logo: "/stack/google-ads.svg" },
@@ -36,7 +38,7 @@ export const TOOLS: StackTool[] = [
 ];
 
 /** Change the seed to reshuffle the whole layout. */
-const SEED = 7;
+const SEED = 209;
 
 function rng(seed: number) {
   let a = seed;
@@ -68,8 +70,9 @@ function scatter(tools: StackTool[]): PlacedTool[] {
       if (placed.some((p) => Math.hypot((p.x - x) * 1.6, p.y - y) < 17)) continue;
       break;
     }
-    const size = Math.round(34 + r() * 62); // 34–96 px, no link to distance
-    placed.push({ ...tool, x, y, size, rot: Math.round(-14 + r() * 28), depth: 0.5 + size / 96 });
+    const min = tool.key ? 64 : 36;
+    const size = Math.round(min + r() * (96 - min)); // no link to distance
+    placed.push({ ...tool, x, y, size, rot: Math.round(-5 + r() * 10), depth: 0.5 + size / 96 });
   }
   return placed;
 }
