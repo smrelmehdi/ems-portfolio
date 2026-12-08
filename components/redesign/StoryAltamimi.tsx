@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
-import { motion, useMotionValueEvent, useScroll, useTransform, type MotionValue } from "framer-motion";
+import { animate, motion, useMotionValue, useMotionValueEvent, useScroll, useTransform, type MotionValue } from "framer-motion";
 import s from "./StoryAltamimi.module.css";
 
 /** Fade a layer in over [a,b] and out over [c,d] of the scroll. */
@@ -54,9 +54,22 @@ export default function StoryAltamimi() {
   const roiX = useTransform(p, [3 / SCENES, 3.45 / SCENES], ["-20%", "-50%"]);
   // 5 · CRM rises, reply time drops
   const crmY = useTransform(p, [4 / SCENES, 4.45 / SCENES], ["-30%", "-55%"]);
-  const replyVal = useTransform(p, [4.2 / SCENES, 4.8 / SCENES], [240, 2]);
+  // The timer plays on its own (like a video) once the CRM scene settles, so the
+  // final value is always visible while the scene holds.
+  const replyVal = useMotionValue(240);
   const [reply, setReply] = useState(240);
+  const played = useRef(false);
   useMotionValueEvent(replyVal, "change", (v) => setReply(Math.round(v)));
+  useMotionValueEvent(p, "change", (v) => {
+    const start = (4 + 0.18) / SCENES;
+    if (v >= start && v < 5 / SCENES && !played.current) {
+      played.current = true;
+      animate(replyVal, 2, { duration: 1.8, ease: [0.2, 0.8, 0.2, 1] });
+    } else if ((v < 4 / SCENES || v >= 5 / SCENES) && played.current) {
+      played.current = false;
+      replyVal.set(240);
+    }
+  });
   // 6 · agent app rises
   const phoneY = useTransform(p, [5 / SCENES, 5.5 / SCENES], ["10%", "-50%"]);
   const phoneRot = useTransform(p, [5 / SCENES, 5.5 / SCENES], [-8, 0]);
