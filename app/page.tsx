@@ -1,7 +1,7 @@
 import StackHero from "@/components/redesign/StackHero";
 import StoryAltamimi, { WorkCue } from "@/components/redesign/StoryAltamimi";
 import StoryHeyYusuf from "@/components/redesign/StoryHeyYusuf";
-import ServicesBuilder from "@/components/redesign/ServicesBuilder";
+import ServicesDeck from "@/components/redesign/ServicesDeck";
 
 import Testimonials from "@/components/sections/Testimonials";
 import WritingPreview from "@/components/sections/WritingPreview";
@@ -18,7 +18,7 @@ export default async function Home() {
       <WorkCue />
       <StoryAltamimi />
       <StoryHeyYusuf />
-      <ServicesBuilder />
+      <ServicesDeck />
       <Testimonials />
       <WritingPreview posts={posts} />
       <Contact />
