@@ -70,21 +70,16 @@ export default function StackHero() {
 
       <div className={s.main}>
         <div className={s.halo} />
-        <div className={`${s.in} ${s.badge}`}>
-          <span className={s.dot} />
-          Available for new projects
-        </div>
+        <p className={`${s.in} ${s.kicker}`}>The 2027 Collection</p>
         <h1 className={`${s.in} ${s.title}`} style={{ animationDelay: ".1s" }}>
-          Websites &amp; apps
-          <br />
-          built to <span className={s.accent}>sell.</span>
+          Built to <span className={s.accent}>sell.</span>
         </h1>
         <p className={`${s.in} ${s.sub}`} style={{ animationDelay: ".2s" }}>
-          Every tool on this screen, in one person. Design, code, ads and AI, from idea to customers.
+          Websites, apps and growth systems by Mehdi. Designed in Dubai. Engineered to bring customers.
         </p>
         <div className={`${s.in} ${s.ctas}`} style={{ animationDelay: ".3s" }}>
-          <a href="#contact" className={s.primary}>Get a free website audit</a>
-          <a href="#case-studies" className={s.secondary}>See my work</a>
+          <a href="#case-studies" className={s.primary}>Browse the collection</a>
+          <a href="#contact" className={s.link}>Book a free call ›</a>
         </div>
         <div className={`${s.in} ${s.proof}`} style={{ animationDelay: ".4s" }}>
           <span className={s.pill}><b style={{ color: "#16A34A" }}>34 → 99</b> PageSpeed for Altamimi Real Estate</span>

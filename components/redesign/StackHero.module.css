@@ -11,13 +11,15 @@
 .in{position:relative;animation:in 1s cubic-bezier(.2,.8,.2,1) both}
 .badge{display:flex;align-items:center;gap:10px;background:#fff;border-radius:99px;padding:8px 14px;font-size:14px;font-weight:600;box-shadow:0 8px 20px -12px #00000030}
 .dot{width:8px;height:8px;border-radius:50%;background:#16A34A;animation:ping 1.8s infinite}
-.title{margin:0;font-size:clamp(46px,min(7.4vw,10.5vh),124px);font-weight:800;letter-spacing:-0.04em;line-height:.96}
-.accent{font-family:var(--font-serif),serif;font-style:italic;font-weight:400;letter-spacing:-0.02em;color:#BF4800}
-.sub{margin:0;max-width:560px;font-size:clamp(16px,2.2vh,21px);line-height:1.45;color:#6E6E73}
+.kicker{margin:0;font-size:17px;font-weight:600;color:#BF4800;letter-spacing:.01em}
+.title{margin:0;font-size:clamp(60px,min(10vw,15vh),170px);font-weight:800;letter-spacing:-0.055em;line-height:.9}
+.accent{font-family:var(--font-serif),serif;font-style:italic;font-weight:400;letter-spacing:-0.03em;color:#1D1D1F}
+.sub{margin:0;max-width:640px;font-size:clamp(16px,2.2vh,21px);line-height:1.45;color:#6E6E73}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;pointer-events:auto}
 .primary{background:#0071E3;color:#fff;padding:15px 26px;border-radius:99px;font-weight:600;font-size:16px}
 .secondary{background:#fff;padding:15px 22px;border-radius:99px;font-weight:600;font-size:16px;box-shadow:0 8px 20px -12px #00000030}
-.primary:hover,.secondary:hover{opacity:.85}
+.link{color:#0066CC;padding:15px 8px;font-weight:600;font-size:16px}
+.link:hover,.primary:hover,.secondary:hover{opacity:.85}
 .proof{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .pill{display:inline-flex;align-items:center;gap:8px;background:#FFFFFFCC;border:1px solid #0000000F;border-radius:99px;padding:8px 14px;font-size:13px;color:#424245}
 .cue{position:absolute;left:50%;bottom:2.4vh;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#86868B;letter-spacing:.08em}
