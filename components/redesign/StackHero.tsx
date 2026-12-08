@@ -90,7 +90,8 @@ export default function StackHero() {
                   style={{
                     width: size,
                     height: size,
-                    filter: k > 0 ? `drop-shadow(0 14px 22px ${item.color}88)` : "drop-shadow(0 10px 16px #00000026)",
+                    // Soft grey by default; real colours return as the cursor gets close.
+                    filter: `grayscale(${Math.max(0, 1 - k * 1.8).toFixed(2)}) opacity(${(0.42 + 0.58 * Math.min(1, k * 1.6)).toFixed(2)})`,
                     transform: `translate(-50%,-50%) translate(${(dx / d) * push + parX}px, ${(dy / d) * push + parY}px) rotate(${item.rot * (1 - k)}deg) scale(${1 + k * 0.3})`,
                   }}
                 >
