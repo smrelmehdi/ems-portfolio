@@ -1,4 +1,7 @@
-Drop official logo files here (SVG preferred), named exactly as in components/redesign/stack.ts:
-meta.svg, tiktok.svg, google-ads.svg, instagram.svg, whatsapp.svg, snapchat.svg, ga4.svg,
+Drop the official logo files here (SVG preferred, square, transparent background):
+meta.svg, tiktok.svg, google-ads.svg, instagram.svg, whatsapp.svg, snapchat.svg, google-analytics.svg,
 nextjs.svg, react.svg, supabase.svg, expo.svg, claude.svg, vercel.svg, figma.svg
-Then set `logo: "/stack/<file>"` on the matching item. Until then the tile shows coloured initials.
+
+Then add `logo: "/stack/<file>"` to the matching tool in components/redesign/stack.ts.
+Each tool shows coloured initials until its logo is added.
+To reshuffle the layout, change SEED in stack.ts.

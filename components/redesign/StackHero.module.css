@@ -3,8 +3,8 @@
 .field{position:absolute;inset:0;pointer-events:none}
 .pos{position:absolute;animation:pop .7s cubic-bezier(.2,.8,.2,1) both}
 .float{animation:float 7s ease-in-out infinite}
-.tile{display:flex;align-items:center;justify-content:center;background:#fff;border:1.5px solid #fff;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .4s,border-color .4s,opacity .4s}
-.mono{width:58%;height:58%;border-radius:28%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800}
+.tile{display:flex;align-items:center;justify-content:center;transition:transform .5s cubic-bezier(.2,.8,.2,1),filter .4s}
+.mono{width:100%;height:100%;border-radius:24%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800}
 .brand{position:relative;z-index:2;padding:3vh 4vw;font-weight:800;font-size:19px}
 .main{position:relative;z-index:1;flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2.6vh;padding:0 6vw 8vh;pointer-events:none}
 .halo{position:absolute;width:min(820px,82vw);height:min(56vh,500px);border-radius:50%;background:radial-gradient(ellipse,#F5F5F7 42%,#F5F5F700 72%)}

@@ -35,7 +35,7 @@ export default function StackHero() {
           const push = k * 80 * item.depth;
           const parX = p.on ? (p.x / p.w - 0.5) * -28 * item.depth : 0;
           const parY = p.on ? (p.y / p.h - 0.5) * -28 * item.depth : 0;
-          const size = Math.round(68 * item.depth);
+          const size = item.size;
           return (
             <div key={item.name} className={s.pos} style={{ left: `${item.x}%`, top: `${item.y}%`, animationDelay: `${0.4 + i * 0.06}s` }}>
               <div className={s.float} style={{ animationDuration: `${6 + (i % 5)}s`, animationDelay: `${-i}s` }}>
@@ -45,18 +45,15 @@ export default function StackHero() {
                   style={{
                     width: size,
                     height: size,
-                    borderRadius: Math.round(20 * item.depth),
-                    opacity: k > 0 || item.depth >= 0.85 ? 1 : 0.7,
-                    borderColor: k > 0 ? item.color : "#fff",
-                    boxShadow: k > 0 ? `0 20px 44px -12px ${item.color}99` : "0 14px 30px -16px #00000040",
-                    transform: `translate(-50%,-50%) translate(${(dx / d) * push + parX}px, ${(dy / d) * push + parY}px) scale(${1 + k * 0.3})`,
+                    filter: k > 0 ? `drop-shadow(0 14px 22px ${item.color}88)` : "drop-shadow(0 10px 16px #00000026)",
+                    transform: `translate(-50%,-50%) translate(${(dx / d) * push + parX}px, ${(dy / d) * push + parY}px) rotate(${item.rot * (1 - k)}deg) scale(${1 + k * 0.3})`,
                   }}
                 >
                   {item.logo ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={item.logo} alt="" width={size * 0.55} height={size * 0.55} />
+                    <img src={item.logo} alt="" width={size} height={size} style={{ width: "100%", height: "100%", objectFit: "contain" }} />
                   ) : (
-                    <span className={s.mono} style={{ background: item.color, fontSize: Math.round(15 * item.depth) }}>
+                    <span className={s.mono} style={{ background: item.color, fontSize: Math.round(size * 0.3) }}>
                       {item.mono}
                     </span>
                   )}
