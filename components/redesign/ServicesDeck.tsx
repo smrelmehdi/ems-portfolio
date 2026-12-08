@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
-import { SELECTION_KEY, SERVICES, type Service } from "./services";
+import { SERVICES, pickServices, type Service } from "./services";
 import s from "./ServicesDeck.module.css";
 
 const THEMES: Record<Service["id"], { bg: string; fg: string; dark?: boolean; badge?: string }> = {
@@ -13,14 +13,6 @@ const THEMES: Record<Service["id"], { bg: string; fg: string; dark?: boolean; ba
 };
 
 const N = SERVICES.length;
-
-function remember(id: Service["id"]) {
-  try {
-    sessionStorage.setItem(SELECTION_KEY, JSON.stringify([id]));
-  } catch {
-    /* storage may be unavailable */
-  }
-}
 
 function Art({ id }: { id: Service["id"] }) {
   if (id === "website")
@@ -104,7 +96,7 @@ function Card({ svc, i, p }: { svc: Service; i: number; p: MotionValue<number> }
           {svc.includes.map((x) => <li key={x}>{x}</li>)}
         </ul>
         <div className={s.foot}>
-          <a href="#contact" className={s.cta} onClick={() => remember(svc.id)}>Start with this →</a>
+          <a href="#contact" className={s.cta} onClick={() => pickServices([svc.id])}>Start with this →</a>
           {svc.priceFrom !== null && (
             <span className={s.price}>From <b>{svc.priceFrom.toLocaleString("en-US")} AED</b></span>
           )}

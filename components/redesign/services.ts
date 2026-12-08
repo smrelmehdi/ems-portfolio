@@ -40,3 +40,16 @@ export const SERVICES: Service[] = [
 
 /** Selection is handed to the contact form through sessionStorage under this key. */
 export const SELECTION_KEY = "smehdi-services";
+
+/** Fired on window when a service is picked elsewhere on the page. */
+export const SELECTION_EVENT = "smehdi:services";
+
+/** Remember the chosen services and tell the contact form right away. */
+export function pickServices(ids: Service["id"][]) {
+  try {
+    sessionStorage.setItem(SELECTION_KEY, JSON.stringify(ids));
+  } catch {
+    /* storage may be unavailable */
+  }
+  window.dispatchEvent(new CustomEvent(SELECTION_EVENT, { detail: ids }));
+}

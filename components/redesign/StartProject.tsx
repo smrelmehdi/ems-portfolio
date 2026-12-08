@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { SELECTION_KEY, SERVICES, type Service } from "./services";
+import { SELECTION_EVENT, SELECTION_KEY, SERVICES, type Service } from "./services";
 import s from "./StartProject.module.css";
 
 const WHATSAPP = "971585157295";
@@ -34,9 +34,13 @@ export default function StartProject() {
       const sel = readSelection();
       if (sel.length) setPicked(sel);
     };
+    const onPick = (e: Event) => {
+      const ids = (e as CustomEvent<Service["id"][]>).detail;
+      if (Array.isArray(ids)) setPicked(ids);
+    };
     sync();
-    window.addEventListener("hashchange", sync);
-    return () => window.removeEventListener("hashchange", sync);
+    window.addEventListener(SELECTION_EVENT, onPick);
+    return () => window.removeEventListener(SELECTION_EVENT, onPick);
   }, []);
 
   const names = SERVICES.filter((x) => picked.includes(x.id)).map((x) => x.name);
