@@ -64,7 +64,7 @@ function scatter(tools: StackTool[]): PlacedTool[] {
     for (let tries = 0; tries < 400; tries++) {
       x = 5 + r() * 90;
       y = 8 + r() * 84;
-      if (inText(x, y) || inCorner(x, y) || (x > 40 && x < 60 && y > 84)) continue;
+      if (inText(x, y) || inCorner(x, y) || (x > 36 && x < 64 && y > 78)) continue;
       // keep some breathing room between tools (aspect-corrected)
       if (placed.some((p) => Math.hypot((p.x - x) * 1.6, p.y - y) < 17)) continue;
       break;
