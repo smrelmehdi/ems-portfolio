@@ -92,7 +92,7 @@ export default function StoryHeyYusuf() {
         <motion.div className={`${s.text} ${s.left}`} style={{ opacity: o2, x: x2, y: "-50%" }}>
           <p className={s.kicker}>AI CONVERSATIONS</p>
           <h2 className={s.title}>A partner who <span className={s.serif}>talks back.</span></h2>
-          <p className={s.sub}>Learners chat with Yusuf in real Arabic. He replies, corrects and keeps the conversation going.</p>
+          <p className={s.sub}>Learners chat with Yusuf in real Arabic. He replies, keeps the conversation going, and offers a hint when they get stuck.</p>
         </motion.div>
 
         {/* 4 · Native audio (right) */}
