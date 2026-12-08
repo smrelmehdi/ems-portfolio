@@ -2,6 +2,7 @@
 
 import { useCallback, useRef, useState } from "react";
 import { STACK } from "./stack";
+import { AVAILABILITY } from "./availability";
 import s from "./StackHero.module.css";
 
 type Pointer = { x: number; y: number; w: number; h: number; on: boolean };
@@ -70,7 +71,7 @@ export default function StackHero() {
 
       <div className={s.main}>
         <div className={s.halo} />
-        <p className={`${s.in} ${s.kicker}`}>The 2027 Collection</p>
+        <Capacity />
         <h1 className={`${s.in} ${s.title}`} style={{ animationDelay: ".1s" }}>
           Built to <span className={s.accent}>sell.</span>
         </h1>
@@ -92,5 +93,31 @@ export default function StackHero() {
         <span className={s.cueLine} />
       </div>
     </section>
+  );
+}
+
+function Capacity() {
+  const { month, totalSpots, bookedSpots } = AVAILABILITY;
+  const left = Math.max(0, totalSpots - bookedSpots);
+  const label =
+    left === 0 ? `${month} is fully booked · join the waitlist` : left === 1 ? `Last spot for ${month}` : `${left} of ${totalSpots} spots left for ${month}`;
+  return (
+    <div className={`${s.in} ${s.capacity}`} role="status" aria-label={label}>
+      <div className={s.slots} aria-hidden>
+        {Array.from({ length: totalSpots }, (_, i) => {
+          const taken = i < bookedSpots;
+          const isNext = i === bookedSpots;
+          return (
+            <span key={i} className={s.slot}>
+              <span
+                className={`${s.fill} ${taken ? s.taken : ""} ${isNext ? s.next : ""}`}
+                style={{ animationDelay: `${0.5 + i * 0.25}s` }}
+              />
+            </span>
+          );
+        })}
+      </div>
+      <span className={s.capText}>{label}</span>
+    </div>
   );
 }
