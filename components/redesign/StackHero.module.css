@@ -12,14 +12,12 @@
 .badge{display:flex;align-items:center;gap:10px;background:#fff;border-radius:99px;padding:8px 14px;font-size:14px;font-weight:600;box-shadow:0 8px 20px -12px #00000030}
 .dot{width:8px;height:8px;border-radius:50%;background:#16A34A;animation:ping 1.8s infinite}
 .capacity{display:flex;align-items:center;gap:12px;background:#fff;border-radius:99px;padding:9px 16px 9px 10px;box-shadow:0 8px 20px -12px #00000030}
-.slots{display:flex;gap:4px}
-.slot{position:relative;width:34px;height:12px;border-radius:99px;background:#E8E8ED;overflow:hidden}
-.fill{position:absolute;inset:0;border-radius:99px;transform:scaleX(0);transform-origin:left}
-.taken{background:linear-gradient(90deg,#BF4800,#F5A97F);animation:fillUp .6s cubic-bezier(.2,.8,.2,1) both}
-.next{background:#16A34A;transform:scaleX(1);animation:breathe 1.8s ease-in-out infinite}
+.track{position:relative;width:120px;height:8px;border-radius:99px;background:#E8E8ED;overflow:hidden}
+.bar{position:absolute;left:0;top:0;bottom:0;border-radius:99px;transform-origin:left;animation:fillUp 1.4s .5s cubic-bezier(.2,.8,.2,1) both;overflow:hidden}
+.bar::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#FFFFFF00,#FFFFFF99,#FFFFFF00);transform:translateX(-100%);animation:shine 2.4s 2s ease-in-out infinite}
 .capText{font-size:14px;font-weight:600;color:#1D1D1F;white-space:nowrap}
-@keyframes fillUp{to{transform:scaleX(1)}}
-@keyframes breathe{0%,100%{opacity:.25}50%{opacity:.9}}
+@keyframes fillUp{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes shine{to{transform:translateX(250%)}}
 .kicker{margin:0;font-size:17px;font-weight:600;color:#BF4800;letter-spacing:.01em}
 .title{margin:0;font-size:clamp(60px,min(10vw,15vh),170px);font-weight:800;letter-spacing:-0.055em;line-height:.9}
 .accent{font-family:var(--font-serif),serif;font-style:italic;font-weight:400;letter-spacing:-0.03em;color:#1D1D1F}

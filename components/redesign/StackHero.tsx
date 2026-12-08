@@ -97,26 +97,14 @@ export default function StackHero() {
 }
 
 function Capacity() {
-  const { month, totalSpots, bookedSpots } = AVAILABILITY;
-  const left = Math.max(0, totalSpots - bookedSpots);
-  const label =
-    left === 0 ? `${month} is fully booked · join the waitlist` : left === 1 ? `Last spot for ${month}` : `${left} of ${totalSpots} spots left for ${month}`;
+  const load = Math.min(100, Math.max(0, AVAILABILITY.load));
+  const busy = load >= 70;
+  const label = busy ? "Limited availability" : "Available for new projects";
   return (
     <div className={`${s.in} ${s.capacity}`} role="status" aria-label={label}>
-      <div className={s.slots} aria-hidden>
-        {Array.from({ length: totalSpots }, (_, i) => {
-          const taken = i < bookedSpots;
-          const isNext = i === bookedSpots;
-          return (
-            <span key={i} className={s.slot}>
-              <span
-                className={`${s.fill} ${taken ? s.taken : ""} ${isNext ? s.next : ""}`}
-                style={{ animationDelay: `${0.5 + i * 0.25}s` }}
-              />
-            </span>
-          );
-        })}
-      </div>
+      <span className={s.track} aria-hidden>
+        <span className={s.bar} style={{ width: `${load}%`, background: busy ? "#F59E0B" : "#16A34A" }} />
+      </span>
       <span className={s.capText}>{label}</span>
     </div>
   );

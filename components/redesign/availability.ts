@@ -1,6 +1,5 @@
-// Update these each month. The hero meter fills itself from them.
+// How busy you are, 0-100. The hero bar fills to this level.
+// Under 70 shows green "Available for new projects".
 export const AVAILABILITY = {
-  month: "January",
-  totalSpots: 4,
-  bookedSpots: 2,
+  load: 30,
 };
