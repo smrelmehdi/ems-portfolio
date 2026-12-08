@@ -14,8 +14,8 @@ export default function AboutIntro() {
             Mehdi<span className={s.dot}>.</span>
           </span>
         </p>
-        <p className={`${s.line} ${s.grey} ${s.reveal}`}>Most websites look nice. Few bring in customers.</p>
-        <p className={`${s.line} ${s.reveal}`}>I build the ones that do.</p>
+        <p className={`${s.line} ${s.grey} ${s.reveal}`}>I design it. I build it.</p>
+        <p className={`${s.line} ${s.reveal}`}>Then I make sure it sells.</p>
         <div className={`${s.facts} ${s.reveal}`}>
           <span className={s.fact}>Developer + marketer</span>
           <span className={s.fact}>Based in Dubai</span>
