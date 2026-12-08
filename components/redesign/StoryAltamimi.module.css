@@ -41,3 +41,6 @@
 .flow{stroke-dasharray:6 10;animation:flow 1.2s linear infinite}
 @keyframes flow{to{stroke-dashoffset:-32}}
 @media (max-width:760px){.node{min-width:0;padding:10px 12px}.nodeSub{display:none}}
+
+.snap{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start;pointer-events:none}
+.story .stage{z-index:1}

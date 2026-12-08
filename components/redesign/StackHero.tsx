@@ -43,6 +43,8 @@ export default function StackHero() {
 
   return (
     <section ref={wrap} className={s.film}>
+      <span aria-hidden className={s.snap} style={{ top: 0 }} />
+      <span aria-hidden className={s.snap} style={{ top: "calc(0.9 * 200svh)" }} />
     <div className={s.hero} onMouseMove={onMove} onMouseLeave={() => setP((v) => ({ ...v, on: false }))}>
       <div aria-hidden className={s.spot} style={{ left: p.x, top: p.y, opacity: p.on ? 1 : 0 }} />
 

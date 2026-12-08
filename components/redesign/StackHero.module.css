@@ -59,3 +59,5 @@
 .name{font-family:var(--font-serif),serif;font-style:italic;font-weight:400;letter-spacing:-0.02em}
 .facts{margin-top:clamp(24px,4vh,40px);display:flex;flex-wrap:wrap;gap:10px;justify-content:center;font-size:15px;font-weight:600;letter-spacing:0;line-height:1}
 .fact{padding:10px 16px;border-radius:99px;background:#fff;color:#424245}
+
+.snap{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start;pointer-events:none}

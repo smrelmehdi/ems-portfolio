@@ -22,7 +22,9 @@ export function WorkCue() {
 }
 
 const SCENES = 8;
-const seg = (i: number) => [i / SCENES, (i + 0.35) / SCENES, (i + 0.8) / SCENES, (i + 1.05) / SCENES] as const;
+const VH_PER_SCENE = 140;
+// Each scene: quick fade in, long hold, quick fade out, no overlap with its neighbours.
+const seg = (i: number) => [i / SCENES, (i + 0.18) / SCENES, (i + 0.82) / SCENES, (i + 1) / SCENES] as const;
 
 export default function StoryAltamimi() {
   const ref = useRef<HTMLElement>(null);
@@ -30,7 +32,7 @@ export default function StoryAltamimi() {
 
   const op = (i: number) => {
     const [a, b, c, d] = seg(i);
-    return [a - (i === 0 ? 0.02 : 0), i === 0 ? 0 : b, c, i === SCENES - 1 ? 1.02 : d] as [number, number, number, number];
+    return [a - (i === 0 ? 0.02 : 0), i === 0 ? 0 : b, i === SCENES - 1 ? 1 : c, i === SCENES - 1 ? 1.02 : d] as [number, number, number, number];
   };
   const o1 = useWindow(p, ...op(0));
   const o2 = useWindow(p, ...op(1));
@@ -64,7 +66,15 @@ export default function StoryAltamimi() {
   const resY = useTransform(p, [7 / SCENES, 7.4 / SCENES], [50, 0]);
 
   return (
-    <section id="work" ref={ref} className={s.story} style={{ height: `${SCENES * 110}vh` }} aria-label="Case study: Altamimi Real Estate">
+    <section id="work" ref={ref} className={s.story} style={{ height: `${SCENES * VH_PER_SCENE}svh` }} aria-label="Case study: Altamimi Real Estate">
+      {Array.from({ length: SCENES }, (_, i) => (
+        <span
+          key={i}
+          aria-hidden
+          className={s.snap}
+          style={{ top: `calc(${(i + 0.5) / SCENES} * (${SCENES * VH_PER_SCENE}svh - 100svh))` }}
+        />
+      ))}
       <div className={s.stage}>
         {/* 1 · Title */}
         <motion.div className={s.layer} style={{ opacity: o1, scale: titleScale }}>
