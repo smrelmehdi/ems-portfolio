@@ -64,7 +64,7 @@ export default function StackHero() {
         })}
       </div>
 
-      <div className={s.brand}>Mehdi.</div>
+      <div className={s.brand}>Mehdi<span className={s.brandDot}>.</span></div>
 
       <div className={s.main}>
         <div className={s.halo} />
