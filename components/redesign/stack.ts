@@ -14,26 +14,25 @@ export type PlacedTool = StackTool & { x: number; y: number; size: number; rot: 
 // Logo files go in /public/stack with these names. Add `logo: "/stack/<file>"` once a file is there.
 export const TOOLS: StackTool[] = [
   // Build
-  { name: "Next.js", mono: "N", color: "#111111" }, // nextjs.svg
-  { name: "React", mono: "R", color: "#0EA5C6" }, // react.svg
-  { name: "TypeScript", mono: "TS", color: "#3178C6" }, // typescript.svg
-  { name: "Flutter", mono: "Fl", color: "#02569B" }, // flutter.svg
-  { name: "Expo", mono: "Ex", color: "#3B3B45" }, // expo.svg
-  { name: "Supabase", mono: "Sb", color: "#16A34A" }, // supabase.svg
-  { name: "Vercel", mono: "V", color: "#111111" }, // vercel.svg
+  { name: "Next.js", mono: "N", color: "#111111", logo: "/stack/nextjs.svg" },
+  { name: "React", mono: "R", color: "#0EA5C6", logo: "/stack/react.svg" },
+  { name: "TypeScript", mono: "TS", color: "#3178C6", logo: "/stack/typescript.svg" },
+  { name: "Flutter", mono: "Fl", color: "#02569B", logo: "/stack/flutter.svg" },
+  { name: "Expo", mono: "Ex", color: "#3B3B45", logo: "/stack/expo.svg" },
+  { name: "Supabase", mono: "Sb", color: "#16A34A", logo: "/stack/supabase.svg" },
+  { name: "Vercel", mono: "V", color: "#111111", logo: "/stack/vercel.svg" },
   // AI
-  { name: "Claude", mono: "Cl", color: "#C15F3C" }, // claude.svg
-  { name: "ChatGPT", mono: "AI", color: "#10A37F" }, // chatgpt.svg
+  { name: "Claude", mono: "Cl", color: "#C15F3C", logo: "/stack/claude.svg" },
   // Marketing
-  { name: "Meta", mono: "M", color: "#0866FF" }, // meta.svg
-  { name: "Google Ads", mono: "G", color: "#EA4335" }, // google-ads.svg
-  { name: "WhatsApp", mono: "Wa", color: "#16A34A" }, // whatsapp.svg
-  { name: "Google Analytics", mono: "GA", color: "#E37400" }, // google-analytics.svg
+  { name: "Meta", mono: "M", color: "#0866FF", logo: "/stack/meta.svg" },
+  { name: "Google Ads", mono: "G", color: "#EA4335", logo: "/stack/google-ads.svg" },
+  { name: "WhatsApp", mono: "Wa", color: "#16A34A", logo: "/stack/whatsapp.svg" },
+  { name: "Google Analytics", mono: "GA", color: "#E37400", logo: "/stack/google-analytics.svg" },
   // Stores
-  { name: "App Store", mono: "A", color: "#0D84FF" }, // app-store.svg
-  { name: "Google Play", mono: "▶", color: "#01875F" }, // google-play.svg
+  { name: "App Store", mono: "A", color: "#0D84FF", logo: "/stack/app-store.svg" },
+  { name: "Google Play", mono: "▶", color: "#01875F", logo: "/stack/google-play.svg" },
   // Design
-  { name: "Figma", mono: "Fi", color: "#A259FF" }, // figma.svg
+  { name: "Figma", mono: "Fi", color: "#A259FF", logo: "/stack/figma.svg" },
 ];
 
 /** Change the seed to reshuffle the whole layout. */
