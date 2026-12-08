@@ -61,3 +61,6 @@
 .fact{padding:10px 16px;border-radius:99px;background:#fff;color:#424245}
 
 .snap{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start;pointer-events:none}
+
+.capSlot{height:50px;flex-shrink:0}
+.capFloat{position:absolute;top:0;left:0;right:0;z-index:4;display:flex;justify-content:center;pointer-events:none}

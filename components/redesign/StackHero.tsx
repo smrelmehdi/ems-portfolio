@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { STACK } from "./stack";
 import { AVAILABILITY } from "./availability";
@@ -41,11 +41,31 @@ export default function StackHero() {
   const st1 = { opacity: l1, y: y1 }, st2 = { opacity: l2, y: y2 }, st3 = { opacity: l3, y: y3 }, st4 = { opacity: l4, y: y4 };
   const interactive = useTransform(sp, (v) => (v < 0.05 ? "auto" : "none"));
 
+  // The availability line leaves the hero and docks under the "Mehdi." wordmark.
+  const brandRef = useRef<HTMLDivElement>(null);
+  const slotRef = useRef<HTMLDivElement>(null);
+  const heroRef = useRef<HTMLDivElement>(null);
+  const [dock, setDock] = useState({ from: 0, to: 0 });
+  useLayoutEffect(() => {
+    const measure = () => {
+      const hero = heroRef.current?.getBoundingClientRect();
+      const slot = slotRef.current?.getBoundingClientRect();
+      const brand = brandRef.current?.getBoundingClientRect();
+      if (!hero || !slot || !brand) return;
+      setDock({ from: slot.top - hero.top, to: brand.bottom - hero.top + 14 });
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, []);
+  const capY = useTransform(sp, [0.04, 0.22], [dock.from, dock.to]);
+  const capScale = useTransform(sp, [0.04, 0.22], [1, 0.88]);
+
   return (
     <section ref={wrap} className={s.film}>
       <span aria-hidden className={s.snap} style={{ top: 0 }} />
       <span aria-hidden className={s.snap} style={{ top: "calc(0.9 * 200svh)" }} />
-    <div className={s.hero} onMouseMove={onMove} onMouseLeave={() => setP((v) => ({ ...v, on: false }))}>
+    <div ref={heroRef} className={s.hero} onMouseMove={onMove} onMouseLeave={() => setP((v) => ({ ...v, on: false }))}>
       <div aria-hidden className={s.spot} style={{ left: p.x, top: p.y, opacity: p.on ? 1 : 0 }} />
 
       <motion.div aria-hidden className={s.field} style={{ ["--g" as string]: gather, ["--f" as string]: logoFade, pointerEvents: interactive } as never}>
@@ -90,11 +110,14 @@ export default function StackHero() {
         })}
       </motion.div>
 
-      <motion.div className={s.brand} style={{ opacity: 1 }}>Mehdi<span className={s.brandDot}>.</span></motion.div>
+      <motion.div ref={brandRef} className={s.brand} style={{ opacity: 1 }}>Mehdi<span className={s.brandDot}>.</span></motion.div>
+      <motion.div className={s.capFloat} style={{ y: capY, scale: capScale, opacity: dock.to ? 1 : 0 }}>
+        <Capacity />
+      </motion.div>
 
       <motion.div className={s.main} style={{ opacity: heroOut, y: heroY }}>
         <div className={s.halo} />
-        <Capacity />
+        <div ref={slotRef} className={s.capSlot} aria-hidden />
         <h1 className={`${s.in} ${s.title}`} style={{ animationDelay: ".1s" }}>
           Built to <span className={s.accent}>sell.</span>
         </h1>
