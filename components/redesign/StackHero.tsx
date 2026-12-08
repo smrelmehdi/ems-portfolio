@@ -79,8 +79,12 @@ export default function StackHero() {
           Websites, apps and growth systems by Mehdi. Designed in Dubai. Engineered to bring customers.
         </p>
         <div className={`${s.in} ${s.ctas}`} style={{ animationDelay: ".3s" }}>
-          <a href="#case-studies" className={s.primary}>Browse the collection</a>
-          <a href="#contact" className={s.link}>Book a free call ›</a>
+          <MagneticLink href="#contact" className={s.primary}>
+            Start a project <span className={s.arrow}>→</span>
+          </MagneticLink>
+          <a href="#case-studies" className={s.link}>
+            Browse the collection <span className={s.arrowDown}>↓</span>
+          </a>
         </div>
       </div>
 
@@ -110,5 +114,23 @@ function Capacity() {
         <span className={s.capNote}>{load}% booked</span>
       </div>
     </div>
+  );
+}
+
+function MagneticLink({ href, className, children }: { href: string; className: string; children: React.ReactNode }) {
+  const [t, setT] = useState({ x: 0, y: 0 });
+  return (
+    <a
+      href={href}
+      className={className}
+      style={{ transform: `translate(${t.x}px, ${t.y}px)` }}
+      onMouseMove={(e) => {
+        const r = e.currentTarget.getBoundingClientRect();
+        setT({ x: (e.clientX - r.left - r.width / 2) * 0.25, y: (e.clientY - r.top - r.height / 2) * 0.35 });
+      }}
+      onMouseLeave={() => setT({ x: 0, y: 0 })}
+    >
+      {children}
+    </a>
   );
 }
