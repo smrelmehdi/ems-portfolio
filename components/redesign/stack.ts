@@ -22,6 +22,7 @@ export const TOOLS: StackTool[] = [
   { name: "Flutter", mono: "Fl", color: "#02569B", logo: "/stack/flutter.svg" },
   { name: "Expo", mono: "Ex", color: "#3B3B45", logo: "/stack/expo.svg" },
   { name: "Supabase", key: true, mono: "Sb", color: "#16A34A", logo: "/stack/supabase.svg" },
+  { name: "GitHub", mono: "Gh", color: "#181717", logo: "/stack/github.svg" },
   { name: "Vercel", mono: "V", color: "#111111", logo: "/stack/vercel.svg" },
   // AI
   { name: "Claude", key: true, mono: "Cl", color: "#C15F3C", logo: "/stack/claude.svg" },
@@ -38,7 +39,7 @@ export const TOOLS: StackTool[] = [
 ];
 
 /** Change the seed to reshuffle the whole layout. */
-const SEED = 209;
+const SEED = 245;
 
 function rng(seed: number) {
   let a = seed;

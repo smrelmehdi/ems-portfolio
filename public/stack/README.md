@@ -1,6 +1,6 @@
 Drop the official logo files here (SVG preferred, square, transparent background):
 
-nextjs.svg, react.svg, typescript.svg, flutter.svg, expo.svg, supabase.svg, vercel.svg,
+nextjs.svg, react.svg, typescript.svg, flutter.svg, expo.svg, supabase.svg, github.svg, vercel.svg,
 claude.svg,
 meta.svg, google-ads.svg, whatsapp.svg, google-analytics.svg,
 app-store.svg, google-play.svg,
