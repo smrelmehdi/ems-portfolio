@@ -82,10 +82,6 @@ export default function StackHero() {
           <a href="#case-studies" className={s.primary}>Browse the collection</a>
           <a href="#contact" className={s.link}>Book a free call ›</a>
         </div>
-        <div className={`${s.in} ${s.proof}`} style={{ animationDelay: ".4s" }}>
-          <span className={s.pill}><b style={{ color: "#16A34A" }}>34 → 99</b> PageSpeed for Altamimi Real Estate</span>
-          <span className={s.pill}><b style={{ color: "#0F766E" }}>HeyYusuf</b> live on App Store and Google Play</span>
-        </div>
       </div>
 
       <div aria-hidden className={s.cue}>
