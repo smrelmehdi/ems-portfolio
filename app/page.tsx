@@ -1,4 +1,5 @@
 import StackHero from "@/components/redesign/StackHero";
+import AboutIntro from "@/components/redesign/AboutIntro";
 
 import CaseStudyFeature from "@/components/sections/CaseStudyFeature";
 import Services from "@/components/sections/Services";
@@ -15,6 +16,7 @@ export default async function Home() {
   return (
     <main>
       <StackHero />
+      <AboutIntro />
       <CaseStudyFeature />
       <Services />
       <Testimonials />
