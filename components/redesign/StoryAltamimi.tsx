@@ -21,82 +21,106 @@ export function WorkCue() {
   );
 }
 
+const SCENES = 8;
+const seg = (i: number) => [i / SCENES, (i + 0.35) / SCENES, (i + 0.8) / SCENES, (i + 1.05) / SCENES] as const;
+
 export default function StoryAltamimi() {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start start", "end end"] });
 
-  // Scene 1 · title
-  const t1 = useWindow(p, -0.01, 0.0, 0.08, 0.13);
-  const t1Scale = useTransform(p, [0, 0.13], [1, 1.35]);
+  const op = (i: number) => {
+    const [a, b, c, d] = seg(i);
+    return [a - (i === 0 ? 0.02 : 0), i === 0 ? 0 : b, c, i === SCENES - 1 ? 1.02 : d] as [number, number, number, number];
+  };
+  const o1 = useWindow(p, ...op(0));
+  const o2 = useWindow(p, ...op(1));
+  const o3 = useWindow(p, ...op(2));
+  const o4 = useWindow(p, ...op(3));
+  const o5 = useWindow(p, ...op(4));
+  const o6 = useWindow(p, ...op(5));
+  const o7 = useWindow(p, ...op(6));
+  const o8 = useWindow(p, ...op(7));
 
-  // Scene 2 · the problem (old score 34)
-  const t2 = useWindow(p, 0.12, 0.17, 0.26, 0.31);
-  const t2Y = useTransform(p, [0.12, 0.31], [60, -60]);
-
-  // Scene 3 · new website + score climbs to 99
-  const t3 = useWindow(p, 0.3, 0.36, 0.5, 0.55);
-  const devScale = useTransform(p, [0.3, 0.42], [0.62, 1]);
-  const devRot = useTransform(p, [0.3, 0.42], [18, 0]);
-  const scoreVal = useTransform(p, [0.34, 0.48], [34, 99]);
-  const [score, setScore] = useState(34);
-  useMotionValueEvent(scoreVal, "change", (v) => setScore(Math.round(v)));
-  const scoreColor = useTransform(scoreVal, [34, 70, 99], ["#F87171", "#FBBF24", "#34D399"]);
-
-  // Scene 4 · CRM, lead reply time 4h → 2 min
-  const t4 = useWindow(p, 0.54, 0.6, 0.7, 0.75);
-  const crmY = useTransform(p, [0.54, 0.62], ["30%", "0%"]);
-  const replyVal = useTransform(p, [0.57, 0.7], [240, 2]);
+  // 1 · title zooms
+  const titleScale = useTransform(p, [0, 1 / SCENES], [1, 1.3]);
+  // 2 · problem drifts up
+  const probY = useTransform(p, [1 / SCENES, 2 / SCENES], [60, -60]);
+  // 3 · website tilts into place
+  const webRot = useTransform(p, [2 / SCENES, 2.45 / SCENES], [20, 0]);
+  const webScale = useTransform(p, [2 / SCENES, 2.45 / SCENES], [0.7, 1]);
+  // 4 · ROI calculator slides in from the right
+  const roiX = useTransform(p, [3 / SCENES, 3.45 / SCENES], ["-20%", "-50%"]);
+  // 5 · CRM rises, reply time drops
+  const crmY = useTransform(p, [4 / SCENES, 4.45 / SCENES], ["-30%", "-55%"]);
+  const replyVal = useTransform(p, [4.2 / SCENES, 4.8 / SCENES], [240, 2]);
   const [reply, setReply] = useState(240);
   useMotionValueEvent(replyVal, "change", (v) => setReply(Math.round(v)));
-
-  // Scene 5 · ROI calculator + agent app
-  const t5 = useWindow(p, 0.74, 0.79, 0.86, 0.9);
-  const roiX = useTransform(p, [0.74, 0.82], ["-70%", "-62%"]);
-  const phoneY = useTransform(p, [0.74, 0.84], ["40%", "-50%"]);
-
-  // Scene 6 · results
-  const t6 = useWindow(p, 0.89, 0.94, 1.01, 1.02);
-  const t6Y = useTransform(p, [0.89, 0.96], [50, 0]);
+  // 6 · agent app rises
+  const phoneY = useTransform(p, [5 / SCENES, 5.5 / SCENES], ["10%", "-50%"]);
+  const phoneRot = useTransform(p, [5 / SCENES, 5.5 / SCENES], [-8, 0]);
+  // 7 · everything connects
+  const draw = useTransform(p, [6 / SCENES, 6.55 / SCENES], [0, 1]);
+  // 8 · results rise
+  const resY = useTransform(p, [7 / SCENES, 7.4 / SCENES], [50, 0]);
 
   return (
-    <section id="work" ref={ref} className={s.story} aria-label="Case study: Altamimi Real Estate">
+    <section id="work" ref={ref} className={s.story} style={{ height: `${SCENES * 110}vh` }} aria-label="Case study: Altamimi Real Estate">
       <div className={s.stage}>
-        {/* 1 */}
-        <motion.div className={s.layer} style={{ opacity: t1, scale: t1Scale }}>
+        {/* 1 · Title */}
+        <motion.div className={s.layer} style={{ opacity: o1, scale: titleScale }}>
           <p className={s.kicker}>Nº 01 · REAL ESTATE · DUBAI</p>
           <h2 className={s.big}>
             Altamimi.
             <br />
-            <span className={s.serif} style={{ color: "#F5A97F" }}>A brokerage, rebuilt.</span>
+            <span className={s.serif} style={{ color: "#F5A97F" }}>One system. Every lead.</span>
           </h2>
         </motion.div>
 
-        {/* 2 */}
-        <motion.div className={s.layer} style={{ opacity: t2, y: t2Y }}>
+        {/* 2 · Problem */}
+        <motion.div className={s.layer} style={{ opacity: o2, y: probY }}>
           <p className={s.kicker}>WHERE THEY STARTED</p>
-          <div className={s.score} style={{ color: "#F87171" }}>34</div>
-          <p className={s.sub}>Their old site scored 34 out of 100 for speed. Leads came in from five places and waited hours for a reply.</p>
+          <h2 className={s.big} style={{ fontSize: "clamp(44px,7vw,110px)" }}>
+            5 lead sources.
+            <br />
+            <span style={{ color: "#86868B" }}>0 connected.</span>
+          </h2>
+          <p className={s.sub}>Leads arrived from ads, WhatsApp, calls and email. They sat for hours, and some were never answered.</p>
         </motion.div>
 
-        {/* 3 */}
-        <motion.div className={s.layer} style={{ opacity: t3 }}>
-          <motion.div className={s.device} style={{ x: "-50%", y: "-55%", scale: devScale, rotateX: devRot, transformPerspective: 1400 }}>
-            <Image src="/case-studies/altamimi-listing.png" alt="The new Altamimi website" fill sizes="(max-width: 1100px) 78vw, 1100px" />
+        {/* 3 · Website: conversion */}
+        <motion.div className={s.layer} style={{ opacity: o3 }}>
+          <motion.div className={s.device} style={{ x: "-50%", y: "-60%", scale: webScale, rotateX: webRot, transformPerspective: 1400 }}>
+            <Image src="/case-studies/altamimi-listing.png" alt="The Altamimi website" fill sizes="(max-width: 1100px) 78vw, 1100px" />
           </motion.div>
-          <div className={s.badge}>
-            <div className={s.badgeLabel}>PAGESPEED</div>
-            <motion.div className={s.badgeValue} style={{ color: scoreColor }}>{score}</motion.div>
+          <div className={s.caption}>
+            <span className={s.url}>altamimirealestate.com</span>
+            <br />
+            A website built to turn visitors into enquiries.
+            <div className={s.points}>
+              <span className={s.point}>Enquiry on every listing</span>
+              <span className={s.point}>One tap to WhatsApp</span>
+              <span className={s.point}>Built for Google</span>
+            </div>
           </div>
-          <p className={s.caption}>
-            A new website, built for speed.
-            <span className={s.capSub}>Next.js listing platform with SEO built in.</span>
-          </p>
         </motion.div>
 
-        {/* 4 */}
-        <motion.div className={s.layer} style={{ opacity: t4 }}>
-          <motion.div className={s.device} style={{ x: "-50%", y: crmY, top: "8vh" }}>
-            <Image src="/case-studies/altamimi-crm.png" alt="The Altamimi CRM dashboard" fill sizes="(max-width: 1100px) 78vw, 1100px" />
+        {/* 4 · ROI calculator: the differentiator */}
+        <motion.div className={s.layer} style={{ opacity: o4 }}>
+          <motion.div className={s.device} style={{ x: roiX, y: "-60%" }}>
+            <Image src="/case-studies/altamimi-roi.png" alt="The investor ROI calculator" fill sizes="(max-width: 1100px) 78vw, 1100px" />
+          </motion.div>
+          <div className={s.caption}>
+            <span className={s.url}>roi.altamimirealestate.com</span>
+            <br />
+            An investor tool no other brokerage has.
+            <span className={s.capSub}>Investors calculate their return in Dubai, then leave their details to get the full report.</span>
+          </div>
+        </motion.div>
+
+        {/* 5 · CRM */}
+        <motion.div className={s.layer} style={{ opacity: o5 }}>
+          <motion.div className={s.device} style={{ x: "-50%", y: crmY }}>
+            <Image src="/case-studies/altamimi-crm.png" alt="The Altamimi CRM" fill sizes="(max-width: 1100px) 78vw, 1100px" />
           </motion.div>
           <div className={s.badge}>
             <div className={s.badgeLabel}>LEAD REPLY TIME</div>
@@ -104,34 +128,60 @@ export default function StoryAltamimi() {
               {reply >= 60 ? `${(reply / 60).toFixed(1)} h` : `${reply} min`}
             </div>
           </div>
-          <p className={s.caption}>
-            One CRM. Every lead routed instantly.
-            <span className={s.capSub}>Meta Ads, WhatsApp and email in a single inbox.</span>
-          </p>
+          <div className={s.caption}>
+            One CRM. Every lead in one inbox.
+            <span className={s.capSub}>Routed to the right agent automatically, with follow-ups that never get forgotten.</span>
+          </div>
         </motion.div>
 
-        {/* 5 */}
-        <motion.div className={s.layer} style={{ opacity: t5 }}>
-          <motion.div className={s.device} style={{ x: roiX, y: "-55%", width: "min(62vw, 880px)" }}>
-            <Image src="/case-studies/altamimi-roi.png" alt="The investor ROI calculator" fill sizes="(max-width: 880px) 62vw, 880px" />
+        {/* 6 · Agent app */}
+        <motion.div className={s.layer} style={{ opacity: o6 }}>
+          <motion.div className={s.phone} style={{ x: "-50%", y: phoneY, rotate: phoneRot, width: "min(22vw, 260px)" }}>
+            <Image src="/case-studies/altamimi-mobile.png" alt="The Altamimi agent app" fill sizes="260px" />
           </motion.div>
-          <motion.div className={s.phone} style={{ x: "90%", y: phoneY }}>
-            <Image src="/case-studies/altamimi-mobile.png" alt="The agent mobile app" fill sizes="230px" />
-          </motion.div>
-          <p className={s.caption}>
-            An ROI calculator for investors. An app for agents.
-            <span className={s.capSub}>Tools that bring leads in, and help close them.</span>
-          </p>
+          <div className={s.caption}>
+            An app for every agent.
+            <span className={s.capSub}>New lead? It&apos;s on their phone in seconds, ready to call or WhatsApp.</span>
+          </div>
         </motion.div>
 
-        {/* 6 */}
-        <motion.div className={s.layer} style={{ opacity: t6, y: t6Y }}>
+        {/* 7 · All connected */}
+        <motion.div className={s.layer} style={{ opacity: o7 }}>
+          <p className={s.kicker}>HOW IT WORKS TOGETHER</p>
+          <h2 className={s.big} style={{ fontSize: "clamp(34px,5vw,72px)" }}>
+            All connected to <span className={s.serif} style={{ color: "#F5A97F" }}>one database.</span>
+          </h2>
+          <div className={s.map}>
+            <svg viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden>
+              {[
+                "M150 110 C 330 110, 330 250, 500 250",
+                "M150 390 C 330 390, 330 250, 500 250",
+                "M500 250 C 670 250, 670 110, 850 110",
+                "M500 250 C 670 250, 670 390, 850 390",
+              ].map((d) => (
+                <g key={d}>
+                  <motion.path d={d} fill="none" stroke="#F5A97F55" strokeWidth={2} style={{ pathLength: draw }} />
+                  <motion.path d={d} fill="none" stroke="#F5A97F" strokeWidth={2.5} className={s.flow} style={{ opacity: draw }} />
+                </g>
+              ))}
+            </svg>
+            <div className={s.node} style={{ left: "15%", top: "22%" }}><span className={s.nodeTitle}>Website</span><span className={s.nodeSub}>Enquiries</span></div>
+            <div className={s.node} style={{ left: "15%", top: "78%" }}><span className={s.nodeTitle}>ROI calculator</span><span className={s.nodeSub}>Investor leads</span></div>
+            <div className={`${s.node} ${s.core}`} style={{ left: "50%", top: "50%" }}><span className={s.nodeTitle}>One database</span><span className={s.nodeSub}>Every lead, one record</span></div>
+            <div className={s.node} style={{ left: "85%", top: "22%" }}><span className={s.nodeTitle}>CRM</span><span className={s.nodeSub}>Routing + follow-ups</span></div>
+            <div className={s.node} style={{ left: "85%", top: "78%" }}><span className={s.nodeTitle}>Agent app</span><span className={s.nodeSub}>Instant alerts</span></div>
+          </div>
+          <p className={s.sub}>Lead generation and automation, end to end. Ads and WhatsApp feed in, nothing gets lost.</p>
+        </motion.div>
+
+        {/* 8 · Results */}
+        <motion.div className={s.layer} style={{ opacity: o8, y: resY }}>
           <p className={s.kicker}>THE RESULT</p>
           <h2 className={s.big} style={{ fontSize: "clamp(40px,6vw,90px)" }}>
-            Faster site. Faster replies. <span className={s.serif}>More deals.</span>
+            More leads. Faster replies. <span className={s.serif}>More deals.</span>
           </h2>
           <div className={s.stats}>
-            <div><div className={s.stat}>34 → 99</div><div className={s.statLabel}>PageSpeed score</div></div>
+            <div><div className={s.stat}>5 → 1</div><div className={s.statLabel}>Lead sources, one inbox</div></div>
             <div><div className={s.stat}>−89%</div><div className={s.statLabel}>Lead reply time</div></div>
             <div><div className={s.stat}>3×</div><div className={s.statLabel}>Output per agent</div></div>
           </div>

@@ -28,3 +28,16 @@
 .progress{position:absolute;left:6vw;right:6vw;bottom:2.4vh;height:2px;background:#ffffff1a;border-radius:2px;overflow:hidden}
 .progressBar{height:100%;background:#F5A97F;transform-origin:left}
 @media (max-width:760px){.phone{width:38vw}.badge{top:6vh;right:4vw}.badgeValue{font-size:28px}.stats{grid-template-columns:1fr;gap:18px}}
+.url{display:inline-block;margin-bottom:10px;padding:6px 12px;border-radius:99px;background:#ffffff14;border:1px solid #ffffff22;font-size:13px;font-weight:600;color:#F5F5F7;letter-spacing:0}
+.points{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.point{padding:8px 13px;border-radius:99px;background:#ffffff12;border:1px solid #ffffff1f;font-size:14px;font-weight:600;color:#E5E5EA;letter-spacing:0}
+.map{position:relative;width:min(1000px,88vw);aspect-ratio:2/1;margin-top:20px}
+.map svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.node{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 18px;border-radius:18px;background:#141416;border:1px solid #ffffff22;min-width:120px}
+.nodeTitle{font-size:clamp(14px,1.5vw,18px);font-weight:700;color:#F5F5F7;letter-spacing:-0.01em}
+.nodeSub{font-size:12px;color:#A1A1A6;font-weight:500}
+.core{background:linear-gradient(135deg,#F5A97F,#BF4800);border:none;padding:20px 24px;box-shadow:0 0 80px -10px #F5A97F99}
+.core .nodeTitle,.core .nodeSub{color:#1D1D1F}
+.flow{stroke-dasharray:6 10;animation:flow 1.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-32}}
+@media (max-width:760px){.node{min-width:0;padding:10px 12px}.nodeSub{display:none}}
