@@ -1,9 +1,17 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { STACK } from "./stack";
+import { STACK, STACK_PHONE } from "./stack";
+
+const PHONE_QUERY = "(max-width: 640px)";
+const subscribePhone = (cb: () => void) => {
+  const m = window.matchMedia(PHONE_QUERY);
+  m.addEventListener("change", cb);
+  return () => m.removeEventListener("change", cb);
+};
+const usePhone = () => useSyncExternalStore(subscribePhone, () => window.matchMedia(PHONE_QUERY).matches, () => false);
 import Availability from "./Availability";
 import s from "./StackHero.module.css";
 
@@ -48,6 +56,8 @@ export default function StackHero() {
   const slotRef = useRef<HTMLDivElement>(null);
   const heroRef = useRef<HTMLDivElement>(null);
   const [dock, setDock] = useState({ from: 0, to: 0 });
+  const phone = usePhone();
+  const tools = phone ? STACK_PHONE : STACK;
   useLayoutEffect(() => {
     const measure = () => {
       const hero = heroRef.current?.getBoundingClientRect();
@@ -71,7 +81,7 @@ export default function StackHero() {
       <div aria-hidden className={s.spot} style={{ left: p.x, top: p.y, opacity: p.on ? 1 : 0 }} />
 
       <motion.div aria-hidden className={s.field} style={{ ["--g" as string]: gather, ["--f" as string]: logoFade, pointerEvents: interactive } as never}>
-        {STACK.map((item, i) => {
+        {tools.map((item, i) => {
           const px = (item.x / 100) * p.w;
           const py = (item.y / 100) * p.h;
           const dx = px - p.x;

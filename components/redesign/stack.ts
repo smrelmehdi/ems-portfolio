@@ -81,3 +81,36 @@ function scatter(tools: StackTool[]): PlacedTool[] {
 }
 
 export const STACK = scatter(TOOLS);
+
+/**
+ * Phone layout: fewer, smaller logos, kept in a band above the availability
+ * line and a band below the buttons, so they never touch the text.
+ */
+function scatterPhone(tools: StackTool[]): PlacedTool[] {
+  const r = rng(SEED + 7);
+  const placed: PlacedTool[] = [];
+  const ok = (x: number, y: number) => {
+    const top = y > 10 && y < 25 && !(x > 30 && x < 70 && y < 13);
+    const bottom = y > 71 && y < 93 && !(x > 34 && x < 66 && y > 82);
+    return top || bottom;
+  };
+  for (const tool of tools) {
+    let x = 50, y = 50, found = false;
+    for (let tries = 0; tries < 600; tries++) {
+      x = 9 + r() * 82;
+      y = 10 + r() * 83;
+      if (!ok(x, y)) continue;
+      // a phone is tall, so one % of width is about half a % of height
+      if (placed.some((p) => Math.hypot((p.x - x) * 0.46, p.y - y) < 9.5)) continue;
+      found = true;
+      break;
+    }
+    if (!found) continue;
+    const min = tool.key ? 38 : 30;
+    const size = Math.round((min + r() * (46 - min)) * (tool.optical ?? 1));
+    placed.push({ ...tool, x, y, size, rot: Math.round(-5 + r() * 10), depth: 0.5 + size / 46 });
+  }
+  return placed;
+}
+
+export const STACK_PHONE = scatterPhone(TOOLS);
