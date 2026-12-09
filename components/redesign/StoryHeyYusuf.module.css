@@ -22,3 +22,8 @@
 .progress{position:absolute;left:6vw;right:6vw;bottom:2.4vh;height:2px;background:#0B1F1C14;border-radius:2px;overflow:hidden}
 .progressBar{height:100%;background:#0F766E;transform-origin:left}
 @media (max-width:900px){.text{top:auto;bottom:4vh;left:6vw;right:6vw;width:auto;text-align:center;align-items:center}.phone{top:40%;height:56svh}}
+/* Phones: phone at the top, story text underneath, clear of the ask pill */
+@media (max-width:640px){
+  .phone{top:25%;height:40svh;border-radius:4.5svh;padding:.9svh}
+  .text{bottom:12vh;gap:10px}
+}
