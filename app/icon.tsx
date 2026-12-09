@@ -1,35 +1,20 @@
 import { ImageResponse } from "next/og";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 
-export const size = { width: 32, height: 32 };
+export const size = { width: 64, height: 64 };
 export const contentType = "image/png";
 
-export default function Icon() {
+export default async function Icon() {
+  const serif = await readFile(join(process.cwd(), "assets/InstrumentSerif-Italic.ttf"));
   return new ImageResponse(
     (
-      <div
-        style={{
-          width: 32,
-          height: 32,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          background: "linear-gradient(135deg, #ec4899 0%, #8b5cf6 50%, #6366f1 100%)",
-          borderRadius: 6,
-        }}
-      >
-        <span
-          style={{
-            color: "white",
-            fontWeight: 900,
-            fontSize: 12,
-            fontFamily: "sans-serif",
-            letterSpacing: "-0.5px",
-          }}
-        >
-          EMS
+      <div style={{ width: 64, height: 64, display: "flex", alignItems: "center", justifyContent: "center", background: "#1D1D1F", borderRadius: 15 }}>
+        <span style={{ display: "flex", color: "#F5F5F7", fontFamily: "Serif", fontSize: 58, lineHeight: 1, marginTop: -4, marginLeft: -2 }}>
+          M<span style={{ color: "#BF4800" }}>.</span>
         </span>
       </div>
     ),
-    { ...size }
+    { ...size, fonts: [{ name: "Serif", data: serif, style: "italic", weight: 400 }] }
   );
 }
