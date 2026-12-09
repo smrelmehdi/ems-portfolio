@@ -44,3 +44,9 @@
 
 .snap{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start;pointer-events:none}
 .story .stage{z-index:1}
+/* Phones: bigger screens, captions lifted clear of the ask pill */
+@media (max-width:640px){
+  .device{width:94vw;top:44%;border-radius:10px}
+  .phone{width:50vw!important;top:44%;border-width:5px;border-radius:28px}
+  .caption{bottom:13vh;font-size:20px;padding:0 5vw}
+}
