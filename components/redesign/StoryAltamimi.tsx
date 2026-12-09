@@ -143,7 +143,8 @@ export default function StoryAltamimi() {
         {/* 5 · CRM */}
         <motion.div className={s.layer} style={{ opacity: o5 }}>
           <motion.div className={s.device} style={{ x: "-50%", y: crmY }}>
-            <Image src="/case-studies/altamimi-crm.png" alt="The Altamimi CRM" fill sizes="(max-width: 1100px) 78vw, 1100px" />
+            <Image src="/case-studies/altamimi-crm.jpg" alt="The Altamimi CRM dashboard, shown with sample data" fill sizes="(max-width: 1100px) 78vw, 1100px" style={{ objectPosition: "50% 0%" }} />
+            <span className={s.sample}>Sample data</span>
           </motion.div>
           <div className={s.badge}>
             <div className={s.badgeLabel}>LEAD REPLY TIME</div>
