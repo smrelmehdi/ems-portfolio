@@ -5,6 +5,7 @@ import ServicesDeck from "@/components/redesign/ServicesDeck";
 import StartProject from "@/components/redesign/StartProject";
 
 import SiteFooter from "@/components/redesign/SiteFooter";
+import AskTerminal from "@/components/redesign/AskTerminal";
 
 
 export default function Home() {
@@ -17,6 +18,7 @@ export default function Home() {
       <ServicesDeck />
       <StartProject />
       <SiteFooter />
+      <AskTerminal />
     </main>
   );
 }

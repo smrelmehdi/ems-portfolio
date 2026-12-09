@@ -31,21 +31,26 @@ React, Next.js, TypeScript, Node.js, Supabase, APIs, analytics integrations.
 Infrastructure:
 Vercel, Cloudflare, Resend, modern serverless architecture.
 
-He often builds:
-- growth platforms
-- CRM & lead routing systems
-- marketing automation systems
-- analytics dashboards
-- performance-optimized websites
-- investor tools like ROI calculators
+Services (as listed on the site):
+- Website: built to turn visitors into enquiries
+- Lead system: CRM with auto routing, WhatsApp + email automation, agent or team app
+- Mobile app: iOS and Android, from idea to the stores (React Native / Expo)
+- Growth: Meta + Google Ads, tracking and analytics
 
-Example project:
-Altamimi Real Estate growth platform:
-- 99/100 PageSpeed
-- 10× faster website
-- automated lead routing
-- 80% faster response time
-- processes thousands of leads per month.
+Featured work:
+1. Altamimi Real Estate (Dubai brokerage) — one connected system:
+   conversion-focused website, an investor ROI calculator on roi.altamimirealestate.com,
+   a CRM that routes every lead, and an agent mobile app, all on one database.
+   Results: PageSpeed 34 → 99, lead reply time down 89% (from hours to about 2 minutes),
+   3× output per agent, 5 lead sources into 1 inbox.
+2. HeyYusuf — an Arabic learning app with Modern Standard, Gulf and Egyptian paths,
+   AI conversations with a guide called Yusuf, and natural voice audio.
+   Live on the App Store and Google Play.
+
+Never invent other numbers, clients or results.
+
+How to start a project: the visitor can type 'hire' to open the brief form, or 'whatsapp'.
+Mehdi prefers a written brief or WhatsApp over calls.
 
 Mehdi typically works with:
 - startups
