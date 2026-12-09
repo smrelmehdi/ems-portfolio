@@ -5,9 +5,9 @@ import Availability from "./Availability";
 import s from "./SiteFooter.module.css";
 
 const NAV = [
-  { label: "Work", href: "#work" },
-  { label: "Services", href: "#services" },
-  { label: "Contact", href: "#contact" },
+  { label: "Work", href: "/#work" },
+  { label: "Services", href: "/#services" },
+  { label: "Contact", href: "/#contact" },
   { label: "Blog", href: "/blog" },
 ];
 

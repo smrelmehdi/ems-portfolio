@@ -120,7 +120,9 @@ export default function AskTerminal() {
       pickServices([]);
       setTimeout(() => {
         close();
-        document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+        const el = document.getElementById("contact");
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+        else window.location.href = "/#contact";
       }, 500);
       return;
     }
