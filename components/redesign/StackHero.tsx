@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { STACK } from "./stack";
-import { AVAILABILITY } from "./availability";
+import Availability from "./Availability";
 import s from "./StackHero.module.css";
 
 type Pointer = { x: number; y: number; w: number; h: number; on: boolean };
@@ -113,7 +113,7 @@ export default function StackHero() {
 
       <motion.div ref={brandRef} className={s.brand} style={{ opacity: 1 }}>Mehdi<span className={s.brandDot}>.</span></motion.div>
       <motion.div className={s.capFloat} style={{ y: capY, scale: capScale, opacity: dock.to ? 1 : 0 }}>
-        <Capacity />
+        <Availability className={s.in} />
       </motion.div>
 
       <motion.div className={s.main} style={{ opacity: heroOut, y: heroY }}>
@@ -163,26 +163,6 @@ export default function StackHero() {
   );
 }
 
-function Capacity() {
-  const load = Math.min(100, Math.max(0, AVAILABILITY.load));
-  const busy = load >= 70;
-  const color = busy ? "#F59E0B" : "#16A34A";
-  const label = busy ? "Limited availability" : "Available for new projects";
-  return (
-    <div className={`${s.in} ${s.capacity}`} role="status" aria-label={`${label}, schedule ${load}% booked`}>
-      <div className={s.capRow}>
-        <span className={s.dot} style={{ background: color }} />
-        <span className={s.capText}>{label}</span>
-      </div>
-      <div className={s.capMeter} aria-hidden>
-        <span className={s.track}>
-          <span className={s.bar} style={{ width: `${load}%`, background: color }} />
-        </span>
-        <span className={s.capNote}>{load}% booked</span>
-      </div>
-    </div>
-  );
-}
 
 function MagneticLink({ href, className, children }: { href: string; className: string; children: React.ReactNode }) {
   const [t, setT] = useState({ x: 0, y: 0 });

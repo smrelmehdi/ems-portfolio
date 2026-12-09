@@ -4,7 +4,7 @@ import StoryHeyYusuf from "@/components/redesign/StoryHeyYusuf";
 import ServicesDeck from "@/components/redesign/ServicesDeck";
 import StartProject from "@/components/redesign/StartProject";
 
-import Footer from "@/components/sections/Footer";
+import SiteFooter from "@/components/redesign/SiteFooter";
 
 
 export default function Home() {
@@ -16,7 +16,7 @@ export default function Home() {
       <StoryHeyYusuf />
       <ServicesDeck />
       <StartProject />
-      <Footer />
+      <SiteFooter />
     </main>
   );
 }

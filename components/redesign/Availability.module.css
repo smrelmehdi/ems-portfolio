@@ -1,0 +1,15 @@
+.capacity{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+.capRow{display:flex;align-items:center;justify-content:center;gap:8px}
+.dot{width:8px;height:8px;border-radius:50%;animation:ping 1.8s infinite}
+.capText{font-size:15px;font-weight:600;white-space:nowrap}
+.capMeter{display:flex;align-items:center;gap:10px}
+.track{position:relative;flex:1;height:3px;border-radius:99px;overflow:hidden}
+.bar{position:absolute;left:0;top:0;bottom:0;border-radius:99px;transform-origin:left;animation:fillUp 1.4s .5s cubic-bezier(.2,.8,.2,1) both;overflow:hidden}
+.bar::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#FFFFFF00,#FFFFFF99,#FFFFFF00);transform:translateX(-100%);animation:shine 2.4s 2s ease-in-out infinite}
+.capNote{font-size:11px;font-weight:600;letter-spacing:.04em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.light .capText{color:#1D1D1F}.light .track{background:#1D1D1F14}.light .capNote{color:#86868B}
+.dark .capText{color:#F5F5F7}.dark .track{background:#ffffff1f}.dark .capNote{color:#A1A1A6}
+@keyframes ping{0%{box-shadow:0 0 0 0 #16A34A88}100%{box-shadow:0 0 0 10px #16A34A00}}
+@keyframes fillUp{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes shine{to{transform:translateX(250%)}}
+@media (prefers-reduced-motion:reduce){.dot,.bar,.bar::after{animation:none}}
