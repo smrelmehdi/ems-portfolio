@@ -19,7 +19,7 @@ const SOCIAL = [
 
 export default function SiteFooter() {
   return (
-    <footer data-nav-dark className={s.footer}>
+    <footer className={s.footer}>
       <motion.div
         className={s.sign}
         initial={{ opacity: 0, y: 60 }}

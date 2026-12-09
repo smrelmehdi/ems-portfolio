@@ -79,7 +79,7 @@ export default function StoryAltamimi() {
   const resY = useTransform(p, [7 / SCENES, 7.4 / SCENES], [50, 0]);
 
   return (
-    <section id="work" data-nav-dark ref={ref} className={s.story} style={{ height: `${SCENES * VH_PER_SCENE}svh` }} aria-label="Case study: Altamimi Real Estate">
+    <section id="work" ref={ref} className={s.story} style={{ height: `${SCENES * VH_PER_SCENE}svh` }} aria-label="Case study: Altamimi Real Estate">
       {Array.from({ length: SCENES }, (_, i) => (
         <span
           key={i}

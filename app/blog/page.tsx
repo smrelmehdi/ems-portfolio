@@ -1,7 +1,6 @@
 import BlogIndex from "@/components/redesign/BlogIndex";
 import SiteFooter from "@/components/redesign/SiteFooter";
 import AskTerminal from "@/components/redesign/AskTerminal";
-import SiteNav from "@/components/redesign/SiteNav";
 import { getAllPosts } from "@/lib/blog";
 import type { Metadata } from "next";
 
@@ -25,7 +24,6 @@ export default function BlogPage() {
       <BlogIndex posts={posts} />
       <SiteFooter />
       <AskTerminal />
-      <SiteNav />
     </>
   );
 }

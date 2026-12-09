@@ -6,7 +6,6 @@ import StartProject from "@/components/redesign/StartProject";
 
 import SiteFooter from "@/components/redesign/SiteFooter";
 import AskTerminal from "@/components/redesign/AskTerminal";
-import SiteNav from "@/components/redesign/SiteNav";
 
 
 export default function Home() {
@@ -19,7 +18,6 @@ export default function Home() {
       <StartProject />
       <SiteFooter />
       <AskTerminal />
-      <SiteNav />
     </main>
   );
 }
