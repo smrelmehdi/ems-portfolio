@@ -1,0 +1,11 @@
+.rail{position:fixed;left:clamp(14px,2vw,28px);top:50%;transform:translateY(-50%);z-index:55;display:flex;flex-direction:column;gap:6px;mix-blend-mode:difference;color:#fff;font-family:var(--font-sans-tight),system-ui,sans-serif}
+.item{display:flex;align-items:center;gap:12px;padding:7px 6px;color:inherit;font-size:13px;font-weight:600;letter-spacing:.01em}
+.dot{position:relative;width:8px;height:8px;border-radius:50%;border:1.5px solid currentColor;flex-shrink:0;transition:transform .35s cubic-bezier(.2,.8,.2,1),background .3s}
+.active .dot{background:currentColor;transform:scale(1.35)}
+.label{opacity:0;transform:translateX(-6px);transition:opacity .3s,transform .3s;white-space:nowrap}
+.active .label,.rail:hover .label,.item:focus-visible .label{opacity:1;transform:none}
+.rail:hover .item:not(.active) .label{opacity:.6}
+.num{font-variant-numeric:tabular-nums;opacity:.6;margin-right:6px}
+.line{position:absolute;left:10.5px;top:14px;bottom:14px;width:1.5px;background:currentColor;opacity:.25;z-index:-1}
+.fill{position:absolute;left:10.5px;top:14px;width:1.5px;background:currentColor;transform-origin:top;z-index:-1}
+@media (max-width:760px){.rail{display:none}}

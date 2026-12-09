@@ -39,6 +39,8 @@ export default function StackHero() {
   const y3 = useTransform(l3, [0, 1], [30, 0]);
   const y4 = useTransform(l4, [0, 1], [30, 0]);
   const st1 = { opacity: l1, y: y1 }, st2 = { opacity: l2, y: y2 }, st3 = { opacity: l3, y: y3 }, st4 = { opacity: l4, y: y4 };
+  const workCue = useTransform(sp, [0.8, 0.9], [0, 1]);
+  const workCueY = useTransform(workCue, [0, 1], [24, 0]);
   const interactive = useTransform(sp, (v) => (v < 0.05 ? "auto" : "none"));
 
   // The availability line leaves the hero and docks under the "Mehdi." wordmark.
@@ -62,7 +64,7 @@ export default function StackHero() {
   const capScale = useTransform(sp, [0.04, 0.22], [1, 0.88]);
 
   return (
-    <section ref={wrap} className={s.film}>
+    <section id="top" ref={wrap} className={s.film} aria-label="Introduction">
       <span aria-hidden className={s.snap} style={{ top: 0 }} />
       <span aria-hidden className={s.snap} style={{ top: "calc(0.9 * 200svh)" }} />
     <div ref={heroRef} className={s.hero} onMouseMove={onMove} onMouseLeave={() => setP((v) => ({ ...v, on: false }))}>
@@ -158,6 +160,14 @@ export default function StackHero() {
           <span className={s.fact}>Websites, apps, ads and AI</span>
         </motion.div>
       </div>
+      <motion.a
+        href="#work"
+        className={s.workCue}
+        style={{ opacity: workCue, y: workCueY, pointerEvents: useTransform(workCue, (v) => (v > 0.5 ? "auto" : "none")) }}
+      >
+        See the work
+        <span className={s.workArrow} aria-hidden>↓</span>
+      </motion.a>
     </div>
     </section>
   );

@@ -48,7 +48,7 @@ export default function StoryHeyYusuf() {
   ];
 
   return (
-    <section ref={ref} className={s.story} style={{ height: `${SCENES * VH_PER_SCENE}svh` }} aria-label="Case study: HeyYusuf">
+    <section id="heyyusuf" ref={ref} className={s.story} style={{ height: `${SCENES * VH_PER_SCENE}svh` }} aria-label="Case study: HeyYusuf">
       {Array.from({ length: SCENES }, (_, i) => (
         <span key={i} aria-hidden className={s.snap} style={{ top: `calc(${(i + 0.5) / SCENES} * (${SCENES * VH_PER_SCENE}svh - 100svh))` }} />
       ))}
