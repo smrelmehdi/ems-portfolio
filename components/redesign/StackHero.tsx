@@ -144,7 +144,7 @@ export default function StackHero() {
         aria-label="Scroll to explore"
         onClick={() => window.scrollBy({ top: window.innerHeight * 1.1, behavior: "smooth" })}
       >
-        <ScrollLine label="Scroll" />
+        <ScrollButton label="Scroll" />
       </motion.button>
 
       <div id="about" className={s.intro}>
@@ -170,7 +170,7 @@ export default function StackHero() {
         className={s.workCue}
         style={{ opacity: workCue, y: workCueY, pointerEvents: useTransform(workCue, (v) => (v > 0.5 ? "auto" : "none")) }}
       >
-        <ScrollLine label="See the work" />
+        <ScrollButton label="See the work" />
         <span className={s.srOnly}>See the work</span>
       </motion.a>
     </div>
@@ -197,15 +197,24 @@ function MagneticLink({ href, className, children }: { href: string; className: 
   );
 }
 
-/** Minimal cue: a label above a thin line that keeps drawing downward. */
-function ScrollLine({ label }: { label: string }) {
+/** Magnetic round arrow button with a soft pulse ring and a small label. */
+function ScrollButton({ label }: { label: string }) {
+  const [t, setT] = useState({ x: 0, y: 0 });
   return (
-    <span className={s.line} aria-hidden>
-      <span className={s.lineLabel}>{label}</span>
-      <span className={s.lineTrack}>
-        <span className={s.lineDraw} />
-        <span className={s.lineDot} />
+    <span
+      className={s.sb}
+      aria-hidden
+      onMouseMove={(e) => {
+        const r = e.currentTarget.getBoundingClientRect();
+        setT({ x: (e.clientX - r.left - r.width / 2) * 0.35, y: (e.clientY - r.top - r.height / 2) * 0.35 });
+      }}
+      onMouseLeave={() => setT({ x: 0, y: 0 })}
+    >
+      <span className={s.sbCircle} style={{ transform: `translate(${t.x}px, ${t.y}px)` }}>
+        <span className={s.sbPulse} />
+        <span className={s.sbArrow}>↓</span>
       </span>
+      <span className={s.sbLabel}>{label}</span>
     </span>
   );
 }
