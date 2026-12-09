@@ -85,7 +85,7 @@ export default function StartProject() {
   }
 
   return (
-    <section id="contact" className={s.section}>
+    <section id="contact" data-nav-dark className={s.section}>
       <div className={s.wrap}>
         <motion.div
           className={s.head}

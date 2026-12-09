@@ -4,6 +4,7 @@ import Image from "next/image";
 import ReadingProgress from "@/components/redesign/ReadingProgress";
 import SiteFooter from "@/components/redesign/SiteFooter";
 import AskTerminal from "@/components/redesign/AskTerminal";
+import SiteNav from "@/components/redesign/SiteNav";
 import s from "@/components/redesign/BlogPost.module.css";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
@@ -154,6 +155,7 @@ export default async function BlogPostPage({ params }: Props) {
       </main>
       <SiteFooter />
       <AskTerminal />
+      <SiteNav />
     </>
   );
 }
