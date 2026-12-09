@@ -10,3 +10,5 @@
 .bottom{max-width:1200px;margin:clamp(40px,7vh,70px) auto 0;padding-top:22px;border-top:1px solid #ffffff14;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13px;color:#86868B}
 .top{color:#D1D1D6;font-weight:600;padding:6px 0}
 .top:hover{color:#fff}
+/* Phones: no divider when the links wrap, room for the ask pill at the bottom */
+@media (max-width:640px){.sep{display:none}.footer{padding-bottom:96px}}
