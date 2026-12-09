@@ -108,9 +108,9 @@ export default async function BlogPostPage({ params }: Props) {
                 Mehdi
               </span>
               <span className={s.sep}>·</span>
-              <time dateTime={post.date}>{fmt(post.date)}</time>
-              <span className={s.sep}>·</span>
-              <span>{post.readingTime} min read</span>
+              <span>
+                <time dateTime={post.date}>{fmt(post.date)}</time> · {post.readingTime} min read
+              </span>
             </div>
             {post.result && (
               <div className={s.result}>
