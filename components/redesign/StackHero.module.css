@@ -40,7 +40,7 @@
 
 .proof{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .pill{display:inline-flex;align-items:center;gap:8px;background:#FFFFFFCC;border:1px solid #0000000F;border-radius:99px;padding:8px 14px;font-size:13px;color:#424245}
-.cue{position:absolute;left:50%;bottom:2.4vh;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#86868B;letter-spacing:.08em}
+.cue{position:absolute;left:50%;bottom:3vh;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:10px}
 .cueLine{width:2px;height:22px;border-radius:2px;background:#86868B;animation:cue 1.8s ease-in-out infinite}
 @keyframes in{from{opacity:0;transform:translateY(30px);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
 @keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
@@ -65,6 +65,14 @@
 .capSlot{height:50px;flex-shrink:0}
 .capFloat{position:absolute;top:0;left:0;right:0;z-index:4;display:flex;justify-content:center;pointer-events:none}
 
-.workCue{position:absolute;left:50%;bottom:4vh;margin-left:-70px;width:140px;z-index:5;display:flex;flex-direction:column;align-items:center;gap:12px;color:#1D1D1F;font-weight:600;font-size:17px;padding:8px}
+.workCue{position:absolute;left:50%;bottom:3vh;margin-left:-80px;width:160px;z-index:5;display:flex;flex-direction:column;align-items:center;gap:10px;padding:8px}
 .workArrow{width:44px;height:44px;border-radius:50%;border:1.5px solid #1D1D1F22;display:flex;align-items:center;justify-content:center;font-size:18px;animation:bob 1.8s ease-in-out infinite;background:#fff}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+
+.mouse{position:relative;width:24px;height:38px;border-radius:14px;border:2px solid #1D1D1F;box-sizing:border-box;opacity:.75}
+.wheel{position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#BF4800;animation:wheel 1.8s cubic-bezier(.6,0,.4,1) infinite}
+.cueText{font-size:13px;font-weight:600;letter-spacing:.04em;color:#1D1D1F;opacity:.7;position:relative;overflow:hidden}
+.cueText::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#F5F5F700,#F5F5F7cc,#F5F5F700);transform:translateX(-100%);animation:sweep 2.6s ease-in-out infinite}
+.workCue:hover .mouse,.workCue:hover .cueText{opacity:1}
+@keyframes wheel{0%{transform:translateY(0);opacity:0}20%{opacity:1}70%{transform:translateY(12px);opacity:0}100%{opacity:0}}
+@keyframes sweep{to{transform:translateX(100%)}}

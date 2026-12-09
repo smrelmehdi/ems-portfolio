@@ -138,8 +138,8 @@ export default function StackHero() {
       </motion.div>
 
       <motion.div aria-hidden className={s.cue} style={{ opacity: heroOut }}>
-        <span>SCROLL</span>
-        <span className={s.cueLine} />
+        <span className={s.mouse}><span className={s.wheel} /></span>
+        <span className={s.cueText}>Scroll to explore</span>
       </motion.div>
 
       <div id="about" className={s.intro}>
@@ -165,8 +165,8 @@ export default function StackHero() {
         className={s.workCue}
         style={{ opacity: workCue, y: workCueY, pointerEvents: useTransform(workCue, (v) => (v > 0.5 ? "auto" : "none")) }}
       >
-        See the work
-        <span className={s.workArrow} aria-hidden>↓</span>
+        <span className={s.mouse} aria-hidden><span className={s.wheel} /></span>
+        <span className={s.cueText}>See the work</span>
       </motion.a>
     </div>
     </section>
