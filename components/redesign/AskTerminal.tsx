@@ -25,6 +25,8 @@ const HELP = [
 
 export default function AskTerminal() {
   const [open, setOpen] = useState(false);
+  const [mini, setMini] = useState(false);
+  const [max, setMax] = useState(false);
   const [visible, setVisible] = useState(false);
   const [lines, setLines] = useState<Line[]>(HELLO);
   const [msgs, setMsgs] = useState<Msg[]>([]);
@@ -50,15 +52,25 @@ export default function AskTerminal() {
       if ((e.key === "/" && !typing) || (e.ctrlKey && e.key === "`")) {
         e.preventDefault();
         setOpen((v) => !v);
-      } else if (e.key === "Escape") setOpen(false);
+      } else if (e.key === "Escape") {
+        setOpen(false);
+        setMini(false);
+        setMax(false);
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
   useEffect(() => {
-    if (open) requestAnimationFrame(() => inputRef.current?.focus());
-  }, [open]);
+    if (open && !mini) requestAnimationFrame(() => inputRef.current?.focus());
+  }, [open, mini]);
+
+  const close = () => {
+    setOpen(false);
+    setMini(false);
+    setMax(false);
+  };
 
   useEffect(() => {
     bodyRef.current?.scrollTo({ top: bodyRef.current.scrollHeight });
@@ -97,7 +109,7 @@ export default function AskTerminal() {
     const lower = cmd.toLowerCase();
 
     if (lower === "clear") return setLines(HELLO.slice(0, 1));
-    if (lower === "exit") return setOpen(false);
+    if (lower === "exit") return close();
     if (lower === "help") return add([{ kind: "out", text: HELP }]);
     if (lower === "whatsapp") {
       window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hi Mehdi, I'd like to start a project.")}`, "_blank", "noopener");
@@ -107,7 +119,7 @@ export default function AskTerminal() {
       add([{ kind: "ok", text: "✓ Taking you to the brief…" }]);
       pickServices([]);
       setTimeout(() => {
-        setOpen(false);
+        close();
         document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
       }, 500);
       return;
@@ -173,7 +185,8 @@ export default function AskTerminal() {
         {open && (
           <motion.div
             key="panel"
-            className={s.panel}
+            className={`${s.panel} ${mini ? s.mini : ""} ${max && !mini ? s.max : ""}`}
+            layout
             role="dialog"
             aria-label="Ask Mehdi terminal"
             initial={{ opacity: 0, y: 30, scale: 0.96 }}
@@ -182,12 +195,18 @@ export default function AskTerminal() {
             transition={{ type: "spring", stiffness: 320, damping: 28 }}
             style={{ transformOrigin: "100% 100%" }}
           >
-            <div className={s.bar}>
-              <i /><i /><i />
-              <span className={s.barTitle}>mehdi@dubai: ~</span>
-              <button type="button" className={s.close} onClick={() => setOpen(false)} aria-label="Close">esc ✕</button>
+            <div className={s.bar} onDoubleClick={() => setMini((v) => !v)}>
+              <div className={s.lights}>
+                <button type="button" className={`${s.light} ${s.red}`} onClick={close} aria-label="Close terminal"><span>×</span></button>
+                <button type="button" className={`${s.light} ${s.yellow}`} onClick={() => setMini((v) => !v)} aria-label={mini ? "Restore terminal" : "Minimise terminal"}><span>−</span></button>
+                <button type="button" className={`${s.light} ${s.green}`} onClick={() => { setMini(false); setMax((v) => !v); }} aria-label={max ? "Restore size" : "Expand terminal"}><span>+</span></button>
+              </div>
+              <button type="button" className={s.barTitle} onClick={() => mini && setMini(false)}>mehdi@dubai: ~{mini ? "  (click to open)" : ""}</button>
+              <button type="button" className={s.close} onClick={close} aria-label="Close">esc ✕</button>
             </div>
 
+            {!mini && (
+            <>
             <div ref={bodyRef} className={s.body} aria-live="polite">
               {lines.map((l, i) => (
                 <div key={i} className={s[l.kind]}>
@@ -225,6 +244,8 @@ export default function AskTerminal() {
                 spellCheck={false}
               />
             </form>
+            </>
+            )}
           </motion.div>
         )}
       </AnimatePresence>

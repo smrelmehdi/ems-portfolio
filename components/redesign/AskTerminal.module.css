@@ -6,9 +6,17 @@
 .kbd{font-size:11px;padding:2px 6px;border-radius:6px;background:#ffffff14;color:#A1A1A6}
 .panel{position:fixed;right:20px;bottom:20px;z-index:61;width:min(560px,calc(100vw - 24px));height:min(560px,calc(100svh - 40px));display:flex;flex-direction:column;border-radius:22px;background:#0E0E10;color:#E5E5EA;box-shadow:0 40px 100px -30px #000,0 0 0 1px #ffffff14;overflow:hidden;font-family:var(--font-geist-mono),ui-monospace,monospace}
 .bar{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid #ffffff12;font-size:12px;color:#86868B}
-.bar i{width:11px;height:11px;border-radius:50%;background:#3A3A3F}
-.bar i:first-child{background:#FF5F57}.bar i:nth-child(2){background:#FEBC2E}.bar i:nth-child(3){background:#28C840}
-.barTitle{flex:1;text-align:center}
+.lights{display:flex;gap:8px}
+.light{width:13px;height:13px;border-radius:50%;border:0;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;position:relative}
+.light::before{content:"";position:absolute;inset:-8px}
+.light span{font-size:11px;line-height:1;font-weight:700;color:#00000099;opacity:0;transition:opacity .15s}
+.lights:hover .light span,.light:focus-visible span{opacity:1}
+.light:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.red{background:#FF5F57}.yellow{background:#FEBC2E}.green{background:#28C840}
+.mini{height:auto}
+.max{width:min(920px,calc(100vw - 40px));height:min(80svh,760px)}
+.barTitle{flex:1;text-align:center;border:0;background:transparent;color:inherit;font:inherit;cursor:default;padding:4px}
+.mini .barTitle{cursor:pointer}
 .close{border:0;background:transparent;color:#86868B;font:inherit;font-size:13px;cursor:pointer;padding:6px 8px;border-radius:8px}
 .close:hover{color:#fff;background:#ffffff12}
 .body{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.6}
