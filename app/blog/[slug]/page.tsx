@@ -1,5 +1,10 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
+import ReadingProgress from "@/components/redesign/ReadingProgress";
+import SiteFooter from "@/components/redesign/SiteFooter";
+import AskTerminal from "@/components/redesign/AskTerminal";
+import s from "@/components/redesign/BlogPost.module.css";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
 import { getAllPosts, getPostBySlug } from "@/lib/blog";
@@ -41,73 +46,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const mdxComponents = {
-  h1: (props: React.HTMLAttributes<HTMLHeadingElement>) => (
-    <h1 className="text-3xl md:text-4xl font-bold mt-10 mb-4 text-(--foreground)" {...props} />
-  ),
-  h2: (props: React.HTMLAttributes<HTMLHeadingElement>) => (
-    <h2 className="text-2xl font-bold mt-10 mb-3 text-(--foreground)" {...props} />
-  ),
-  h3: (props: React.HTMLAttributes<HTMLHeadingElement>) => (
-    <h3 className="text-xl font-semibold mt-8 mb-2 text-(--foreground)" {...props} />
-  ),
-  p: (props: React.HTMLAttributes<HTMLParagraphElement>) => (
-    <p className="my-4 text-(--muted) leading-relaxed text-base md:text-[17px]" {...props} />
-  ),
-  ul: (props: React.HTMLAttributes<HTMLUListElement>) => (
-    <ul className="my-4 pl-6 list-disc space-y-2 text-(--muted)" {...props} />
-  ),
-  ol: (props: React.HTMLAttributes<HTMLOListElement>) => (
-    <ol className="my-4 pl-6 list-decimal space-y-2 text-(--muted)" {...props} />
-  ),
-  li: (props: React.HTMLAttributes<HTMLLIElement>) => (
-    <li className="leading-relaxed" {...props} />
-  ),
-  strong: (props: React.HTMLAttributes<HTMLElement>) => (
-    <strong className="font-semibold text-(--foreground)" {...props} />
-  ),
-  a: (props: React.AnchorHTMLAttributes<HTMLAnchorElement>) => (
-    <a
-      className="text-(--primary) underline underline-offset-2 hover:opacity-80 transition-opacity"
-      {...props}
-    />
-  ),
-  blockquote: (props: React.HTMLAttributes<HTMLQuoteElement>) => (
-    <blockquote
-      className="border-l-4 border-(--primary) pl-4 my-6 italic text-(--muted)"
-      {...props}
-    />
-  ),
-  code: (props: React.HTMLAttributes<HTMLElement>) => (
-    <code
-      className="bg-(--primary)/8 text-(--primary) px-1.5 py-0.5 rounded text-sm font-mono"
-      {...props}
-    />
-  ),
-  pre: (props: React.HTMLAttributes<HTMLPreElement>) => (
-    <pre
-      className="bg-[#0f0f14] text-gray-200 rounded-2xl p-5 my-6 overflow-x-auto text-sm font-mono leading-relaxed"
-      {...props}
-    />
-  ),
   table: (props: React.HTMLAttributes<HTMLTableElement>) => (
-    <div className="overflow-x-auto my-6">
-      <table className="w-full border-collapse text-sm" {...props} />
+    <div className={s.tableWrap}>
+      <table {...props} />
     </div>
   ),
-  th: (props: React.HTMLAttributes<HTMLTableCellElement>) => (
-    <th
-      className="border border-(--border) px-4 py-2 bg-(--primary)/6 text-(--foreground) font-semibold text-left"
-      {...props}
-    />
-  ),
-  td: (props: React.HTMLAttributes<HTMLTableCellElement>) => (
-    <td
-      className="border border-(--border) px-4 py-2 text-(--muted)"
-      {...props}
-    />
-  ),
-  hr: () => <hr className="my-10 border-(--border)" />,
 };
+
+const fmt = (d: string) => new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
@@ -132,86 +78,82 @@ export default async function BlogPostPage({ params }: Props) {
     keywords: post.tags.join(", "),
   };
 
+  const all = getAllPosts();
+  const idx = all.findIndex((p) => p.slug === slug);
+  const next = all.length > 1 ? all[(idx + 1) % all.length] : null;
+
   return (
-    <main className="min-h-screen bg-white">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+    <>
+      <main className={s.page}>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <ReadingProgress className={s.progress} />
 
-      <article>
-      {/* Back link + header */}
-      <header className="section pt-24 md:pt-32">
-        <div className="max-w-3xl mx-auto">
-        <Link
-          href="/blog"
-          className="inline-flex items-center gap-2 font-mono text-sm text-(--muted) hover:text-(--foreground) transition-colors mb-8 group"
-        >
-          <span className="group-hover:-translate-x-0.5 transition-transform">←</span>
-          <span className="text-green-600">cd</span> /blog
-        </Link>
-
-        {/* Tags */}
-        <div className="flex flex-wrap gap-2 mb-4">
-          {post.tags.map((tag) => (
-            <span
-              key={tag}
-              className="font-mono text-xs font-medium px-2 py-0.5 rounded-md bg-(--primary)/8 text-(--primary)"
-            >
-              #{tag}
-            </span>
-          ))}
-        </div>
-
-        {/* Title */}
-        <h1 className="text-3xl md:text-5xl font-bold tracking-tight leading-tight text-(--foreground) mb-4">
-          {post.title}
-        </h1>
-
-        {/* Meta */}
-        <div className="flex items-center gap-3 font-mono text-xs text-(--muted) pb-8 border-b border-(--border)">
-          <time dateTime={post.date}>
-            {new Date(post.date).toLocaleDateString("en-US", {
-              year: "numeric",
-              month: "short",
-              day: "numeric",
-            })}
-          </time>
-          <span className="opacity-40">//</span>
-          <span>{post.readingTime} min read</span>
-          <span className="opacity-40">//</span>
-          <span>Mehdi</span>
-        </div>
-        </div>
-      </header>
-
-      {/* Content */}
-      <section className="section pb-24">
-        <div className="max-w-3xl mx-auto">
-          <MDXRemote source={post.content} components={mdxComponents} options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }} />
-        </div>
-      </section>
-      </article>
-
-      {/* CTA */}
-      <aside className="section pb-24">
-        <div className="max-w-3xl mx-auto rounded-3xl bg-linear-to-br from-(--primary) to-purple-600 p-8 md:p-10 text-white">
-          <p className="text-xs uppercase tracking-widest opacity-80 mb-3">Work with me</p>
-          <h2 className="text-2xl md:text-3xl font-bold mb-3 leading-snug">
-            Want to build something like this?
-          </h2>
-          <p className="opacity-80 mb-6 text-sm md:text-base leading-relaxed">
-            I&apos;m available for web development, CRM systems, and lead generation projects.
-            Usually respond within a few hours.
-          </p>
-          <Link
-            href="/#contact"
-            className="inline-flex rounded-xl bg-white text-(--primary) px-6 py-3 text-sm font-semibold hover:bg-yellow-300 transition-colors"
-          >
-            Get in touch →
+        <div className={s.top}>
+          <Link href="/blog" className={s.back}>← All articles</Link>
+          <Link href="/" className={s.brand} aria-label="Mehdi, home">
+            Mehdi<span className={s.dot}>.</span>
           </Link>
         </div>
-      </aside>
-    </main>
+
+        <article>
+          <header className={s.head}>
+            {post.tags[0] && <p className={s.kicker}>{post.tags.slice(0, 3).join(" · ")}</p>}
+            <h1 className={s.title}>{post.title}</h1>
+            {post.description && <p className={s.desc}>{post.description}</p>}
+            <div className={s.meta}>
+              <span className={s.author}>
+                <span className={s.avatar}>
+                  <Image src="/mehdi.jpg" alt="" fill sizes="34px" style={{ objectFit: "cover", objectPosition: "50% 22%" }} />
+                </span>
+                Mehdi
+              </span>
+              <span className={s.sep}>·</span>
+              <time dateTime={post.date}>{fmt(post.date)}</time>
+              <span className={s.sep}>·</span>
+              <span>{post.readingTime} min read</span>
+            </div>
+            {post.result && (
+              <div className={s.result}>
+                <span className={s.resultLabel}>RESULT</span>
+                <p className={s.resultText}>{post.result}</p>
+              </div>
+            )}
+          </header>
+
+          <div className={s.body}>
+            <MDXRemote source={post.content} components={mdxComponents} options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }} />
+          </div>
+        </article>
+
+        <aside className={s.end}>
+          <div className={s.card}>
+            <div className={s.cardTop}>
+              <span className={s.cardPhoto}>
+                <Image src="/mehdi.jpg" alt="Mehdi" fill sizes="56px" style={{ objectFit: "cover", objectPosition: "50% 22%" }} />
+              </span>
+              <div>
+                <p className={s.cardName}>Mehdi<span className={s.dot}>.</span></p>
+                <p className={s.cardRole}>Developer + marketer · Dubai</p>
+              </div>
+            </div>
+            <p className={s.cardText}>I design it, I build it, then I make sure it sells. Want something like this for your business?</p>
+            <Link href="/#contact" className={s.cta}>
+              Start a project <span className={s.arrow}>→</span>
+            </Link>
+          </div>
+          {next && (
+            <Link href={`/blog/${next.slug}`} className={s.next}>
+              <span className={s.nextLabel}>NEXT ARTICLE</span>
+              <h2 className={s.nextTitle}>{next.title}</h2>
+              <span className={s.nextGo}>
+                Read next <span className={s.arrow}>→</span>
+              </span>
+            </Link>
+          )}
+        </aside>
+      </main>
+      <SiteFooter />
+      <AskTerminal />
+    </>
   );
 }
