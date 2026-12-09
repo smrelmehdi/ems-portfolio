@@ -14,8 +14,6 @@
 .srOnly{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .cueBtn{border:0;background:transparent;padding:0;cursor:pointer}
 
-}
-
 
 .line{display:flex;flex-direction:column;align-items:center;gap:12px;padding:6px 10px}
 .lineLabel{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#86868B;transition:color .3s}
