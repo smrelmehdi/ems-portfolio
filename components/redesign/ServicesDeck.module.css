@@ -77,3 +77,8 @@
 .flowLine{position:absolute;left:30%;right:28%;height:1px;background:linear-gradient(90deg,#ffffff00,#F5A97F66,#ffffff00)}
 .chartTag{position:absolute;right:12%;top:16%;background:#fff;border-radius:12px;padding:8px 12px;font-size:13px;font-weight:800;color:#7C3AED;box-shadow:0 14px 30px -14px #00000040;animation:toast 3.6s ease-in-out infinite}
 @media (max-width:760px){.card{grid-template-columns:1fr}.deck{height:min(70svh,620px)}}
+/* Phones: shorter cards right under the title, ending above the ask pill */
+@media (max-width:640px){
+  .deck{height:min(470px,calc(100svh - 330px));margin:28px 0 0}
+  .card{border-radius:28px}
+}

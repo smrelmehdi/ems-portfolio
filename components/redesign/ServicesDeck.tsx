@@ -72,7 +72,7 @@ function Art({ id }: { id: Service["id"] }) {
 function Card({ svc, i, p }: { svc: Service; i: number; p: MotionValue<number> }) {
   const t = THEMES[svc.id];
   // Card i slides up over [ (i-1)/N , i/N ], then sinks back as later cards cover it.
-  const y = useTransform(p, i === 0 ? [0, 1] : [(i - 1) / N, (i - 0.25) / N], i === 0 ? ["0%", "0%"] : ["110%", "0%"]);
+  const y = useTransform(p, i === 0 ? [0, 1] : [(i - 1) / N, (i - 0.25) / N], i === 0 ? ["0svh", "0svh"] : ["100svh", "0svh"]);
   const last = i === N - 1;
   const covered = useTransform(p, last ? [0, 1] : [i / N, (N - 0.25) / N], last ? [0, 0] : [0, N - 1 - i]);
   const scale = useTransform(covered, (c) => 1 - c * 0.05);
