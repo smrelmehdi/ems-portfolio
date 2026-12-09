@@ -131,8 +131,8 @@ export default function StackHero() {
           <MagneticLink href="#contact" className={s.primary}>
             Start a project <span className={s.arrow}>→</span>
           </MagneticLink>
-          <a href="#case-studies" className={s.link}>
-            Browse the collection <span className={s.arrowDown}>↓</span>
+          <a href="#work" className={s.link}>
+            See the work <span className={s.arrowDown}>↓</span>
           </a>
         </div>
       </motion.div>
