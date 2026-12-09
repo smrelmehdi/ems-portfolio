@@ -144,7 +144,7 @@ export default function StackHero() {
         aria-label="Scroll to explore"
         onClick={() => window.scrollBy({ top: window.innerHeight * 1.1, behavior: "smooth" })}
       >
-        <ScrollBadge label="SCROLL TO EXPLORE" />
+        <ScrollLine label="Scroll" />
       </motion.button>
 
       <div id="about" className={s.intro}>
@@ -170,7 +170,7 @@ export default function StackHero() {
         className={s.workCue}
         style={{ opacity: workCue, y: workCueY, pointerEvents: useTransform(workCue, (v) => (v > 0.5 ? "auto" : "none")) }}
       >
-        <ScrollBadge label="SEE THE WORK" />
+        <ScrollLine label="See the work" />
         <span className={s.srOnly}>See the work</span>
       </motion.a>
     </div>
@@ -197,23 +197,14 @@ function MagneticLink({ href, className, children }: { href: string; className: 
   );
 }
 
-/** Rotating circular text with an arrow in the middle. */
-function ScrollBadge({ label }: { label: string }) {
-  const text = `${label} · ${label} · `;
+/** Minimal cue: a label above a thin line that keeps drawing downward. */
+function ScrollLine({ label }: { label: string }) {
   return (
-    <span className={s.badge} aria-hidden>
-      <svg className={s.badgeRing} viewBox="0 0 100 100">
-        <defs>
-          <path id={`ring-${label.length}`} d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" />
-        </defs>
-        <text className={s.badgeText}>
-          <textPath href={`#ring-${label.length}`} textLength="238" lengthAdjust="spacing">
-            {text}
-          </textPath>
-        </text>
-      </svg>
-      <span className={s.badgeCore}>
-        <span className={s.badgeArrow}>↓</span>
+    <span className={s.line} aria-hidden>
+      <span className={s.lineLabel}>{label}</span>
+      <span className={s.lineTrack}>
+        <span className={s.lineDraw} />
+        <span className={s.lineDot} />
       </span>
     </span>
   );
