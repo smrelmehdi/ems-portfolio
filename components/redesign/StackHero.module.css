@@ -11,7 +11,7 @@
 .main{position:relative;z-index:1;flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2.6vh;padding:0 6vw 8vh;pointer-events:none}
 .halo{position:absolute;width:min(820px,82vw);height:min(56vh,500px);border-radius:50%;background:radial-gradient(ellipse,#F5F5F7 42%,#F5F5F700 72%)}
 .in{position:relative;animation:in 1s cubic-bezier(.2,.8,.2,1) both}
-.badge{display:flex;align-items:center;gap:10px;background:#fff;border-radius:99px;padding:8px 14px;font-size:14px;font-weight:600;box-shadow:0 8px 20px -12px #00000030}
+.badge{position:relative;width:76px;height:76px;display:block;opacity:.75;transition:opacity .3s}
 .dot{width:8px;height:8px;border-radius:50%;background:#16A34A;animation:ping 1.8s infinite}
 .capacity{display:flex;flex-direction:column;align-items:stretch;gap:8px}
 .capRow{display:flex;align-items:center;justify-content:center;gap:8px}
@@ -65,7 +65,7 @@
 .capSlot{height:50px;flex-shrink:0}
 .capFloat{position:absolute;top:0;left:0;right:0;z-index:4;display:flex;justify-content:center;pointer-events:none}
 
-.workCue{position:absolute;left:50%;bottom:2.5vh;margin-left:-56px;width:112px;z-index:5;display:flex;justify-content:center}
+.workCue{position:absolute;left:50%;bottom:2.5vh;margin-left:-38px;width:76px;z-index:5;display:flex;justify-content:center}
 .workArrow{width:44px;height:44px;border-radius:50%;border:1.5px solid #1D1D1F22;display:flex;align-items:center;justify-content:center;font-size:18px;animation:bob 1.8s ease-in-out infinite;background:#fff}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
 
@@ -78,12 +78,13 @@
 @keyframes sweep{to{transform:translateX(100%)}}
 
 .badge{position:relative;width:112px;height:112px;display:block}
-.badgeRing{position:absolute;inset:0;width:100%;height:100%;animation:spin 14s linear infinite}
-.badgeText{font-family:var(--font-sans-tight),system-ui,sans-serif;font-size:8.6px;font-weight:700;letter-spacing:.18em;fill:#1D1D1F}
-.badgeCore{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#1D1D1F;color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 10px 24px -10px #00000088;transition:transform .3s cubic-bezier(.2,.8,.2,1),background .3s}
+.badgeRing{position:absolute;inset:0;width:100%;height:100%;animation:spin 22s linear infinite}
+.badgeText{font-family:var(--font-sans-tight),system-ui,sans-serif;font-size:8px;font-weight:600;letter-spacing:.2em;fill:#86868B}
+.badgeCore{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;color:#1D1D1F;display:flex;align-items:center;justify-content:center;font-size:14px;transition:color .3s}
 .badgeArrow{display:inline-block;animation:nudge 1.6s ease-in-out infinite}
-.workCue:hover .badgeCore,.cueBtn:hover .badgeCore{transform:scale(1.12);background:#BF4800}
-.workCue:hover .badgeRing,.cueBtn:hover .badgeRing{animation-duration:5s}
+.workCue:hover .badge,.cueBtn:hover .badge{opacity:1}
+.workCue:hover .badgeCore,.cueBtn:hover .badgeCore{color:#BF4800}
+
 .srOnly{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .cueBtn{border:0;background:transparent;padding:0;cursor:pointer}
 @keyframes spin{to{transform:rotate(360deg)}}
