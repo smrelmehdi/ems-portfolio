@@ -51,3 +51,4 @@
   .caption{bottom:13vh;font-size:20px;padding:0 5vw}
 }
 .sample{position:absolute;right:12px;bottom:12px;z-index:2;font-size:11px;font-weight:600;letter-spacing:.02em;color:#6E6E73;background:#ffffffd9;border:1px solid #0000000f;border-radius:99px;padding:5px 10px;backdrop-filter:blur(6px)}
+.sampleSm{right:50%;transform:translateX(50%);bottom:10px;font-size:9.5px;padding:4px 8px;white-space:nowrap}

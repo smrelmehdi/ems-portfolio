@@ -161,7 +161,8 @@ export default function StoryAltamimi() {
         {/* 6 · Agent app */}
         <motion.div className={s.layer} style={{ opacity: o6 }}>
           <motion.div className={s.phone} style={{ x: "-50%", y: phoneY, rotate: phoneRot, width: "min(22vw, 260px)" }}>
-            <Image src="/case-studies/altamimi-mobile.png" alt="The Altamimi agent app" fill sizes="260px" />
+            <Image src="/case-studies/altamimi-agent-app.jpg" alt="The Altamimi agent app, shown with sample data" fill sizes="260px" />
+            <span className={`${s.sample} ${s.sampleSm}`}>Sample data</span>
           </motion.div>
           <div className={s.caption}>
             An app for every agent.
