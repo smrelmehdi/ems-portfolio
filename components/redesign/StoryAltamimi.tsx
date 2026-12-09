@@ -113,7 +113,7 @@ export default function StoryAltamimi() {
         {/* 3 · Website: conversion */}
         <motion.div className={s.layer} style={{ opacity: o3 }}>
           <motion.div className={s.device} style={{ x: "-50%", y: "-60%", scale: webScale, rotateX: webRot, transformPerspective: 1400 }}>
-            <Image src="/case-studies/altamimi-listing.png" alt="The Altamimi website" fill sizes="(max-width: 1100px) 78vw, 1100px" />
+            <Image src="/case-studies/altamimi-website.jpg" alt="The Altamimi website" fill sizes="(max-width: 1100px) 78vw, 1100px" style={{ objectPosition: "50% 0%" }} />
           </motion.div>
           <div className={s.caption}>
             <span className={s.url}>altamimirealestate.com</span>
@@ -130,7 +130,7 @@ export default function StoryAltamimi() {
         {/* 4 · ROI calculator: the differentiator */}
         <motion.div className={s.layer} style={{ opacity: o4 }}>
           <motion.div className={s.device} style={{ x: roiX, y: "-60%" }}>
-            <Image src="/case-studies/altamimi-roi.png" alt="The investor ROI calculator" fill sizes="(max-width: 1100px) 78vw, 1100px" />
+            <Image src="/case-studies/altamimi-roi.jpg" alt="The investor ROI calculator" fill sizes="(max-width: 1100px) 78vw, 1100px" style={{ objectPosition: "50% 0%" }} />
           </motion.div>
           <div className={s.caption}>
             <span className={s.url}>roi.altamimirealestate.com</span>
