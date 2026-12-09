@@ -137,10 +137,15 @@ export default function StackHero() {
         </div>
       </motion.div>
 
-      <motion.div aria-hidden className={s.cue} style={{ opacity: heroOut }}>
-        <span className={s.mouse}><span className={s.wheel} /></span>
-        <span className={s.cueText}>Scroll to explore</span>
-      </motion.div>
+      <motion.button
+        type="button"
+        className={`${s.cue} ${s.cueBtn}`}
+        style={{ opacity: heroOut }}
+        aria-label="Scroll to explore"
+        onClick={() => window.scrollBy({ top: window.innerHeight * 1.1, behavior: "smooth" })}
+      >
+        <ScrollBadge label="SCROLL TO EXPLORE" />
+      </motion.button>
 
       <div id="about" className={s.intro}>
         <motion.p className={`${s.introLine} ${s.hi}`} style={st1}>
@@ -165,8 +170,8 @@ export default function StackHero() {
         className={s.workCue}
         style={{ opacity: workCue, y: workCueY, pointerEvents: useTransform(workCue, (v) => (v > 0.5 ? "auto" : "none")) }}
       >
-        <span className={s.mouse} aria-hidden><span className={s.wheel} /></span>
-        <span className={s.cueText}>See the work</span>
+        <ScrollBadge label="SEE THE WORK" />
+        <span className={s.srOnly}>See the work</span>
       </motion.a>
     </div>
     </section>
@@ -189,5 +194,27 @@ function MagneticLink({ href, className, children }: { href: string; className: 
     >
       {children}
     </a>
+  );
+}
+
+/** Rotating circular text with an arrow in the middle. */
+function ScrollBadge({ label }: { label: string }) {
+  const text = `${label} · ${label} · `;
+  return (
+    <span className={s.badge} aria-hidden>
+      <svg className={s.badgeRing} viewBox="0 0 100 100">
+        <defs>
+          <path id={`ring-${label.length}`} d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" />
+        </defs>
+        <text className={s.badgeText}>
+          <textPath href={`#ring-${label.length}`} textLength="238" lengthAdjust="spacing">
+            {text}
+          </textPath>
+        </text>
+      </svg>
+      <span className={s.badgeCore}>
+        <span className={s.badgeArrow}>↓</span>
+      </span>
+    </span>
   );
 }
