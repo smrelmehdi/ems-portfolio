@@ -39,7 +39,11 @@ export default function AskTerminal() {
 
   // Show the button once the visitor leaves the hero, so the hero stays clean.
   useEffect(() => {
-    const onScroll = () => setVisible(window.scrollY > window.innerHeight * 0.6);
+    // On the home page, wait until the intro film is over so the pill never covers its buttons.
+    const onScroll = () => {
+      const hero = document.getElementById("top");
+      setVisible(hero ? hero.getBoundingClientRect().bottom < window.innerHeight * 0.5 : window.scrollY > window.innerHeight * 0.6);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
