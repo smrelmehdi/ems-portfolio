@@ -41,10 +41,10 @@ export default function StoryHeyYusuf() {
   const sc3 = useTransform(p, [2.9 / SCENES, 3.05 / SCENES], [0, 1]);
 
   const shots = [
-    { src: "/case-studies/heyyusuf-welcome.jpg", alt: "HeyYusuf: Yusuf welcomes the learner", o: sc0 },
-    { src: "/case-studies/heyyusuf-tip.jpg", alt: "HeyYusuf: a grammar tip from Yusuf", o: sc1 },
-    { src: "/case-studies/heyyusuf-typing.jpg", alt: "HeyYusuf: Yusuf is typing a reply", o: sc2 },
-    { src: "/case-studies/heyyusuf-chat.jpg", alt: "HeyYusuf: a conversation in Gulf Arabic", o: sc3 },
+    { src: "/case-studies/heyyusuf-home.jpg", alt: "HeyYusuf: home screen with Yusuf and the next lesson", o: sc0 },
+    { src: "/case-studies/heyyusuf-path.jpg", alt: "HeyYusuf: one clear learning path, unit by unit", o: sc1 },
+    { src: "/case-studies/heyyusuf-practice.jpg", alt: "HeyYusuf: practice conversations with Yusuf", o: sc2 },
+    { src: "/case-studies/heyyusuf-meet.jpg", alt: "HeyYusuf: a line in Arabic script, transliteration and audio", o: sc3 },
   ];
 
   return (
