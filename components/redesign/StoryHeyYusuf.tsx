@@ -42,7 +42,7 @@ export default function StoryHeyYusuf() {
 
   const shots = [
     { src: "/case-studies/heyyusuf-home.jpg", alt: "HeyYusuf: home screen with Yusuf and the next lesson", o: sc0 },
-    { src: "/case-studies/heyyusuf-path.jpg", alt: "HeyYusuf: one clear learning path, unit by unit", o: sc1 },
+    { src: "/case-studies/heyyusuf-dialect.jpg", alt: "HeyYusuf: the learner picks one Arabic dialect", o: sc1 },
     { src: "/case-studies/heyyusuf-practice.jpg", alt: "HeyYusuf: practice conversations with Yusuf", o: sc2 },
     { src: "/case-studies/heyyusuf-meet.jpg", alt: "HeyYusuf: a line in Arabic script, transliteration and audio", o: sc3 },
   ];
