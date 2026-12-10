@@ -38,13 +38,15 @@ export default function StoryHeyYusuf() {
   const sc0 = useTransform(p, [0, 0.9 / SCENES, 1.05 / SCENES], [1, 1, 0]);
   const sc1 = useTransform(p, [0.9 / SCENES, 1.05 / SCENES, 1.9 / SCENES, 2.05 / SCENES], [0, 1, 1, 0]);
   const sc2 = useTransform(p, [1.9 / SCENES, 2.05 / SCENES, 2.9 / SCENES, 3.05 / SCENES], [0, 1, 1, 0]);
-  const sc3 = useTransform(p, [2.9 / SCENES, 3.05 / SCENES], [0, 1]);
+  const sc3 = useTransform(p, [2.9 / SCENES, 3.05 / SCENES, 3.9 / SCENES, 4.05 / SCENES], [0, 1, 1, 0]);
+  const sc4 = useTransform(p, [3.9 / SCENES, 4.05 / SCENES], [0, 1]);
 
   const shots = [
     { src: "/case-studies/heyyusuf-home.jpg", alt: "HeyYusuf: home screen with Yusuf and the next lesson", o: sc0 },
     { src: "/case-studies/heyyusuf-dialect.jpg", alt: "HeyYusuf: the learner picks one Arabic dialect", o: sc1 },
     { src: "/case-studies/heyyusuf-practice.jpg", alt: "HeyYusuf: practice conversations with Yusuf", o: sc2 },
     { src: "/case-studies/heyyusuf-meet.jpg", alt: "HeyYusuf: a line in Arabic script, transliteration and audio", o: sc3 },
+    { src: "/case-studies/heyyusuf-path.jpg", alt: "HeyYusuf: the learning path, unit by unit", o: sc4 },
   ];
 
   return (
