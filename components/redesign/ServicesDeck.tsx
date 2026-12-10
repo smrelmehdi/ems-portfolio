@@ -1,7 +1,7 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { motion, useMotionValueEvent, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { SERVICES, pickServices, type Service } from "./services";
 import s from "./ServicesDeck.module.css";
 
@@ -14,7 +14,29 @@ const THEMES: Record<Service["id"], { bg: string; fg: string; dark?: boolean; ba
 
 const N = SERVICES.length;
 
-function Art({ id }: { id: Service["id"] }) {
+/** Counts leads landing in the inbox, from 0, in step with the dots. Remounted (so reset) each time the card comes back. */
+function InboxCount() {
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    let iv: ReturnType<typeof setInterval> | undefined;
+    // the first dot reaches the inbox about 2.1 s in, then roughly every 0.6 s
+    const first = setTimeout(() => {
+      setN(1);
+      iv = setInterval(() => setN((x) => x + 1), 600);
+    }, 2100);
+    return () => {
+      clearTimeout(first);
+      if (iv) clearInterval(iv);
+    };
+  }, []);
+  return (
+    <motion.span key={n} className={s.inboxN} initial={{ scale: 1.25 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 500, damping: 18 }}>
+      {n}
+    </motion.span>
+  );
+}
+
+function Art({ id, run }: { id: Service["id"]; run: number }) {
   if (id === "website")
     return (
       <>
@@ -36,13 +58,16 @@ function Art({ id }: { id: Service["id"] }) {
         <div className={s.sources}>
           {["Meta Ads", "WhatsApp", "Website", "Calls"].map((x) => <span key={x} className={s.src}>{x}</span>)}
         </div>
-        {[24, 40, 56, 72].map((top, i) => (
-          <span key={top}>
+        {run > 0 && [24, 40, 56, 72].map((top, i) => (
+          <span key={`${run}-${top}`}>
             <span className={s.flowLine} style={{ top: `${top}%` }} />
             <span className={s.dot} style={{ top: `calc(${top}% - 5px)`, animationDelay: `${i * 0.55}s` }} />
           </span>
         ))}
-        <div className={s.inbox}><span className={s.inboxN}>1</span>inbox</div>
+        <div className={s.inbox}>
+          {run > 0 ? <InboxCount key={run} /> : <span className={s.inboxN}>0</span>}
+          {run > 0 ? "new leads" : "inbox"}
+        </div>
       </>
     );
   if (id === "app")
@@ -78,6 +103,14 @@ function Card({ svc, i, p }: { svc: Service; i: number; p: MotionValue<number> }
   const scale = useTransform(covered, (c) => 1 - c * 0.05);
   const lift = useTransform(covered, (c) => `${-c * 3.5}%`);
   const dim = useTransform(covered, (c) => `brightness(${1 - Math.min(c, 1) * 0.12})`);
+  // "run" goes up each time this card becomes the front card, and back to 0 when it leaves.
+  const [run, setRun] = useState(0);
+  const isFront = (v: number) => v >= (i - 0.3) / N && (last || v < (i + 0.7) / N) && v > 0 && v < 1;
+  useMotionValueEvent(p, "change", (v) => {
+    const f = isFront(v);
+    if (f && run === 0) setRun(Date.now());
+    else if (!f && run !== 0) setRun(0);
+  });
   return (
     <motion.article
       className={`${s.card} ${t.dark ? s.dark : ""}`}
@@ -103,7 +136,7 @@ function Card({ svc, i, p }: { svc: Service; i: number; p: MotionValue<number> }
         </div>
       </motion.div>
       <motion.div className={`${s.art} ${t.dark ? s.artDark : s.artLight}`} aria-hidden style={{ scale, y: lift, filter: dim }}>
-        <Art id={svc.id} />
+        <Art id={svc.id} run={run} />
       </motion.div>
     </motion.article>
   );
