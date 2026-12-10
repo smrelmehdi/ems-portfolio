@@ -148,7 +148,7 @@ export default function ServicesDeck() {
   return (
     <section id="services" ref={ref} className={s.section} style={{ height: `${(N + 0.6) * 100}svh` }}>
       {SERVICES.map((x, i) => (
-        <span key={x.id} aria-hidden className={s.snap} style={{ top: `calc(${i / N} * ${(N - 0.4) * 100}svh)` }} />
+        <span key={x.id} aria-hidden data-snap className={s.snap} style={{ top: `calc(${i / N} * ${(N - 0.4) * 100}svh)` }} />
       ))}
       <div className={s.stage}>
         <div className={s.head}>

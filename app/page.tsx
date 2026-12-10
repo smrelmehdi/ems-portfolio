@@ -6,6 +6,7 @@ import StartProject from "@/components/redesign/StartProject";
 
 import SiteFooter from "@/components/redesign/SiteFooter";
 import AskTerminal from "@/components/redesign/AskTerminal";
+import ScrollSettle from "@/components/redesign/ScrollSettle";
 
 
 export default function Home() {
@@ -18,6 +19,7 @@ export default function Home() {
       <StartProject />
       <SiteFooter />
       <AskTerminal />
+      <ScrollSettle />
     </main>
   );
 }

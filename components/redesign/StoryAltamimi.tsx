@@ -84,7 +84,7 @@ export default function StoryAltamimi() {
         <span
           key={i}
           aria-hidden
-          className={s.snap}
+          data-snap className={s.snap}
           style={{ top: `calc(${(i + 0.5) / SCENES} * (${SCENES * VH_PER_SCENE}svh - 100svh))` }}
         />
       ))}
